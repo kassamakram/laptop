@@ -1,0 +1,1537 @@
+/* ===== Root Variables ===== */
+:root {
+  --fbi-navy: #102c43;
+  --fbi-teal: #007b85;
+  --fbi-darkteal: #00646d;
+  --fbi-muted: #61788a;
+  --fbi-border: #e3ecf0;
+  --fbi-soft: #f2f6f9;
+  --fbi-mint: #e8f5f5;
+  --fbi-gold: #f7c96c;
+  --fbi-white: #fff;
+
+  /* Font stack requested */
+  --font-heading: 'Plus Jakarta Sans', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+  --font-body: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+}
+
+/* ===== Base ===== */
+.fbi-page {
+  margin: 0;
+  font-family: var(--font-body);
+  color: var(--fbi-navy);
+  font-size: 15px;
+  line-height: 1.65;
+  background: #fff;
+  scroll-behavior: smooth;
+}
+
+.fbi-page *,
+.fbi-page *::before,
+.fbi-page *::after {
+  box-sizing: border-box;
+}
+
+.fbi-page a {
+  /* color: inherit; */
+  text-decoration: none;
+}
+
+.fbi-page button {
+  font: inherit;
+  font-family: var(--font-body);
+  cursor: pointer;
+}
+
+.fbi-page button:focus-visible,
+.fbi-page a:focus-visible {
+  outline: 3px solid #73d6da;
+  outline-offset: 3px;
+}
+
+.fbi-page h1,
+.fbi-page h2,
+.fbi-page h3,
+.fbi-page h4,
+.fbi-page p {
+  margin-top: 0;
+}
+
+.fbi-page h1,
+.fbi-page h2,
+.fbi-page h3,
+.fbi-page h4 {
+  font-family: var(--font-heading);
+}
+
+/* ===== Container ===== */
+.fbi-wrap {
+  width: min(1160px, calc(100% - 44px));
+  margin: auto;
+}
+
+/* ===== Typography ===== */
+.fbi-eyebrow {
+  color: var(--fbi-teal);
+  text-transform: uppercase;
+  font-weight: 800;
+  letter-spacing: 0.13em;
+  font-size: 10px;
+  display: flex;
+  align-items: center;
+  gap: 9px;
+}
+
+.fbi-eyebrow::before {
+  content: '';
+  width: 22px;
+  height: 2px;
+  background: var(--fbi-teal);
+}
+
+.fbi-page h1,
+.fbi-page h2 {
+  letter-spacing: -0.047em;
+  line-height: 1.09;
+}
+
+.fbi-page h1 {
+  font-size: clamp(34px, 4.2vw, 58px);
+  margin: 17px 0;
+}
+
+.fbi-page h2 {
+  font-size: clamp(27px, 3vw, 39px);
+  margin: 14px 0;
+}
+
+.fbi-page h3 {
+  font-size: 17px;
+  line-height: 1.28;
+  letter-spacing: -0.025em;
+}
+
+.fbi-page p {
+  color: var(--fbi-muted);
+}
+
+.fbi-teal {
+  color: var(--fbi-teal);
+}
+
+/* ===== Buttons ===== */
+.fbi-btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 10px;
+  background: var(--fbi-teal);
+  color: white;
+  border: 1px solid var(--fbi-teal);
+  border-radius: 6px;
+  padding: 12px 19px;
+  font-weight: 800;
+  font-size: 12px;
+  transition: 0.2s;
+  font-family: var(--font-body);
+}
+
+.fbi-btn:hover {
+  background: var(--fbi-darkteal);
+  transform: translateY(-2px);
+  box-shadow: 0 9px 20px #007b8526;
+}
+
+.fbi-btn.fbi-outline {
+  background: #fff;
+  color: var(--fbi-navy);
+  border-color: var(--fbi-border);
+}
+
+.fbi-btn.fbi-outline:hover {
+  border-color: var(--fbi-teal);
+  color: var(--fbi-teal);
+}
+
+.fbi-btn.fbi-dark {
+  background: var(--fbi-navy);
+  border-color: var(--fbi-navy);
+}
+
+.fbi-btn.fbi-light {
+  background: white;
+  color: var(--fbi-navy);
+  border-color: white;
+}
+
+.fbi-buttons {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px;
+}
+
+.fbi-small {
+  font-size: 12px;
+}
+
+/* ===== Hero ===== */
+.fbi-hero {
+  background: linear-gradient(112deg, #ffffff 0%, #f6fcfd 47%, #eafafa 100%);
+  background-image: url('/assets/about-banner.png');
+  background-size: 100% auto;
+  background-repeat: no-repeat;
+  background-position: center;
+  position: relative;
+  overflow: hidden;
+}
+@media (max-width: 767px) {
+  .fbi-hero {
+    background-image: none;
+  }
+}
+
+.fbi-hero::before {
+  content: '';
+  position: absolute;
+  right: -12%;
+  top: -60%;
+  width: 56%;
+  aspect-ratio: 1;
+  border: 55px solid rgba(0, 151, 153, 0.07);
+  border-radius: 50%;
+  pointer-events: none;
+}
+
+.fbi-hero-grid {
+  position: relative;
+  display: grid;
+  grid-template-columns: minmax(0, 0.98fr) minmax(0, 1.02fr);
+  gap: 42px;
+  align-items: center;
+  padding: 72px 0 65px;
+}
+
+.fbi-hero h1 {
+  font-size: clamp(40px, 4.15vw, 64px);
+  line-height: 1.08;
+  letter-spacing: -0.055em;
+}
+
+.fbi-hero p {
+  max-width: 520px;
+  font-size: 15px;
+}
+
+.fbi-hero .fbi-buttons {
+  margin-top: 25px;
+}
+
+.fbi-micro {
+  display: flex;
+  gap: 16px;
+  flex-wrap: wrap;
+  margin-top: 23px;
+  color: #608091;
+  font-weight: 700;
+  font-size: 11px;
+}
+
+.fbi-micro span::before {
+  content: '✓';
+  color: var(--fbi-teal);
+  margin-right: 7px;
+}
+
+.fbi-hero-art-new {
+  height: 490px;
+  min-height: 390px;
+ 
+  background-size: 200% 100%;
+  background-position: right center;
+  background-repeat: no-repeat;
+  border-radius: 24px;
+  box-shadow: none;
+  transform: translateY(0);
+}
+
+.fbi-hero-art-new::before,
+.fbi-hero-art-new::after {
+  content: none !important;
+}
+
+.fbi-hero-art-new:hover {
+  transform: translateY(-5px);
+  transition: transform 0.4s ease;
+}
+
+.fbi-hero-anchor {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  background: #fff;
+  border-bottom: 1px solid var(--fbi-border);
+  padding: 16px 0;
+  color: #678092;
+  font-size: 11px;
+}
+
+.fbi-hero-anchor a {
+  font-weight: 800;
+  color: var(--fbi-teal);
+}
+
+/* ===== Section band ===== */
+.fbi-band {
+  padding: 92px 0;
+}
+
+.fbi-section-heading {
+  max-width: 690px;
+  margin-bottom: 32px;
+}
+
+.fbi-section-heading p {
+  max-width: 630px;
+}
+
+.fbi-soft-band {
+  background: var(--fbi-soft);
+}
+
+/* ===== Split (story) ===== */
+.fbi-split {
+  display: grid;
+  grid-template-columns: 0.78fr 1.22fr;
+  gap: 48px;
+  align-items: start;
+}
+
+.fbi-story-frame {
+  background: linear-gradient(145deg, #e1f3f5, #f8fbfd);
+  padding: 24px;
+  border: 1px solid var(--fbi-border);
+  border-radius: 12px;
+  min-height: 330px;
+  position: relative;
+}
+
+.fbi-story-frame .fbi-paper {
+  background: white;
+  border: 1px solid var(--fbi-border);
+  border-radius: 9px;
+  padding: 25px;
+  box-shadow: 0 15px 30px #173a4c0d;
+  max-width: 310px;
+  margin: 30px auto;
+}
+
+.fbi-paper .fbi-line {
+  height: 8px;
+  border-radius: 12px;
+  background: #e9f1f4;
+  margin: 10px 0;
+}
+
+.fbi-paper .fbi-line:nth-child(3) {
+  width: 70%;
+}
+
+.fbi-paper .fbi-line:nth-child(4) {
+  width: 85%;
+}
+
+.fbi-paper .fbi-line:last-child {
+  width: 50%;
+}
+
+.fbi-story-capsule {
+  position: absolute;
+  bottom: 17px;
+  right: 18px;
+  background: #fff;
+  border: 1px solid var(--fbi-border);
+  padding: 11px 14px;
+  border-radius: 7px;
+  font-size: 11px;
+  color: var(--fbi-teal);
+  font-weight: 800;
+}
+
+.fbi-facts {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 12px;
+  margin-top: 25px;
+}
+
+.fbi-fact {
+  border: 1px solid var(--fbi-border);
+  background: #fff;
+  border-radius: 7px;
+  padding: 17px;
+}
+
+.fbi-fact b {
+  display: block;
+  color: var(--fbi-teal);
+  font-size: 23px;
+}
+
+.fbi-fact span {
+  font-size: 11px;
+  color: var(--fbi-muted);
+}
+
+/* ===== Timeline ===== */
+.fbi-timeline-panel {
+  display: grid;
+  grid-template-columns: 300px 1fr;
+  gap: 20px;
+}
+
+.fbi-timeline-nav {
+  display: grid;
+  gap: 8px;
+}
+
+.fbi-timeline-tab {
+  background: #fff;
+  border: 1px solid var(--fbi-border);
+  border-left: 3px solid transparent;
+  text-align: left;
+  padding: 17px 18px;
+  border-radius: 6px;
+  transition: 0.2s;
+  color: var(--fbi-navy);
+  font-family: var(--font-body);
+}
+
+.fbi-timeline-tab:hover {
+  transform: translateX(3px);
+  border-color: #b5d8dc;
+}
+
+.fbi-timeline-tab.fbi-active {
+  border-left-color: var(--fbi-teal);
+  background: #eafbfb;
+  box-shadow: 0 8px 20px #143a4d0a;
+}
+
+.fbi-timeline-tab small {
+  display: block;
+  color: var(--fbi-teal);
+  font-weight: 800;
+  font-size: 10px;
+  letter-spacing: 0.09em;
+}
+
+.fbi-timeline-tab strong {
+  display: block;
+  margin-top: 4px;
+  font-size: 13px;
+}
+
+.fbi-timeline-detail {
+  background: white;
+  border: 1px solid var(--fbi-border);
+  border-radius: 10px;
+  padding: 32px;
+  min-height: 330px;
+  position: relative;
+  overflow: hidden;
+}
+
+.fbi-timeline-detail::after {
+  content: 'OUR JOURNEY';
+  position: absolute;
+  right: -12px;
+  bottom: -35px;
+  font-weight: 800;
+  font-size: 70px;
+  color: #f2f7f8;
+  letter-spacing: -0.08em;
+  pointer-events: none;
+}
+
+.fbi-timeline-detail h3 {
+  font-size: 27px;
+  max-width: 460px;
+  position: relative;
+  z-index: 1;
+}
+
+.fbi-timeline-detail p {
+  max-width: 560px;
+  position: relative;
+  z-index: 1;
+}
+
+.fbi-progress {
+  display: flex;
+  gap: 6px;
+  margin-top: 35px;
+  position: relative;
+  z-index: 1;
+}
+
+.fbi-progress span {
+  height: 5px;
+  background: #e2eeee;
+  flex: 1;
+  border-radius: 10px;
+}
+
+.fbi-progress span.fbi-active {
+  background: var(--fbi-teal);
+}
+
+.fbi-timeline-controls {
+  position: relative;
+  z-index: 1;
+  display: flex;
+  gap: 8px;
+  justify-content: flex-end;
+  margin-top: 18px;
+}
+
+.fbi-arrowbtn {
+  width: 37px;
+  height: 37px;
+  border: 1px solid var(--fbi-border);
+  border-radius: 6px;
+  background: #fff;
+  color: var(--fbi-navy);
+  font-size: 19px;
+  font-family: var(--font-body);
+}
+
+.fbi-arrowbtn.fbi-primary {
+  background: var(--fbi-teal);
+  color: white;
+}
+
+/* ===== Recognition ===== */
+.fbi-recognition {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 20px;
+  align-items: stretch;
+}
+
+.fbi-recognition-main {
+  background: #e9f5f5;
+  border: 1px solid #d8e9eb;
+  padding: 35px;
+  border-radius: 10px;
+}
+
+.fbi-recognition-card {
+  border: 1px dashed #adcfd4;
+  padding: 30px;
+  border-radius: 10px;
+  background: #fff;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  align-items: center;
+  text-align: center;
+}
+
+.fbi-award-icon {
+  width: 64px;
+  height: 64px;
+  background: #edf8f8;
+  border-radius: 18px;
+  display: grid;
+  place-items: center;
+  font-size: 30px;
+  margin-bottom: 17px;
+}
+
+/* ===== Categories (scroll list) ===== */
+.fbi-categories {
+  background: linear-gradient(180deg, #f5f8fa 0%, #f3f7fa 100%);
+  padding: 96px 0 110px;
+  overflow: clip;
+  scroll-margin-top: 84px;
+}
+
+.fbi-categories .fbi-wrap {
+  width: min(1160px, calc(100% - 48px));
+  margin: auto;
+}
+
+.fbi-categories .fbi-layout {
+  display: grid;
+  grid-template-columns: minmax(260px, 0.75fr) minmax(0, 1.25fr);
+  gap: 90px;
+  align-items: start;
+  max-width: 1160px;
+}
+
+.fbi-categories .fbi-left {
+  position: sticky;
+  top: 85px;
+  padding-top: 32px;
+  z-index: 2;
+}
+
+.fbi-categories .fbi-eyebrow {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  font-size: 10px;
+  font-weight: 900;
+  letter-spacing: 0.17em;
+  text-transform: uppercase;
+  color: var(--fbi-teal);
+  margin-bottom: 0;
+}
+
+.fbi-categories .fbi-eyebrow::before {
+  content: '';
+  width: 26px;
+  height: 2px;
+  background: var(--fbi-teal);
+}
+
+.fbi-categories h2 {
+  font-size: clamp(33px, 4vw, 54px);
+  line-height: 1.09;
+  letter-spacing: -0.055em;
+  margin: 18px 0;
+  max-width: 440px;
+}
+
+.fbi-categories h2 span {
+  color: var(--fbi-teal);
+}
+
+.fbi-categories .fbi-lead {
+  font-size: 15px;
+  max-width: 360px;
+  line-height: 1.8;
+  color: #5c7485;
+  margin: 0 0 28px;
+}
+
+.fbi-categories .fbi-progress {
+  background: #dce8ec;
+  border-radius: 20px;
+  height: 3px;
+  max-width: 250px;
+  overflow: hidden;
+  display: block;
+  margin-top: 0;
+}
+
+.fbi-categories .fbi-progress-fill {
+  height: 100%;
+  background: var(--fbi-teal);
+  width: 16.67%;
+  transition: width 0.35s ease;
+}
+
+.fbi-categories .fbi-counter {
+  font-size: 11px;
+  letter-spacing: 0.09em;
+  color: #77909e;
+  text-transform: uppercase;
+  margin-top: 12px;
+  font-weight: 750;
+}
+
+.fbi-categories .fbi-counter b {
+  color: var(--fbi-teal);
+}
+
+.fbi-categories .fbi-jump {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  margin-top: 32px;
+  max-width: 340px;
+}
+
+.fbi-categories .fbi-jump button {
+  cursor: pointer;
+  background: #fff;
+  border: 1px solid #dfebef;
+  border-radius: 99px;
+  color: #557589;
+  padding: 8px 12px;
+  font-size: 11px;
+  font-weight: 750;
+  transition: 0.2s;
+  font-family: var(--font-body);
+}
+
+.fbi-categories .fbi-jump button:hover,
+.fbi-categories .fbi-jump button.fbi-active {
+  color: #fff;
+  background: var(--fbi-teal);
+  border-color: var(--fbi-teal);
+}
+
+.fbi-categories .fbi-scroll-col {
+  position: relative;
+  padding: 14px 0 30px 34px;
+}
+
+.fbi-categories .fbi-rail {
+  position: absolute;
+  top: 55px;
+  bottom: 80px;
+  left: 10px;
+  width: 2px;
+  background: #d8e8ec;
+}
+
+.fbi-categories .fbi-rail-progress {
+  background: var(--fbi-teal);
+  height: 0;
+  width: 100%;
+  transition: height 0.25s;
+}
+
+.fbi-categories .fbi-benefit {
+  --fbi-accent: #0a8a94;
+  position: relative;
+  min-height: 152px;
+  margin-bottom: 17px;
+  padding: 23px 24px;
+  display: grid;
+  grid-template-columns: 62px minmax(0, 1fr) auto;
+  align-items: center;
+  gap: 20px;
+  background: rgba(255, 255, 255, 0.92);
+  border: 1px solid #e1ebef;
+  border-left: 3px solid var(--fbi-accent);
+  border-radius: 15px;
+  box-shadow: 0 6px 20px rgba(18, 58, 76, 0.025);
+  transition: transform 0.4s ease, box-shadow 0.4s ease, border-color 0.4s ease, opacity 0.4s ease;
+  opacity: 0.64;
+  transform: translateX(8px);
+  scroll-margin-top: 115px;
+}
+
+.fbi-categories .fbi-benefit::before {
+  content: '';
+  position: absolute;
+  top: calc(50% - 5px);
+  left: -31px;
+  background: #fff;
+  border: 2px solid #c5dadd;
+  width: 9px;
+  height: 9px;
+  border-radius: 50%;
+  transition: 0.3s;
+}
+
+.fbi-categories .fbi-benefit.fbi-active {
+  opacity: 1;
+  transform: translateX(0);
+  box-shadow: 0 19px 45px rgba(17, 56, 78, 0.085);
+  border-color: #c9e2e8;
+  border-left-color: var(--fbi-accent);
+}
+
+.fbi-categories .fbi-benefit.fbi-active::before {
+  background: var(--fbi-accent);
+  border-color: var(--fbi-accent);
+  box-shadow: 0 0 0 5px #dceff0;
+}
+
+.fbi-categories .fbi-benefit:hover {
+  opacity: 1;
+  transform: translateX(-4px);
+  box-shadow: 0 21px 46px rgba(17, 56, 78, 0.1);
+}
+
+.fbi-categories .fbi-ico {
+  width: 59px;
+  height: 59px;
+  border-radius: 15px;
+  background: color-mix(in srgb, var(--fbi-accent) 9%, white);
+  display: grid;
+  place-items: center;
+  color: var(--fbi-accent);
+}
+
+.fbi-categories .fbi-ico svg {
+  width: 28px;
+  height: 28px;
+  stroke: currentColor;
+  fill: none;
+  stroke-width: 1.7;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+
+.fbi-categories .fbi-copy h3 {
+  font-size: 18px;
+  letter-spacing: -0.035em;
+  margin: 0 0 5px;
+}
+
+.fbi-categories .fbi-copy p {
+  font-size: 12.5px;
+  color: #637f90;
+  line-height: 1.65;
+  margin: 0;
+  max-width: 380px;
+}
+
+.fbi-categories .fbi-label {
+  display: block;
+  font-size: 10px;
+  font-weight: 850;
+  color: var(--fbi-accent);
+  text-transform: uppercase;
+  letter-spacing: 0.05em;
+  margin-bottom: 4px;
+}
+
+.fbi-categories .fbi-action {
+  align-self: center;
+  display: flex;
+  flex-direction: column;
+  align-items: flex-end;
+  gap: 18px;
+}
+
+.fbi-categories .fbi-number {
+  font-size: 11px;
+  color: #9cb0bc;
+  letter-spacing: 0.1em;
+  font-weight: 900;
+}
+
+.fbi-categories .fbi-arrow {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  white-space: nowrap;
+  background: #eff7f8;
+  border-radius: 8px;
+  padding: 9px 12px;
+  color: #176371;
+  font-size: 11px;
+  font-weight: 850;
+  transition: 0.2s;
+}
+
+.fbi-categories .fbi-benefit:hover .fbi-arrow,
+.fbi-categories .fbi-benefit.fbi-active .fbi-arrow {
+  background: #e5f4f5;
+  color: #007f8b;
+}
+
+.fbi-categories .fbi-hint {
+  border-top: 1px solid #dce8ee;
+  margin: 12px 0 0;
+  padding: 18px 8px 0 0;
+  color: #78909e;
+  font-size: 12px;
+  line-height: 1.65;
+}
+
+.fbi-categories .fbi-hint strong {
+  color: var(--fbi-navy);
+}
+
+.fbi-categories .fbi-bottom {
+  margin-top: 35px;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 20px;
+  border-radius: 14px;
+  background: #e9f4f6;
+  padding: 18px 22px;
+  color: #486779;
+  font-size: 12px;
+}
+
+.fbi-categories .fbi-bottom strong {
+  color: #073f4b;
+}
+
+.fbi-categories .fbi-bottom a {
+  font-weight: 850;
+  color: var(--fbi-teal);
+  white-space: nowrap;
+}
+
+/* ===== Mission ===== */
+.fbi-mission {
+  background: #0f3448;
+  color: white;
+  position: relative;
+  overflow: hidden;
+}
+
+.fbi-mission::after {
+  content: '';
+  position: absolute;
+  width: 380px;
+  height: 380px;
+  border-radius: 50%;
+  border: 65px solid #225b64;
+  right: -150px;
+  top: -155px;
+  opacity: 0.24;
+}
+
+.fbi-mission p {
+  color: #cadbe1;
+}
+
+.fbi-mission .fbi-eyebrow {
+  color: #80d6da;
+}
+
+.fbi-mission-grid {
+  display: grid;
+  grid-template-columns: 0.9fr 1.1fr;
+  gap: 50px;
+  position: relative;
+  z-index: 1;
+}
+
+.fbi-mission-cards {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: 11px;
+}
+
+.fbi-mission-card {
+  padding: 21px;
+  border-radius: 8px;
+  background: #ffffff0a;
+  border: 1px solid #ffffff1f;
+  transition: 0.2s;
+}
+
+.fbi-mission-card:hover {
+  background: #ffffff14;
+  transform: translateY(-3px);
+}
+
+.fbi-mission-card b {
+  display: block;
+  margin: 8px 0;
+  color: white;
+  font-size: 14px;
+}
+
+.fbi-mission-card span {
+  font-size: 12px;
+  color: #c5dce1;
+}
+
+/* ===== Research ===== */
+.fbi-research-area {
+  display: grid;
+  grid-template-columns: 0.93fr 1.07fr;
+  gap: 25px;
+}
+
+.fbi-research-tabs {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+
+.fbi-research-tab {
+  padding: 17px 19px;
+  border: 1px solid var(--fbi-border);
+  border-radius: 7px;
+  background: #fff;
+  text-align: left;
+  display: flex;
+  gap: 16px;
+  align-items: center;
+  color: var(--fbi-navy);
+  transition: 0.2s;
+  font-family: var(--font-body);
+}
+
+.fbi-research-tab:hover {
+  border-color: #a9d0d4;
+  transform: translateX(3px);
+}
+
+.fbi-research-tab.fbi-active {
+  background: #e8f7f7;
+  border-color: #84c6cb;
+}
+
+.fbi-research-tab .fbi-count {
+  background: #f0f5f6;
+  padding: 7px;
+  border-radius: 5px;
+  color: var(--fbi-teal);
+  font-size: 11px;
+  font-weight: 800;
+}
+
+.fbi-research-tab strong {
+  font-size: 13px;
+}
+
+.fbi-research-spot {
+  background: white;
+  border: 1px solid var(--fbi-border);
+  border-radius: 10px;
+  padding: 35px;
+  min-height: 360px;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  box-shadow: 0 10px 28px #13384b09;
+}
+
+.fbi-research-spot .fbi-bigico {
+  height: 90px;
+  width: 90px;
+  border-radius: 17px;
+  background: linear-gradient(135deg, #d6f1f0, #f7fbfc);
+  display: grid;
+  place-items: center;
+  color: var(--fbi-teal);
+  font-size: 44px;
+}
+
+.fbi-research-spot h3 {
+  font-size: 26px;
+  margin: 12px 0;
+}
+
+.fbi-research-spot p {
+  max-width: 430px;
+}
+
+.fbi-research-bottom {
+  border-top: 1px solid var(--fbi-border);
+  padding-top: 17px;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  font-size: 11px;
+  color: var(--fbi-muted);
+}
+
+/* ===== Audiences ===== */
+.fbi-segment {
+  display: flex;
+  gap: 5px;
+  flex-wrap: wrap;
+  margin-bottom: 24px;
+}
+
+.fbi-filter {
+  border: 1px solid var(--fbi-border);
+  background: #fff;
+  border-radius: 100px;
+  color: #536c7b;
+  padding: 9px 15px;
+  font-weight: 800;
+  font-size: 12px;
+  font-family: var(--font-body);
+}
+
+.fbi-filter.fbi-active {
+  background: var(--fbi-teal);
+  border-color: var(--fbi-teal);
+  color: white;
+}
+
+.fbi-audience-grid {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 14px;
+}
+
+.fbi-audience-card {
+  border: 1px solid var(--fbi-border);
+  border-radius: 8px;
+  background: #fff;
+  padding: 22px;
+  transition: 0.2s;
+}
+
+.fbi-audience-card:hover {
+  border-color: #a8d4d6;
+  box-shadow: 0 12px 20px #092a3e0b;
+}
+
+.fbi-audience-card[hidden] {
+  display: none;
+}
+
+.fbi-audience-card i {
+  font-size: 24px;
+  font-style: normal;
+}
+
+.fbi-audience-card h3 {
+  margin: 10px 0 5px;
+}
+
+.fbi-audience-card p {
+  font-size: 12px;
+  margin: 0;
+}
+
+/* ===== Difference ===== */
+.fbi-difference {
+  display: grid;
+  grid-template-columns: 0.88fr 1.12fr;
+  gap: 35px;
+}
+
+.fbi-difference-list {
+  display: grid;
+  gap: 8px;
+}
+
+.fbi-difference-list .fbi-row {
+  display: grid;
+  grid-template-columns: 1fr 1.2fr;
+  background: white;
+  border: 1px solid var(--fbi-border);
+  border-radius: 7px;
+  overflow: hidden;
+  font-size: 12px;
+}
+
+.fbi-difference-list strong,
+.fbi-difference-list span {
+  padding: 13px;
+}
+
+.fbi-difference-list strong {
+  color: var(--fbi-navy);
+}
+
+.fbi-difference-list span {
+  color: var(--fbi-muted);
+  border-left: 1px solid var(--fbi-border);
+}
+
+/* ===== Trust ===== */
+.fbi-trust-grid {
+  display: grid;
+  grid-template-columns: 1.03fr 0.97fr;
+  gap: 20px;
+}
+
+.fbi-trust-card {
+  background: #fff;
+  border: 1px solid var(--fbi-border);
+  border-radius: 9px;
+  padding: 30px;
+}
+
+.fbi-trust-card.fbi-dark {
+  background: #12344b;
+  color: #fff;
+  border-color: #12344b;
+}
+
+.fbi-trust-card.fbi-dark p {
+  color: #c9dbe3;
+}
+
+.fbi-checklist {
+  margin: 16px 0 0;
+  padding: 0;
+  list-style: none;
+}
+
+.fbi-checklist li {
+  display: flex;
+  gap: 10px;
+  align-items: flex-start;
+  margin: 10px 0;
+  font-size: 13px;
+}
+
+.fbi-checklist li::before {
+  content: '✓';
+  display: grid;
+  place-items: center;
+  width: 20px;
+  height: 20px;
+  flex: none;
+  color: var(--fbi-teal);
+  background: #dff1f1;
+  border-radius: 50%;
+  font-weight: 800;
+}
+
+/* ===== Team ===== */
+.fbi-team-display {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 20px;
+  align-items: center;
+}
+
+.fbi-team-graphic {
+  height: 290px;
+  border-radius: 9px;
+  background:
+    radial-gradient(circle at 75% 10%, #d5eff0, transparent 44%),
+    #f0f6f8;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 25px;
+}
+
+.fbi-profile-sheet {
+  background: #fff;
+  border: 1px solid var(--fbi-border);
+  border-radius: 10px;
+  width: 280px;
+  padding: 23px;
+  box-shadow: 0 16px 35px #133a4c13;
+}
+
+.fbi-profile-sheet .fbi-row {
+  display: flex;
+  gap: 13px;
+  align-items: center;
+  margin-bottom: 17px;
+}
+
+.fbi-profile-sheet .fbi-avatar {
+  width: 43px;
+  height: 43px;
+  border-radius: 50%;
+  background: #e0f3f3;
+  display: grid;
+  place-items: center;
+  font-size: 23px;
+}
+
+.fbi-profile-sheet span {
+  display: block;
+  font-size: 12px;
+  font-weight: 800;
+}
+
+.fbi-profile-sheet small {
+  font-size: 10px;
+  color: var(--fbi-muted);
+}
+
+.fbi-resource-row {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 11px 10px;
+  border-top: 1px solid #edf1f3;
+  font-size: 12px;
+  font-weight: 700;
+}
+
+.fbi-resource-row b {
+  color: var(--fbi-teal);
+}
+
+/* ===== Vision ===== */
+.fbi-vision-grid {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 12px;
+}
+
+.fbi-vision-card {
+  padding: 20px;
+  background: white;
+  border: 1px solid var(--fbi-border);
+  border-radius: 8px;
+}
+
+.fbi-vision-card span {
+  color: var(--fbi-teal);
+  font-size: 19px;
+}
+
+.fbi-vision-card strong {
+  display: block;
+  margin: 7px 0;
+}
+
+.fbi-vision-card p {
+  font-size: 12px;
+  margin: 0;
+}
+
+/* ===== CTA ===== */
+.fbi-cta {
+  background: #e8f5f6;
+  border-radius: 10px;
+  padding: 38px 44px;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 30px;
+}
+
+.fbi-cta h2 {
+  margin: 10px 0;
+  font-size: 34px;
+  max-width: 540px;
+}
+
+.fbi-cta p {
+  max-width: 610px;
+  font-size: 13px;
+  margin-bottom: 0;
+}
+
+/* ===== Reveal ===== */
+.fbi-reveal {
+  opacity: 0;
+  transform: translateY(22px);
+  transition: opacity 0.65s ease, transform 0.65s ease;
+}
+
+.fbi-reveal.fbi-visible {
+  opacity: 1;
+  transform: none;
+}
+
+/* ===== Responsive ===== */
+@media (max-width: 930px) {
+  .fbi-categories .fbi-layout {
+    gap: 40px;
+    grid-template-columns: 0.8fr 1.2fr;
+  }
+
+  .fbi-categories .fbi-benefit {
+    grid-template-columns: 52px 1fr;
+    gap: 12px;
+    padding: 19px;
+  }
+
+  .fbi-categories .fbi-ico {
+    width: 50px;
+    height: 50px;
+  }
+
+  .fbi-categories .fbi-action {
+    grid-column: 2;
+    display: flex;
+    flex-direction: row;
+    align-items: center;
+    justify-content: space-between;
+  }
+
+  .fbi-categories .fbi-action .fbi-number {
+    order: 1;
+  }
+}
+
+@media (max-width: 900px) {
+  .fbi-hero-grid,
+  .fbi-split,
+  .fbi-timeline-panel,
+  .fbi-recognition,
+  .fbi-mission-grid,
+  .fbi-research-area,
+  .fbi-difference,
+  .fbi-trust-grid,
+  .fbi-team-display {
+    grid-template-columns: 1fr;
+  }
+
+  .fbi-hero-grid {
+    padding-top: 40px;
+  }
+
+  .fbi-hero-art-new {
+    height: 380px;
+    max-width: 620px;
+    width: 100%;
+    margin: auto;
+  }
+}
+
+@media (max-width: 850px) {
+  .fbi-hero-grid {
+    grid-template-columns: 1fr;
+  }
+
+  .fbi-hero h1 {
+    font-size: clamp(38px, 7vw, 54px);
+  }
+}
+
+@media (max-width: 680px) {
+  .fbi-categories {
+    padding: 48px 0 64px;
+  }
+
+  .fbi-categories .fbi-wrap {
+    width: calc(100% - 28px);
+  }
+
+  .fbi-categories .fbi-layout {
+    display: block;
+  }
+
+  .fbi-categories .fbi-left {
+    position: static;
+    padding: 0 0 25px;
+  }
+
+  .fbi-categories .fbi-left h2 {
+    font-size: 36px;
+  }
+
+  .fbi-categories .fbi-lead {
+    margin-bottom: 18px;
+  }
+
+  .fbi-categories .fbi-jump {
+    margin-top: 20px;
+    max-width: none;
+  }
+
+  .fbi-categories .fbi-scroll-col {
+    padding: 8px 0 0 23px;
+  }
+
+  .fbi-categories .fbi-rail {
+    left: 6px;
+    top: 42px;
+    bottom: 50px;
+  }
+
+  .fbi-categories .fbi-benefit {
+    min-height: 120px;
+    margin-bottom: 14px;
+    opacity: 1;
+    transform: none !important;
+    grid-template-columns: 45px 1fr;
+    padding: 17px 15px;
+    border-radius: 12px;
+  }
+
+  .fbi-categories .fbi-benefit::before {
+    left: -22px;
+  }
+
+  .fbi-categories .fbi-ico {
+    width: 44px;
+    height: 44px;
+    border-radius: 12px;
+  }
+
+  .fbi-categories .fbi-ico svg {
+    width: 23px;
+    height: 23px;
+  }
+
+  .fbi-categories .fbi-copy h3 {
+    font-size: 16px;
+  }
+
+  .fbi-categories .fbi-copy p {
+    font-size: 12px;
+  }
+
+  .fbi-categories .fbi-number {
+    display: none;
+  }
+
+  .fbi-categories .fbi-action {
+    grid-column: 2;
+    justify-content: flex-start;
+  }
+
+  .fbi-categories .fbi-bottom {
+    align-items: flex-start;
+    flex-direction: column;
+  }
+
+  .fbi-categories .fbi-hint {
+    font-size: 11px;
+  }
+
+  .fbi-vision-grid,
+  .fbi-audience-grid {
+    grid-template-columns: repeat(2, 1fr);
+  }
+}
+
+@media (max-width: 560px) {
+  .fbi-wrap {
+    width: min(100% - 30px, 1160px);
+  }
+
+  .fbi-band {
+    padding: 60px 0;
+  }
+
+  .fbi-hero-art-new {
+    height: 300px;
+    min-height: 300px;
+  }
+
+  .fbi-hero {
+    padding-bottom: 45px;
+  }
+
+  .fbi-facts,
+  .fbi-audience-grid,
+  .fbi-vision-grid,
+  .fbi-mission-cards {
+    grid-template-columns: 1fr;
+  }
+
+  .fbi-cta {
+    flex-direction: column;
+    align-items: flex-start;
+    padding: 25px;
+  }
+
+  .fbi-timeline-detail {
+    padding: 23px;
+  }
+
+  .fbi-hero-anchor {
+    flex-direction: column;
+    gap: 5px;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .fbi-page {
+    scroll-behavior: auto;
+  }
+
+  .fbi-reveal {
+    opacity: 1;
+    transform: none;
+    transition: none;
+  }
+
+  .fbi-hero-art-new,
+  .fbi-hero-art-new:hover {
+    transition: none;
+    transform: none;
+  }
+
+  .fbi-categories *::before,
+  .fbi-categories *::after {
+    transition: none !important;
+    animation: none !important;
+  }
+}

@@ -1,0 +1,179 @@
+/* ===== Documents Page Styles ===== */
+.doc-page {
+  background: linear-gradient(180deg, #f7fbfd 0%, #f3f8fb 100%);
+  min-height: 100vh;
+  font-family: var(--font-body, 'Inter', sans-serif);
+  color: #17324a;
+}
+
+.doc-container {
+  width: min(1140px, calc(100% - 40px));
+  margin: 0 auto;
+}
+
+/* Hero Section */
+.doc-hero {
+  padding: 48px 0 24px;
+}
+
+.doc-hero-panel {
+  background: #ffffff;
+  border: 1px solid rgba(13, 47, 71, 0.08);
+  border-radius: 26px;
+  padding: 40px 44px;
+  box-shadow: 0 16px 45px rgba(13, 47, 71, 0.05);
+}
+
+.doc-eyebrow {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  color: #0b8b95;
+  font-size: 12px;
+  font-weight: 800;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  margin-bottom: 10px;
+}
+
+.doc-hero h1 {
+  font-family: var(--font-heading, 'Plus Jakarta Sans', sans-serif);
+  font-size: clamp(2.1rem, 3.4vw, 2.7rem);
+  font-weight: 800;
+  color: #0d2f47;
+  letter-spacing: -0.03em;
+  line-height: 1.15;
+  margin: 0 0 14px;
+}
+
+.doc-accent {
+  color: #0b8b95;
+}
+
+.doc-lead {
+  font-size: 15.5px;
+  color: #556e82;
+  line-height: 1.65;
+  max-width: 780px;
+  margin: 0 0 24px;
+}
+
+.doc-hero-meta {
+  display: flex;
+  align-items: center;
+  gap: 16px;
+  flex-wrap: wrap;
+  padding-top: 18px;
+  border-top: 1px solid #eef3f7;
+  font-size: 13px;
+  color: #648096;
+}
+
+.doc-meta-item {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+}
+
+.doc-meta-item strong {
+  color: #0d2f47;
+}
+
+.doc-meta-divider {
+  color: #d1dfe8;
+}
+
+/* Checklist Section Container */
+.doc-checklist-section {
+  padding: 16px 0 60px;
+}
+
+.doc-checklist-box {
+  background: #ffffff;
+  border: 1px solid rgba(13, 47, 71, 0.08);
+  border-radius: 26px;
+  padding: 38px 42px;
+  box-shadow: 0 16px 45px rgba(13, 47, 71, 0.05);
+}
+
+/* FAQ / Guidance Section */
+.doc-faq-section {
+  padding-bottom: 70px;
+}
+
+.doc-faq-grid {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 20px;
+}
+
+.doc-faq-card {
+  background: #ffffff;
+  border: 1px solid rgba(13, 47, 71, 0.08);
+  border-radius: 20px;
+  padding: 24px 26px;
+  box-shadow: 0 6px 20px rgba(13, 47, 71, 0.04);
+}
+
+.doc-faq-card h3 {
+  font-size: 1.05rem;
+  font-weight: 800;
+  color: #0d2f47;
+  margin: 0 0 8px;
+}
+
+.doc-faq-card p {
+  font-size: 13.5px;
+  color: #587185;
+  line-height: 1.55;
+  margin: 0;
+}
+
+/* Responsive */
+@media (max-width: 960px) {
+  .doc-faq-grid {
+    grid-template-columns: 1fr;
+  }
+
+  .doc-hero-panel,
+  .doc-checklist-box {
+    padding: 26px 22px;
+  }
+}
+
+/* ===== PRINT STYLES ===== */
+@media print {
+  header,
+  footer,
+  .topline,
+  .site-footer,
+  .doc-hero,
+  .doc-faq-section,
+  .no-print {
+    display: none !important;
+  }
+
+  body,
+  .doc-page {
+    background: #ffffff !important;
+    color: #000000 !important;
+  }
+
+  .doc-container {
+    width: 100% !important;
+    max-width: 100% !important;
+    margin: 0 !important;
+    padding: 0 !important;
+  }
+
+  .doc-checklist-section {
+    padding: 0 !important;
+  }
+
+  .doc-checklist-box {
+    border: none !important;
+    box-shadow: none !important;
+    padding: 0 !important;
+    background: transparent !important;
+  }
+}
