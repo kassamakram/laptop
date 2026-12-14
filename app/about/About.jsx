@@ -5,37 +5,37 @@ import './about.css';
 
 /* ===== Static Data ===== */
 const MILESTONES = [
-  { label: 'The Beginning', title: 'Our First Information Resources', desc: 'We began exploring ways to make assistance information easier for people to understand and access. The focus was on answering common questions and connecting visitors to useful resources.', extra: 'The starting point: accessible explanations instead of confusion.' },
-  { label: 'Free Benefits Wireless', title: 'Experience Through Free Benefits Wireless', desc: 'Work on Free Benefits Wireless helped us understand common questions about wireless assistance and related opportunities, as well as the practical difficulties visitors face when researching them.', extra: 'Previous platform experience informed how we organize content.' },
-  { label: 'Learning From Visitors', title: 'Listening to the Questions People Ask', desc: 'We recognized a recurring need for clearer eligibility explanations, more intuitive navigation, and better access to official application information.', extra: 'Useful information should be organized around real needs.' },
-  { label: 'Free Benefits Insider', title: 'A More Organized Information Platform', desc: 'Free Benefits Insider brings assistance topics together across food, healthcare, housing, education, financial help, and technology resources—organized by topic and location.', extra: 'A new website with its own purpose and visual identity.' },
-  { label: 'What Comes Next', title: 'Continuous Improvement', desc: 'We aim to keep refining the research, clarity, accessibility, and usefulness of our resources as program information changes.', extra: 'Future improvements include better state resources and helpful tools.' },
+  { label: 'The Beginning', title: 'Starting With Accessible Information', desc: 'We began by finding ways to write assistance related information that is easier to find and understand. Our early work focused on answering common questions, explaining available resources and helping readers find relevant information.' },
+  { label: 'Free Benefits Wireless', title: 'Building Experience With Assistance Resources', desc: 'Through Free Benefits Wireless, we developed experience in covering wireless assistance, provider options and related resources. This work helped us understand the questions readers ask when exploring assistance programs.' },
+  { label: 'Learning From Readers', title: 'Understanding What People Need', desc: 'We recognized the need for better organized information as we developed our resources. Readers needed more than program descriptions. They also needed help understanding eligibility, finding official sources and knowing where to go next.' },
+  { label: 'Free Benefits Insider', title: 'Expanding Into More Assistance Categories', desc: 'Free Benefits Insider took shape as a broader information platform. We expanded our coverage to include food assistance, healthcare, housing, education, financial support and technology resources.' },
+  { label: 'Looking Ahead', title: 'Improving the Experience Over Time', desc: 'Our work continues as we refine our research, update program information and improve how readers explore available resources. We also aim to develop more useful state specific guides and practical tools.' },
 ];
 
 const RESEARCH = [
-  { icon: '⌕', label: 'Researching Programs', title: 'Start with relevant sources', desc: 'We research information from relevant government agencies, assistance program administrators, and other credible sources to understand what programs offer.' },
-  { icon: '☷', label: 'Understanding Requirements', title: 'Explain the conditions', desc: 'We work to explain eligibility, application instructions, documents, and important requirements in language visitors can understand.' },
-  { icon: '↗', label: 'Linking to Official Sources', title: 'Make the original source findable', desc: 'Where possible, we direct readers to the agency or organization responsible for a program so they can verify the latest details.' },
-  { icon: '✓', label: 'Reviewing Information', title: 'Keep important details current', desc: 'We aim to review and update articles when significant changes to program details, requirements, or application links are identified.' },
-  { icon: '▤', label: 'Making It Readable', title: 'Make the next step clear', desc: 'We use headings, examples, checklists, and step-by-step structure so complicated assistance topics are easier to navigate.' },
+  { icon: '⌕', label: 'Researching Programs', desc: 'Identify relevant assistance programs and gather information from credible sources.' },
+  { icon: '☷', label: 'Understanding Requirements', desc: 'We review eligibility rules, program conditions, limitations and application details.' },
+  { icon: '↗', label: 'Linking to Official Sources', desc: 'Our writers connect readers with the agencies and organizations responsible for each program.' },
+  { icon: '✓', label: 'Reviewing Information', desc: 'Check key details for accuracy and identify information that may change over time.' },
+  { icon: '▤', label: 'Making It Readable', desc: 'Writers make sure complex program details are clear and easy to read.' },
 ];
 
 const BENEFIT_CARDS = [
-  { id: 'food', accent: '#008f9b', label: 'Food & nutrition', title: 'Food & Nutrition Help', desc: 'Explore SNAP, WIC, SUN Bucks, school meals and other food-assistance resources.', href: '/food-assistance/', cta: 'Explore Food Assistance ↗', icon: (<svg viewBox="0 0 24 24"><path d="M4 10h16M6 10l2 9h8l2-9M9 10V6m6 4V6M8 6c0-1 1-2 2-2s2 1 2 2m0 0c0-1 1-2 2-2s2 1 2 2" /></svg>) },
-  { id: 'health', accent: '#2487b4', label: 'Healthcare support', title: 'Healthcare Coverage', desc: 'Understand Medicaid, CHIP, Medicare-related assistance and healthcare programs.', href: '/healthcare-assistance/', cta: 'Explore Healthcare ↗', icon: (<svg viewBox="0 0 24 24"><path d="M12 20s-8-4.9-8-10.3a4.6 4.6 0 0 1 8-3 4.6 4.6 0 0 1 8 3C20 15.1 12 20 12 20Z" /><path d="M8 12h2l1-2 2 4 1-2h2" /></svg>) },
-  { id: 'financial', accent: '#5c8c7a', label: 'Income & disability', title: 'Cash & Disability Support', desc: 'Learn about SSI, SSDI, TANF, unemployment and other financial-support routes.', href: '/financial-assistance/', cta: 'Explore Financial Help ↗', icon: (<svg viewBox="0 0 24 24"><rect height="13" rx="2" width="16" x="4" y="6" /><path d="M7 10h10M7 14h5M15 15h2" /></svg>) },
-  { id: 'utility', accent: '#ce9b47', label: 'Home essentials', title: 'Utility & Energy Help', desc: 'Explore LIHEAP, energy assistance, weatherization and help with utility bills.', href: '/utility-assistance/', cta: 'Explore Utility Help ↗', icon: (<svg viewBox="0 0 24 24"><path d="M12 2 5 13h6l-1 9 9-12h-7l2-8Z" /></svg>) },
-  { id: 'education', accent: '#477cbd', label: 'Learning & opportunity', title: 'Education Funding', desc: 'Explore FAFSA, Pell Grants, Head Start, childcare and educational resources.', href: '/education-assistance/', cta: 'Explore Education ↗', icon: (<svg viewBox="0 0 24 24"><path d="m3 9 9-5 9 5-9 5-9-5ZM7 12v5c3 2 7 2 10 0v-5M21 9v7" /></svg>) },
-  { id: 'technology', accent: '#078f9d', label: 'Digital access', title: 'Technology Assistance', desc: 'Discover phone, internet and device resources from different types of organizations.', href: '/technology-assistance/', cta: 'Explore Technology ↗', icon: (<svg viewBox="0 0 24 24"><rect height="20" rx="2" width="10" x="7" y="2" /><path d="M10 5h4M11 19h2" /></svg>) },
+  { id: 'food', accent: '#008f9b', label: 'Food & Nutrition', title: 'Food & Nutrition Help', desc: 'Find information about SNAP, WIC, SUN Bucks, school meals and other food assistance programs.', href: '/food-assistance/', cta: 'Explore Food Assistance ↗', icon: (<svg viewBox="0 0 24 24"><path d="M4 10h16M6 10l2 9h8l2-9M9 10V6m6 4V6M8 6c0-1 1-2 2-2s2 1 2 2m0 0c0-1 1-2 2-2s2 1 2 2" /></svg>) },
+  { id: 'health', accent: '#2487b4', label: 'Healthcare Support', title: 'Healthcare Coverage', desc: 'Understand Medicaid, CHIP, Medicare related assistance and other healthcare coverage options.', href: '/healthcare-assistance/', cta: 'Explore Healthcare ↗', icon: (<svg viewBox="0 0 24 24"><path d="M12 20s-8-4.9-8-10.3a4.6 4.6 0 0 1 8-3 4.6 4.6 0 0 1 8 3C20 15.1 12 20 12 20Z" /><path d="M8 12h2l1-2 2 4 1-2h2" /></svg>) },
+  { id: 'financial', accent: '#5c8c7a', label: 'Income & Disability', title: 'Cash & Disability Support', desc: 'Learn about SSI, SSDI, TANF, unemployment benefits and other financial assistance programs.', href: '/financial-assistance/', cta: 'Explore Financial Help ↗', icon: (<svg viewBox="0 0 24 24"><rect height="13" rx="2" width="16" x="4" y="6" /><path d="M7 10h10M7 14h5M15 15h2" /></svg>) },
+  { id: 'utility', accent: '#ce9b47', label: 'Home Essentials', title: 'Utility & Energy Help', desc: 'Find information about LIHEAP, energy assistance, weatherization and programs that help with utility bills.', href: '/utility-assistance/', cta: 'Explore Utility Help ↗', icon: (<svg viewBox="0 0 24 24"><path d="M12 2 5 13h6l-1 9 9-12h-7l2-8Z" /></svg>) },
+  { id: 'education', accent: '#477cbd', label: 'Learning & Opportunity', title: 'Education Funding', desc: 'Get information about FAFSA, Pell Grants, Head Start, childcare assistance and other education resources.', href: '/education-assistance/', cta: 'Explore Education ↗', icon: (<svg viewBox="0 0 24 24"><path d="m3 9 9-5 9 5-9 5-9-5ZM7 12v5c3 2 7 2 10 0v-5M21 9v7" /></svg>) },
+  { id: 'technology', accent: '#078f9d', label: 'Digital Access', title: 'Technology Assistance', desc: 'Learn about phone, internet, laptop and device assistance programs offered by government agencies, nonprofits and other organizations.', href: '/technology-assistance/', cta: 'Explore Technology ↗', icon: (<svg viewBox="0 0 24 24"><rect height="20" rx="2" width="10" x="7" y="2" /><path d="M10 5h4M11 19h2" /></svg>) },
 ];
 
 const AUDIENCES = [
-  { icon: '♧', title: 'Low-Income Families', desc: 'Food, healthcare, housing, and financial assistance guides.', types: ['family'] },
-  { icon: '♡', title: 'Parents & Single Mothers', desc: 'Family support, nutrition, childcare, and educational resources.', types: ['family'] },
-  { icon: '✎', title: 'Students', desc: 'Student aid, grants, scholarships, and education resources.', types: ['education'] },
-  { icon: '◈', title: 'People With Disabilities', desc: 'Disability-related income, healthcare, and assistance programs.', types: ['support'] },
-  { icon: '↗', title: 'Job Seekers', desc: 'Employment, workforce training, and unemployment resources.', types: ['support', 'education'] },
-  { icon: '☼', title: 'Seniors', desc: 'Healthcare, food, housing, and income assistance guides.', types: ['support'] },
+  { icon: '♧', title: 'Low Income Families', desc: 'Find information on food benefits, healthcare coverage, housing assistance, utility support and financial resources.', types: ['family'] },
+  { icon: '♡', title: 'Parents & Single Mothers', desc: 'Learn about family assistance, childcare support, nutrition programs, healthcare and education resources.', types: ['family'] },
+  { icon: '✎', title: 'Students', desc: 'Find information about FAFSA, grants, scholarships, student benefits and education funding opportunities.', types: ['education'] },
+  { icon: '◈', title: 'People With Disabilities', desc: 'Understand SSI, SSDI, Medicaid, disability related benefits and other support programs.', types: ['support'] },
+  { icon: '↗', title: 'Job Seekers', desc: 'Learn about unemployment benefits, workforce development, job training and employment assistance.', types: ['support', 'education'] },
+  { icon: '☼', title: 'Seniors', desc: 'Find information about Medicare, Social Security, food assistance, housing resources and other senior support programs.', types: ['support'] },
 ];
 
 const AUDIENCE_FILTERS = [
@@ -54,35 +54,25 @@ const VISION_CARDS = [
   { icon: '▣', title: 'Accessible design', desc: 'A better mobile experience and clearer reading layouts.' },
 ];
 
-const DIFFERENCES = [
-  ['Find assistance', 'Organized benefits directories'],
-  ['Explore local options', 'State-by-state benefit resources'],
-  ['Understand eligibility', 'Program-specific guides'],
-  ['Prepare paperwork', 'Practical document checklists'],
-  ['Apply correctly', 'Clear application information'],
-  ['Find reliable sources', 'Links to responsible agencies'],
-  ['Understand next steps', 'Renewal, status, and appeal information'],
-];
-
 const COMMITMENT_ITEMS = [
-  'We do not approve benefit applications',
-  'We do not distribute government benefits',
-  'We do not guarantee program acceptance',
+  'We do not process or approve benefit applications.',
+  'We do not issue or distribute government benefits.',
+  'We do not promise eligibility, acceptance or approval.',
 ];
 
 const EDITORIAL_ITEMS = [
-  'Research available program information',
-  'Explain important eligibility conditions',
-  'Link to official agency resources',
-  'Review and correct published information',
-  'Disclose relevant commercial relationships',
+  'Research programs using credible sources.',
+  'Explain eligibility rules, conditions and limitations.',
+  'Reference official agency websites and resources.',
+  'Review published information and correct identified errors.',
+  'Disclose advertising, sponsorships and affiliate relationships where applicable.',
 ];
 
 const MISSION_CARDS = [
-  { icon: '◉', title: 'Easy to understand', desc: 'Simple explanations, with important conditions made clear.' },
-  { icon: '▦', title: 'Easy to navigate', desc: 'Organized benefit categories, state guides, and related resources.' },
-  { icon: '✓', title: 'Practical guidance', desc: 'Application basics, document checklists, and next steps.' },
-  { icon: '↗', title: 'Independent information', desc: 'We distinguish official programs from nonprofit and private offers.' },
+  { icon: '◉', title: 'Clear explanations', desc: 'We break down complex program rules into straightforward and easy to follow information.' },
+  { icon: '▦', title: 'Organized resources', desc: 'We group assistance programs, state specific information and related guides by topic.' },
+  { icon: '✓', title: 'Useful next steps', desc: 'We explain eligibility basics, required documents, application processes and where to get help.' },
+  { icon: '↗', title: 'Independent guidance', desc: 'We distinguish government programs from nonprofit services and private offers with links to relevant official sources.' },
 ];
 
 /* ===== Component ===== */
@@ -191,23 +181,16 @@ export default function About() {
             <div className="fbi-reveal">
               <div className="fbi-eyebrow">About Free Benefits Insider</div>
               <h1>
-                Making Government Benefits <span className="fbi-teal">Easier to Understand and Find.</span>
+                Making Benefits <span className="fbi-teal">Easier to Find and Understand.</span>
               </h1>
               <p>
-                Finding assistance programs can be confusing. People often
-                struggle to understand what is available, where to apply, which
-                documents they need, and whether they may qualify.
-              </p>
-              <p>
-                Free Benefits Insider brings government assistance, public
-                benefits, healthcare, housing, education, and financial support
-                resources together in one easier-to-navigate place.
+                Free Benefits Insider brings helpful information about government assistance, healthcare, housing, education, financial support and technology programs into one accessible resource. We break down complex requirements and explain where to find programs, how they work and what steps to take next.
               </p>
               <div className="fbi-buttons">
                 <a className="fbi-btn" href="#fbi-benefits-categories">
                   Explore Government Benefits ↗
                 </a>
-                <a className="fbi-btn fbi-outline" href="#fbi-why">
+                <a className="fbi-btn fbi-outline" href="#fbi-history">
                   Our Story →
                 </a>
               </div>
@@ -227,71 +210,19 @@ export default function About() {
 
         <div className="fbi-wrap fbi-hero-anchor">
           <span>Our story · Our research · Our mission · Our commitment</span>
-          <a href="#fbi-why">Discover what drives us ↓</a>
+          <a href="#fbi-history">Discover what drives us ↓</a>
         </div>
-
-        {/* ===== Story ===== */}
-        <section className="fbi-band" id="fbi-why">
-          <div className="fbi-wrap fbi-split">
-            <div className="fbi-reveal">
-              <div className="fbi-eyebrow">01 / Our Journey</div>
-              <h2>
-                From sharing resources to <span className="fbi-teal">building something better.</span>
-              </h2>
-              <p>
-                Our work with online assistance information platforms, including
-                Free Benefits Wireless, showed us that people needed more than
-                disconnected articles. They needed a clearer path to dependable
-                information.
-              </p>
-              <div className="fbi-facts">
-                <div className="fbi-fact">
-                  <b>01</b>
-                  <span>Clearer information</span>
-                </div>
-                <div className="fbi-fact">
-                  <b>02</b>
-                  <span>Better navigation</span>
-                </div>
-                <div className="fbi-fact">
-                  <b>03</b>
-                  <span>More useful next steps</span>
-                </div>
-              </div>
-            </div>
-            <div className="fbi-story-frame fbi-reveal">
-              <div className="fbi-paper">
-                <div className="fbi-eyebrow">From questions to guidance</div>
-                <h3 style={{ margin: '16px 0 12px' }}>
-                  People need answers they can use.
-                </h3>
-                <div className="fbi-line"></div>
-                <div className="fbi-line"></div>
-                <div className="fbi-line"></div>
-                <div className="fbi-line"></div>
-                <div style={{ marginTop: 15, color: 'var(--fbi-teal)', fontSize: 12, fontWeight: 800 }}>
-                  Research → Explain → Connect
-                </div>
-              </div>
-              <div className="fbi-story-capsule">
-                What we learned shaped Free Benefits Insider ↗
-              </div>
-            </div>
-          </div>
-        </section>
 
         {/* ===== History / Timeline ===== */}
         <section className="fbi-band fbi-soft-band" id="fbi-history">
           <div className="fbi-wrap">
             <div className="fbi-section-heading fbi-reveal">
-              <div className="fbi-eyebrow">02 / Our History</div>
+              <div className="fbi-eyebrow">Our History</div>
               <h2>
-                How our <span className="fbi-teal">journey evolved.</span>
+                How Our Journey <span className="fbi-teal">Took Shape</span>
               </h2>
               <p>
-                Explore the key stages behind Free Benefits Insider. Select a
-                milestone to see how our previous experience shaped the
-                platform.
+                Free Benefits Insider grew from our experience creating online assistance resources. Each stage taught us something about what readers need.
               </p>
             </div>
             <div className="fbi-timeline-panel fbi-reveal">
@@ -314,7 +245,6 @@ export default function About() {
                 </div>
                 <h3>{selectedMilestone.title}</h3>
                 <p>{selectedMilestone.desc}</p>
-                <p className="fbi-small">{selectedMilestone.extra}</p>
                 <div className="fbi-progress">
                   {MILESTONES.map((_, j) => (
                     <span key={j} className={j <= milestoneIndex ? 'fbi-active' : ''}></span>
@@ -347,49 +277,16 @@ export default function About() {
           </div>
         </section>
 
-        {/* ===== Recognition ===== */}
-        <section className="fbi-band">
-          <div className="fbi-wrap fbi-recognition">
-            <div className="fbi-recognition-main fbi-reveal">
-              <div className="fbi-eyebrow">03 / Previous Work &amp; Recognition</div>
-              <h2>
-                Experience that informs <span className="fbi-teal">what we build next.</span>
-              </h2>
-              <p>
-                Our earlier information resources, including Free Benefits
-                Wireless, helped shape our approach to organized content, clear
-                guidance, and accessible resources.
-              </p>
-              <p>
-                Verified awards or external recognition can be added here with
-                the award name, issuer, year, and source link. We do not display
-                unverified achievements.
-              </p>
-            </div>
-            <div className="fbi-recognition-card fbi-reveal">
-              <div className="fbi-award-icon">✧</div>
-              <h3>Recognition &amp; achievements</h3>
-              <p>
-                Space reserved for genuine certificates, documented milestones,
-                or independently verifiable recognition.
-              </p>
-              <span className="fbi-label">Add verified award details before publishing</span>
-            </div>
-          </div>
-        </section>
-
         {/* ===== Benefits Categories ===== */}
         <section className="fbi-categories" id="fbi-benefits-categories">
           <div className="fbi-wrap fbi-layout" ref={categoryWrapRef}>
             <div className="fbi-left">
-              <span className="fbi-eyebrow">What we cover</span>
+              <span className="fbi-eyebrow">What We Cover</span>
               <h2 id="fbi-categories-heading">
-                Information for <span>different kinds of help.</span>
+                We Cover Assistance <span>Across 6 Areas</span>
               </h2>
               <p className="fbi-lead">
-                Explore six core assistance categories featured on Free Benefits
-                Insider. Each topic has its own eligibility information, state
-                resources, and next steps.
+                We provide program details, eligibility information, state specific resources and practical guidance together to help readers understand their options.
               </p>
               <div className="fbi-progress" aria-hidden="true">
                 <div
@@ -472,21 +369,14 @@ export default function About() {
         <section className="fbi-band fbi-mission" id="fbi-mission">
           <div className="fbi-wrap fbi-mission-grid">
             <div className="fbi-reveal">
-              <div className="fbi-eyebrow">05 / Our Mission</div>
+              <div className="fbi-eyebrow">Our Mission</div>
               <h2>
-                Clear information.
+                Making Benefits
                 <br />
-                <span style={{ color: '#7cdce0' }}>More confident decisions.</span>
+                <span style={{ color: '#7cdce0' }}>Easier For Everyone</span>
               </h2>
               <p>
-                We believe finding assistance should not require expert knowledge
-                of government programs or navigating dozens of complicated
-                websites.
-              </p>
-              <p>
-                Our mission is to simplify benefit information, organize useful
-                resources, and help readers understand the steps to explore
-                available assistance.
+                Our mission is to make assistance information easier to understand and navigate. We bring relevant resources together, explain in plain language and help readers identify where to find reliable information and what steps to take next.
               </p>
             </div>
             <div className="fbi-mission-cards fbi-reveal">
@@ -505,15 +395,12 @@ export default function About() {
         <section className="fbi-band" id="fbi-research">
           <div className="fbi-wrap">
             <div className="fbi-section-heading fbi-reveal">
-              <div className="fbi-eyebrow">06 / Research &amp; Editorial Process</div>
+              <div className="fbi-eyebrow">Our Editorial Process</div>
               <h2>
-                Information should be{' '}
-                <span className="fbi-teal">useful, clear, and carefully reviewed.</span>
+                How We Research <span className="fbi-teal">And Present Information</span>
               </h2>
               <p>
-                Choose a stage below to explore how we approach researching
-                programs and explaining their requirements. This is our editorial
-                approach, not a claim that every program is currently available.
+                We follow a structured editorial approach to understand assistance programs. Our team check important requirements and references official sources.
               </p>
             </div>
             <div className="fbi-research-area fbi-reveal">
@@ -538,7 +425,7 @@ export default function About() {
                   <div className="fbi-eyebrow">
                     {String(researchIndex + 1).padStart(2, '0')} / EDITORIAL APPROACH
                   </div>
-                  <h3>{selectedResearch.title}</h3>
+                  <h3>{selectedResearch.label}</h3>
                   <p>{selectedResearch.desc}</p>
                 </div>
                 <div className="fbi-research-bottom">
@@ -558,13 +445,12 @@ export default function About() {
         <section className="fbi-band fbi-soft-band" id="fbi-audiences">
           <div className="fbi-wrap">
             <div className="fbi-section-heading fbi-reveal">
-              <div className="fbi-eyebrow">07 / Who We Help</div>
+              <div className="fbi-eyebrow">Who We Help</div>
               <h2>
-                Resources for people with <span className="fbi-teal">different needs.</span>
+                Support At Every <span className="fbi-teal">Stage Of Life</span>
               </h2>
               <p>
-                Select an audience to highlight useful categories. These are
-                navigation suggestions—not eligibility decisions.
+                Whether you&apos;re supporting a family, pursuing an education, managing a disability or planning for retirement. Our guides help you find relevant programs, understand their requirements and identify useful resources.
               </p>
             </div>
             <div className="fbi-segment fbi-reveal">
@@ -590,50 +476,16 @@ export default function About() {
           </div>
         </section>
 
-        {/* ===== Difference ===== */}
-        <section className="fbi-band" id="fbi-difference">
-          <div className="fbi-wrap fbi-difference">
-            <div className="fbi-reveal">
-              <div className="fbi-eyebrow">08 / What Makes Us Different</div>
-              <h2>
-                Built around what people <span className="fbi-teal">actually need.</span>
-              </h2>
-              <p>
-                Our goal is to make useful information easier to find—not just to
-                publish more articles. Clear navigation and contextual guides
-                help people understand each step.
-              </p>
-              <a className="fbi-btn" href="/benefits/">
-                Explore our resources ↗
-              </a>
-            </div>
-            <div className="fbi-difference-list fbi-reveal">
-              {DIFFERENCES.map(([key, val]) => (
-                <div className="fbi-row" key={key}>
-                  <strong>{key}</strong>
-                  <span>{val}</span>
-                </div>
-              ))}
-            </div>
-          </div>
-        </section>
-
         {/* ===== Transparency ===== */}
         <section className="fbi-band fbi-soft-band" id="fbi-transparency">
           <div className="fbi-wrap fbi-trust-grid">
             <div className="fbi-trust-card fbi-dark fbi-reveal">
               <div className="fbi-eyebrow" style={{ color: '#7edcde' }}>
-                09 / Our Commitment
+                Our Commitment
               </div>
-              <h2>
-                Independent information.{' '}
-                <span style={{ color: '#85dfe0' }}>No false promises.</span>
-              </h2>
+              <h2>What We Promise</h2>
               <p>
-                Free Benefits Insider is not affiliated with, endorsed by, or
-                operated by the U.S. government or any government agency. We help
-                people explore benefits information, but we do not determine
-                eligibility or provide official approval.
+                Free Benefits Insider is an independent information website. We are not affiliated with, endorsed by or operated by the US government or any government agency. Our role is to explain available assistance programs and help readers find relevant resources. We don’t make eligibility decisions or provide official approvals.
               </p>
               <ul className="fbi-checklist">
                 {COMMITMENT_ITEMS.map((item) => (
@@ -644,14 +496,10 @@ export default function About() {
             <div className="fbi-trust-card fbi-reveal">
               <div className="fbi-eyebrow">Our Editorial Commitment</div>
               <h3 style={{ fontSize: 24, margin: '18px 0' }}>
-                Clarity you can trace.
-                <br />
-                <span className="fbi-teal">Information you can understand.</span>
+                Factual Information Always
               </h3>
               <p>
-                We aim to distinguish government programs, nonprofit resources,
-                and private offers, while directing visitors to relevant official
-                sources where possible.
+                We aim to make every guide informative, understandable and easy to verify. Our content distinguishes government programs from nonprofit services and private offers with links to relevant official sources whenever possible.
               </p>
               <ul className="fbi-checklist">
                 {EDITORIAL_ITEMS.map((item) => (
@@ -666,20 +514,12 @@ export default function About() {
         <section className="fbi-band" id="fbi-team">
           <div className="fbi-wrap fbi-team-display">
             <div className="fbi-reveal">
-              <div className="fbi-eyebrow">10 / Our Team</div>
+              <div className="fbi-eyebrow">Our Team</div>
               <h2>
-                People behind the <span className="fbi-teal">information.</span>
+                The People Behind <span className="fbi-teal">Every Guide</span>
               </h2>
               <p>
-                Our content research and editorial contributors focus on making
-                complex assistance topics easier to understand. Responsibilities
-                include researching sources, organizing guides, writing
-                explanations, and reviewing information.
-              </p>
-              <p>
-                Real contributor names, verified qualifications, biographies, and
-                photographs should be published when available. We do not invent
-                staff identities or credentials.
+                Behind Free Benefits Insider is a team committed to researching, writing and organizing useful assistance information. We make complex program details easy to understand for everyone.
               </p>
               <a className="fbi-btn fbi-outline" href="/editorial-policy/">
                 Our editorial approach ↗
@@ -703,9 +543,6 @@ export default function About() {
                 <div className="fbi-resource-row">
                   Corrections &amp; updates <b>✓</b>
                 </div>
-                <div style={{ fontSize: 10, color: 'var(--fbi-muted)', marginTop: 16 }}>
-                  Real contributor profiles can be added after verification.
-                </div>
               </div>
             </div>
           </div>
@@ -715,14 +552,12 @@ export default function About() {
         <section className="fbi-band fbi-soft-band" id="fbi-future">
           <div className="fbi-wrap">
             <div className="fbi-section-heading fbi-reveal">
-              <div className="fbi-eyebrow">11 / Looking Ahead</div>
+              <div className="fbi-eyebrow">Helpful Guides</div>
               <h2>
-                Continuously improving the way people{' '}
-                <span className="fbi-teal">find assistance.</span>
+                We’ve Got More <span className="fbi-teal">Resources to Share</span>
               </h2>
               <p>
-                Our vision is a more accessible information platform, with better
-                navigation, clearer guidance, and easier-to-use tools over time.
+                Read our respective guides if you get stuck anywhere or at any point when applying.
               </p>
             </div>
             <div className="fbi-vision-grid fbi-reveal">
@@ -744,12 +579,10 @@ export default function About() {
               <div>
                 <div className="fbi-eyebrow">Start Exploring</div>
                 <h2>
-                  Helpful resources start <span className="fbi-teal">with your needs.</span>
+                  Benefits That <span className="fbi-teal">Meets Your Needs</span>
                 </h2>
                 <p>
-                  From food assistance to healthcare, housing, financial support,
-                  and education, explore information and find official resources
-                  to help with your next steps.
+                  Get clear explanations, useful resources and practical guidance across food, healthcare, housing, education and financial assistance.
                 </p>
               </div>
               <div className="fbi-buttons">
