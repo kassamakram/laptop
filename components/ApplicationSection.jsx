@@ -5,9 +5,9 @@ export default function ApplicationSection({ onSearch }) {
     <section className="section" id="application">
       <div className="container">
         <div className="section-head">
-          <div className="overline">Simple next steps</div>
-          <h2>Application help, without the guesswork.</h2>
-          <p>Short explanations for preparing, applying, renewing, or resolving common problems.</p>
+          <div className="overline">4 Steps Checklist</div>
+          <h2>Your Next Steps to Getting Benefits</h2>
+          <p>Understand what to do before, during and after applying for benefits. Follow simple steps to prepare your information, submit an application and keep your benefits on track.</p>
         </div>
         <div className="steps-grid">
           <a
@@ -15,7 +15,7 @@ export default function ApplicationSection({ onSearch }) {
             className="step-card card lift"
             onClick={(e) => {
               e.preventDefault();
-              onSearch && onSearch('documents');
+              onSearch && onSearch('eligibility requirements');
             }}
           >
             <span className="num">01</span>
@@ -24,9 +24,28 @@ export default function ApplicationSection({ onSearch }) {
                 <use href="#i-file" />
               </svg>
             </span>
-            <h3>Prepare Documents</h3>
-            <p>See what information and paperwork programs may request.</p>
-            <span className="arrow">Document guide →</span>
+            <h3>Check the Requirements</h3>
+            <p>Review the eligibility rules, income limits and other conditions for the benefit you want to apply for.</p>
+            <span className="arrow">Check the Requirements →</span>
+          </a>
+
+          <a
+            href="#results"
+            className="step-card card lift"
+            onClick={(e) => {
+              e.preventDefault();
+              onSearch && onSearch('documents');
+            }}
+          >
+            <span className="num">02</span>
+            <span className="icon-square">
+              <svg>
+                <use href="#i-edit" />
+              </svg>
+            </span>
+            <h3>Gather Your Documents</h3>
+            <p>Prepare the required details and documents such as proof of income, identity, address or household information.</p>
+            <span className="arrow">Gather Your Documents →</span>
           </a>
 
           <a
@@ -37,34 +56,15 @@ export default function ApplicationSection({ onSearch }) {
               onSearch && onSearch('application help');
             }}
           >
-            <span className="num">02</span>
-            <span className="icon-square">
-              <svg>
-                <use href="#i-edit" />
-              </svg>
-            </span>
-            <h3>Apply</h3>
-            <p>Learn common application stages and how to find official links.</p>
-            <span className="arrow">Application guide →</span>
-          </a>
-
-          <a
-            href="#results"
-            className="step-card card lift"
-            onClick={(e) => {
-              e.preventDefault();
-              onSearch && onSearch('renewal');
-            }}
-          >
             <span className="num">03</span>
             <span className="icon-square">
               <svg>
                 <use href="#i-refresh" />
               </svg>
             </span>
-            <h3>Renew</h3>
-            <p>Understand renewals, reporting changes, and keeping benefits active.</p>
-            <span className="arrow">Renewal guide →</span>
+            <h3>Submit Your Application</h3>
+            <p>Learn where to apply, how to complete the form and how to submit it through the correct official channel.</p>
+            <span className="arrow">Submit Your Application →</span>
           </a>
 
           <a
@@ -72,7 +72,7 @@ export default function ApplicationSection({ onSearch }) {
             className="step-card card lift"
             onClick={(e) => {
               e.preventDefault();
-              onSearch && onSearch('problems');
+              onSearch && onSearch('track application');
             }}
           >
             <span className="num">04</span>
@@ -81,9 +81,9 @@ export default function ApplicationSection({ onSearch }) {
                 <use href="#i-heart" />
               </svg>
             </span>
-            <h3>Resolve Problems</h3>
-            <p>Explore what to do when a notice, issue, or question comes up.</p>
-            <span className="arrow">Troubleshooting →</span>
+            <h3>Track &amp; Follow Up</h3>
+            <p>Check your application status, respond to requests for more information and learn how to renew or appeal if needed.</p>
+            <span className="arrow">Track &amp; Follow Up →</span>
           </a>
         </div>
       </div>

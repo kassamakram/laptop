@@ -19,15 +19,14 @@ export default function EditorialSection() {
       <div className="container ed-container">
         <div className="ed-top reveal">
           <div>
-            <div className="overline">Behind every guide</div>
+            <div className="overline">Our Editorial Approach</div>
             <h2 id="editorialHeading">
-              Clarity you can <span>trace.</span><br />
-              Information you can <span>understand.</span>
+              How We Keep Our Information <span>Reliable</span>
             </h2>
           </div>
           <p>
-            Discover how a benefits guide should connect plain-language explanations with identifiable sources,
-            meaningful reviews, and a clear way to request corrections.
+            Understand how we research, explain, review and correct benefits information. Our approach
+            connects clear guidance with identifiable sources, meaningful updates and reader feedback.
           </p>
         </div>
 
@@ -46,8 +45,8 @@ export default function EditorialSection() {
               >
                 <span className="ed-num">01</span>
                 <span className="ed-step-copy">
-                  <strong>Start with sources</strong>
-                  <small>Identify official program details</small>
+                  <strong>Start with trusted sources</strong>
+                  <small>Know where the information comes from</small>
                 </span>
                 <span className="ed-step-arrow" aria-hidden="true">↗</span>
               </button>
@@ -63,8 +62,8 @@ export default function EditorialSection() {
               >
                 <span className="ed-num">02</span>
                 <span className="ed-step-copy">
-                  <strong>Explain with care</strong>
-                  <small>Make details easy to follow</small>
+                  <strong>Explain in plain language</strong>
+                  <small>Making it Easy to Digest</small>
                 </span>
                 <span className="ed-step-arrow" aria-hidden="true">↗</span>
               </button>
@@ -81,7 +80,7 @@ export default function EditorialSection() {
                 <span className="ed-num">03</span>
                 <span className="ed-step-copy">
                   <strong>Review for changes</strong>
-                  <small>Check dates and limitations</small>
+                  <small>Help readers understand what may have changed</small>
                 </span>
                 <span className="ed-step-arrow" aria-hidden="true">↗</span>
               </button>
@@ -98,7 +97,7 @@ export default function EditorialSection() {
                 <span className="ed-num">04</span>
                 <span className="ed-step-copy">
                   <strong>Make corrections clear</strong>
-                  <small>Invite and address feedback</small>
+                  <small>Give readers a way to flag incorrect information</small>
                 </span>
                 <span className="ed-step-arrow" aria-hidden="true">↗</span>
               </button>
@@ -144,33 +143,6 @@ export default function EditorialSection() {
           </div>
         </div>
 
-        <div className="ed-bottom reveal">
-          <div className="ed-bottom-intro">
-            <span className="ed-mini-kicker">TRANSPARENT BY DESIGN</span>
-            <h3>
-              People and accountability,<br />
-              <em>not anonymous claims.</em>
-            </h3>
-          </div>
-          <div className="ed-bottom-card">
-            <span className="ed-bottom-icon" aria-hidden="true">◎</span>
-            <div>
-              <h4>Contributor profiles</h4>
-              <p>Published guides should identify real writers and qualified reviewers, including their roles and experience.</p>
-              <span className="ed-pending">Contributor directory — awaiting verified profiles</span>
-            </div>
-          </div>
-          <div className="ed-bottom-card">
-            <span className="ed-bottom-icon" aria-hidden="true">✎</span>
-            <div>
-              <h4>Corrections &amp; feedback</h4>
-              <p>Spot an issue? A clear corrections pathway lets visitors point us to information that needs another look.</p>
-              <a href="mailto:hello@example.com?subject=Guide%20correction">
-                How corrections work <span aria-hidden="true">↗</span>
-              </a>
-            </div>
-          </div>
-        </div>
       </div>
     </section>
   );

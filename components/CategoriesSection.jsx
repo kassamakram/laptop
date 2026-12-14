@@ -7,9 +7,9 @@ export default function CategoriesSection({ onSelectCategory }) {
     <section className="section" id="categories">
       <div className="container">
         <div className="section-head">
-          <div className="overline">Explore by need</div>
-          <h2>What kind of help are you looking for?</h2>
-          <p>Choose a category to see a simple overview and the guides that may be relevant to you.</p>
+          <div className="overline">Your Needs, Your Options</div>
+          <h2>See Your Benefits Based on Your Needs</h2>
+          <p>See these different assistance categories to discover available programs, understand their requirements and find helpful next steps.</p>
         </div>
         <div className="category-grid" id="categoryGrid">
           {CATEGORIES_DATA.map((cat) => (

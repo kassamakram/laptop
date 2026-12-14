@@ -5,9 +5,9 @@ import SvgSymbols from '../components/SvgSymbols';
 import Header from '../components/Header';
 import Footer from '../components/Footer';
 import Hero from '../components/Hero';
-import SearchBand from '../components/SearchBand';
 import CategoriesSection from '../components/CategoriesSection';
 import StatesSection from '../components/StatesSection';
+import CheckEligibilitySection from '../components/CheckEligibilitySection';
 import CalculatorsSection from '../components/CalculatorsSection';
 import PopularProgramsSection from '../components/PopularProgramsSection';
 import EducationSection from '../components/EducationSection';
@@ -15,7 +15,6 @@ import TechnologySection from '../components/TechnologySection';
 import ApplicationSection from '../components/ApplicationSection';
 import GuidesSection from '../components/GuidesSection';
 import EditorialSection from '../components/EditorialSection';
-import ResourcesHeroSection from '../components/ResourcesHeroSection';
 import StatePage from '../components/StatePage';
 import ResultsPage from '../components/ResultsPage';
 import Toast from '../components/Toast';
@@ -79,11 +78,11 @@ export default function Home() {
               onGoHome={handleGoHome}
             />
 
-            <SearchBand onSearch={handleSearch} />
+            <StatesSection onGoState={handleGoState} />
 
             <CategoriesSection onSelectCategory={(cat) => handleSearch('', cat)} />
 
-            <StatesSection onGoState={handleGoState} />
+            <CheckEligibilitySection onSearch={handleSearch} />
 
             <CalculatorsSection onShowToast={showToast} />
 
@@ -99,9 +98,6 @@ export default function Home() {
 
             {/* Editorial Interactive Section (Before footer) */}
             <EditorialSection />
-
-            {/* Helpful Resources Start With Your State Hero (Before footer) */}
-            <ResourcesHeroSection onGoState={handleGoState} />
           </div>
         )}
 

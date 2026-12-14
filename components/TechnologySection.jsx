@@ -5,9 +5,9 @@ export default function TechnologySection({ onSearch }) {
     <section className="section soft" id="technology">
       <div className="container">
         <div className="section-head">
-          <div className="overline">Stay connected</div>
-          <h2>Technology assistance.</h2>
-          <p>Understand whether an offer is a benefit, a nonprofit service, or a paid option before you choose.</p>
+          <div className="overline">Internet &amp; Digital Access</div>
+          <h2>Get Connected Without Overlooking the Costs</h2>
+          <p>Access to a phone, reliable internet, or a computer can make everyday tasks easier. Here is the type of support you can expect from the benefits.</p>
         </div>
         <div className="mini-grid">
           <a
@@ -23,9 +23,9 @@ export default function TechnologySection({ onSearch }) {
                 <use href="#i-phone" />
               </svg>
             </span>
-            <h3>Phone Service</h3>
-            <p>Explore lower-cost phone service and program eligibility details.</p>
-            <span className="arrow link-arrow">Explore phone support →</span>
+            <h3>Phone Service &amp; Assistance</h3>
+            <p>Lifeline, discounted wireless plans and phone assistance options offer this. Learn about eligibility requirements, participating providers and available device offers.</p>
+            <span className="arrow link-arrow">Phone Service &amp; Assistance →</span>
           </a>
 
           <a
@@ -41,9 +41,9 @@ export default function TechnologySection({ onSearch }) {
                 <use href="#i-wifi" />
               </svg>
             </span>
-            <h3>Internet Assistance</h3>
-            <p>Compare affordable connectivity options and current assistance resources.</p>
-            <span className="arrow link-arrow">Explore internet help →</span>
+            <h3>Internet Access &amp; Connectivity</h3>
+            <p>Discover affordable internet plans, connectivity resources and programs that may help reduce your monthly internet costs.</p>
+            <span className="arrow link-arrow">Internet Access &amp; Connectivity →</span>
           </a>
 
           <a
@@ -59,9 +59,9 @@ export default function TechnologySection({ onSearch }) {
                 <use href="#i-laptop" />
               </svg>
             </span>
-            <h3>Laptop &amp; Device Help</h3>
-            <p>Find low-cost devices, community programs, and nonprofit resources.</p>
-            <span className="arrow link-arrow">Explore device help →</span>
+            <h3>Laptops Assistance</h3>
+            <p>Find nonprofit organizations, community programs, refurbished devices and other resources offering free or low cost laptops and computers.</p>
+            <span className="arrow link-arrow">Laptops Assistance →</span>
           </a>
         </div>
       </div>

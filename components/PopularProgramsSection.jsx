@@ -7,9 +7,9 @@ export default function PopularProgramsSection({ onSelectProgram }) {
     <section className="section soft" id="programs">
       <div className="container popular-wrap">
         <div className="popular-intro">
-          <div className="overline">Frequently explored</div>
-          <h2>Popular programs.</h2>
-          <p>Quick paths to concise program overviews and next steps. Scroll vertically to browse the cards.</p>
+          <div className="overline">Popular Programs &amp; Benefits</div>
+          <h2>Know the Programs That Offer Support</h2>
+          <p>Check popular programs from grocery assistance and healthcare to disability benefits. Understand their requirements and learn what steps you can take to get started.</p>
         </div>
         <div className="popular-stack-shell">
           <div className="popular-track">

@@ -11,43 +11,43 @@ export const US_STATES = [
 export const CATEGORIES_DATA = [
   {
     category: 'Food',
-    title: 'Food & Grocery Help',
-    desc: 'Explore SNAP, WIC, summer food benefits, and school meal resources.',
+    title: 'Food & Grocery Assistance',
+    desc: 'Check food support programs including SNAP, WIC, summer meal benefits and free or reduced price school meals.',
     link: 'Explore Food Assistance',
     iconId: 'i-cart'
   },
   {
     category: 'Health',
-    title: 'Health Coverage',
-    desc: 'Find helpful introductions to Medicaid, CHIP, and other health coverage options.',
+    title: 'Healthcare & Medical Coverage',
+    desc: 'Learn about healthcare coverage options including Medicaid, CHIP and other programs that may help with medical expenses.',
     link: 'Explore Health Coverage',
     iconId: 'i-heart'
   },
   {
     category: 'Cash',
-    title: 'Cash & Disability Support',
-    desc: 'Learn about assistance programs and disability benefit resources.',
+    title: 'Cash & Disability Benefits',
+    desc: 'Understand financial assistance and disability programs including SSI, SSDI and other income support resources.',
     link: 'Explore Cash & Disability',
     iconId: 'i-users'
   },
   {
     category: 'Energy',
-    title: 'Utility & Energy Help',
-    desc: 'Understand resources that may help with heating, cooling, and energy bills.',
+    title: 'Utility & Energy Assistance',
+    desc: 'Find programs that help eligible households manage electricity, heating, cooling and other essential utility costs.',
     link: 'Explore Utility Help',
     iconId: 'i-bolt'
   },
   {
     category: 'Education',
-    title: 'Education Funding',
-    desc: 'Find grants, scholarships, adult education, and training resources.',
+    title: 'Education Support',
+    desc: 'It\u2019s about scholarships, grants, student aid, adult education opportunities and workforce training resources.',
     link: 'Explore Education Funding',
     iconId: 'i-cap'
   },
   {
     category: 'Technology',
-    title: 'Technology Assistance',
-    desc: 'Explore phone, internet, and affordable technology resources.',
+    title: 'Internet & Technology',
+    desc: 'Explore affordable phone and internet options, free or low cost laptop and other technology assistance programs.',
     link: 'Explore Technology Help',
     iconId: 'i-laptop'
   }
@@ -60,8 +60,8 @@ export const POPULAR_PROGRAMS_DATA = [
     toneClass: 'tone-snap',
     iconEmoji: '🛒',
     title: 'SNAP & EBT',
-    desc: 'Food assistance for groceries, eligibility basics, and what to expect before applying.',
-    linkText: 'Read SNAP Guide →',
+    desc: 'Learn how SNAP helps eligible households pay for groceries, how EBT works and what to know about income limits and applications.',
+    linkText: 'Check SNAP & EBT →',
     query: 'SNAP'
   },
   {
@@ -70,8 +70,8 @@ export const POPULAR_PROGRAMS_DATA = [
     toneClass: 'tone-medicaid',
     iconEmoji: '♡',
     title: 'Medicaid',
-    desc: 'Explore health coverage options, state differences, and the next step for your household.',
-    linkText: 'Explore Medicaid →',
+    desc: 'Check Medicaid health coverage including income requirements, enrollment rules, covered services and how eligibility works in your state.',
+    linkText: 'Learn More About Medicaid →',
     query: 'Medicaid'
   },
   {
@@ -80,8 +80,8 @@ export const POPULAR_PROGRAMS_DATA = [
     toneClass: 'tone-wic',
     iconEmoji: '◫',
     title: 'WIC',
-    desc: 'Nutrition support for women, infants, and children with practical guidance and requirements.',
-    linkText: 'See WIC Details →',
+    desc: 'It is nutrition assistance for pregnant women, new mothers, infants and young children including food benefits and participation requirements.',
+    linkText: 'Explore WIC →',
     query: 'WIC'
   },
   {
@@ -90,8 +90,8 @@ export const POPULAR_PROGRAMS_DATA = [
     toneClass: 'tone-ssi',
     iconEmoji: '◔',
     title: 'SSI',
-    desc: 'Understand supplemental income support, who it may help, and key limitations to know.',
-    linkText: 'View SSI Overview →',
+    desc: 'Understand Supplemental Security Income, who may qualify based on income, resources, age or disability and how to apply.',
+    linkText: 'Explore SSI →',
     query: 'SSI'
   },
   {
@@ -100,8 +100,8 @@ export const POPULAR_PROGRAMS_DATA = [
     toneClass: 'tone-ssdi',
     iconEmoji: '◎',
     title: 'SSDI',
-    desc: 'Learn how disability work history may affect SSDI and what information to prepare.',
-    linkText: 'Open SSDI Guide →',
+    desc: 'Learn how Social Security Disability Insurance works including work credits, disability requirements, benefit basics and application process.',
+    linkText: 'Check SSDI Benefits →',
     query: 'SSDI'
   },
   {
@@ -110,8 +110,8 @@ export const POPULAR_PROGRAMS_DATA = [
     toneClass: 'tone-sun',
     iconEmoji: '☀',
     title: 'SUN Bucks',
-    desc: 'Summer food support for children, state rollout notes, and guide links by location.',
-    linkText: 'Browse SUN Bucks →',
+    desc: 'Learn about summer grocery benefits for eligible school aged children including payment details, eligibility rules and state specific information.',
+    linkText: 'Explore SUN Bucks →',
     query: 'SUN Bucks'
   },
   {
@@ -120,8 +120,8 @@ export const POPULAR_PROGRAMS_DATA = [
     toneClass: 'tone-liheap',
     iconEmoji: '⚡',
     title: 'LIHEAP',
-    desc: 'Utility and energy assistance basics, state availability, and how to get started.',
-    linkText: 'Explore LIHEAP →',
+    desc: 'Explore energy assistance that may help eligible households with heating, cooling and energy bills. Understand income guidelines and how to apply.',
+    linkText: 'LIHEAP Benefits →',
     query: 'LIHEAP'
   }
 ];
@@ -130,45 +130,45 @@ export const EDITORIAL_CONTENT = {
   sources: {
     num: '01',
     icon: '⌕',
-    title: 'Know where information comes from.',
-    description: 'Benefit rules may vary by program and location. A trustworthy guide should identify the responsible agency and make source material easy to open and check.',
+    title: 'Know where the information comes from',
+    description: 'Benefit rules vary by program and location. We identify the agencies responsible for each program and link directly to official resources so readers can check the details themselves.',
     points: [
-      'Link to the responsible agency',
-      'Identify the program and location',
-      'State important limits and costs'
+      'Link to official agency resources',
+      'Identify the relevant program and location',
+      'Explain important limits and costs'
     ]
   },
   review: {
     num: '02',
     icon: '≡',
-    title: 'Turn complex rules into clear next steps.',
-    description: 'Readers should be able to tell what a benefit offers, who may qualify, what it could cost, and where an official application begins.',
+    title: 'Making it Easy to Digest',
+    description: 'Readers should understand what a benefit offers, who may qualify and what to expect before applying. We break down complex details without changing their meaning.',
     points: [
-      'Use plain-language explanations',
-      'Separate guidance from official applications',
-      'Clarify eligibility limitations'
+      'Use simple, easy to follow explanations',
+      'Separate our guidance from official applications',
+      'Clarify eligibility rules and limitations'
     ]
   },
   updates: {
     num: '03',
     icon: '↻',
-    title: 'Help readers spot what may have changed.',
-    description: 'Benefit information can shift over time. Guides should show actual checked dates, flag state differences, and identify the rules that may need confirmation.',
+    title: 'Help Readers Understand What May Have Changed',
+    description: 'Benefit rules, availability and requirements can change. We review important details, show when information was last checked and direct readers to current official sources for confirmation.',
     points: [
-      'Show genuine reviewed dates',
+      'Display genuine review dates',
       'Check for policy and program changes',
-      'Link readers to current official details'
+      'Link to current official information'
     ]
   },
   corrections: {
     num: '04',
     icon: '✎',
-    title: 'Make it easy to raise a question.',
-    description: 'A visible corrections pathway should allow readers to report inaccurate details and understand how concerns are reviewed and addressed.',
+    title: 'Give Readers A Way To Flag Incorrect Information',
+    description: 'Even carefully researched guides may need corrections. We provide a clear way to report outdated or inaccurate details and review reported issues against reliable sources.',
     points: [
-      'Offer a clear feedback contact',
-      'Review reported issues against sources',
-      'Explain corrections transparently'
+      'Provide an accessible feedback channel',
+      'Verify reported issues against official sources',
+      'Make relevant corrections transparently'
     ]
   }
 };

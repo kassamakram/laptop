@@ -6,9 +6,9 @@ export default function GuidesSection({ onSearch }) {
       <div className="container">
         <div className="section-head" style={{ display: 'flex', justifyContent: 'space-between', gap: '20px', alignItems: 'flex-end' }}>
           <div>
-            <div className="overline">Useful explanations</div>
-            <h2>Recently reviewed guides.</h2>
-            <p>Sample editorial cards for your real articles and their verified last-checked dates.</p>
+            <div className="overline">Guides to Read</div>
+            <h2>Helping You At Every Step</h2>
+            <p>We have written these useful guides about every benefit that helps at every step from finding the program to applying.</p>
           </div>
           <a
             href="#results"

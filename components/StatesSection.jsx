@@ -23,14 +23,9 @@ export default function StatesSection({ onGoState }) {
     <section className="section soft" id="states">
       <div className="container state-layout">
         <div className="state-copy reveal">
-          <div className="overline">Across the U.S.</div>
-          <h2>Benefits by <span style={{ color: 'var(--teal)' }}>state.</span></h2>
-          <p>Benefit names, application rules, and resources can vary by state. Start with a location-specific hub.</p>
-          <div className="checks">
-            <span><b>✓</b>Programs and resources for your state</span>
-            <span><b>✓</b>Guides and official agency links</span>
-            <span><b>✓</b>Helpful next steps and application guidance</span>
-          </div>
+          <div className="overline">Start Local</div>
+          <h2>See What Assistance Is Available in <span style={{ color: 'var(--teal)' }}>Your State</span></h2>
+          <p>Look into the benefits, assistance programs and helpful resources based on where you live.</p>
         </div>
 
         <div className="state-feature card lift reveal">
@@ -42,23 +37,24 @@ export default function StatesSection({ onGoState }) {
             />
           </div>
           <div>
-            <span className="eyebrow-tag">Featured state preview</span>
-            <h3>Benefits and Assistance in California</h3>
-            <div className="checks">
-              <span><b>✓</b>Food, health, and household support</span>
-              <span><b>✓</b>Program explanations and categories</span>
-            </div>
+            <span className="eyebrow-tag">Select Your State</span>
+            <h3>Assistance programs based on where you live</h3>
+            <p>See benefits, assistance programs and helpful resources for your state.</p>
             <button
               className="btn btn-primary btn-small"
-              onClick={() => onGoState && onGoState('California')}
+              type="button"
+              onClick={() => {
+                const input = document.getElementById('sideState');
+                if (input) input.focus();
+              }}
             >
-              Explore California →
+              Select Your State →
             </button>
           </div>
         </div>
 
         <form className="state-finder card reveal" id="sideFinder" onSubmit={handleSubmit}>
-          <h3>Find your state</h3>
+          <h3>Select Your State</h3>
           <div className="field">
             <label htmlFor="sideState">Select your state</label>
             <input
@@ -83,9 +79,8 @@ export default function StatesSection({ onGoState }) {
             )}
           </div>
           <button className="btn btn-outline" type="submit">
-            Open State Resources →
+            Select Your State →
           </button>
-          <p className="prototype-note">Preview hub currently demonstrates California only.</p>
         </form>
       </div>
     </section>

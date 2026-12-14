@@ -30,13 +30,14 @@ export default function Hero({ onGoState, onSearch, onGoHome }) {
     <section className="hero" id="home">
       <div className="container hero-grid">
         <div className="reveal">
-          <div className="overline">Explore resources with confidence</div>
+          <div className="overline">Benefits Made Clear</div>
           <h1>
-            Find Benefits and Assistance <span style={{ color: 'var(--teal-deep)' }}>That Fit Your Needs.</span>
+            Find Benefits That Match <span style={{ color: 'var(--teal-deep)' }}>Your Needs</span>
           </h1>
           <p>
-            Explore food assistance, health coverage, education funding, utility help, and affordable technology
-            resources — with clear explanations and useful next steps.
+            Stay updated with government benefits, food assistance, healthcare support, education
+            programs and technology resources. Understand basic requirements, compare available
+            options and find useful next steps.
           </p>
           <div className="hero-action">
             <a
@@ -47,7 +48,7 @@ export default function Hero({ onGoState, onSearch, onGoHome }) {
                 onGoHome && onGoHome('categories');
               }}
             >
-              Explore Benefits <span>→</span>
+              Available Benefits <span>→</span>
             </a>
             <a
               href="#states"
@@ -57,28 +58,8 @@ export default function Hero({ onGoState, onSearch, onGoHome }) {
                 onGoHome && onGoHome('states');
               }}
             >
-              Browse by State ↗
+              Browse By State ↗
             </a>
-          </div>
-          <div className="trustmini">
-            <span>
-              <svg>
-                <use href="#i-shield" />
-              </svg>
-              Independent guidance
-            </span>
-            <span>
-              <svg>
-                <use href="#i-file" />
-              </svg>
-              Clearly labeled resources
-            </span>
-            <span>
-              <svg>
-                <use href="#i-heart" />
-              </svg>
-              No account required
-            </span>
           </div>
         </div>
 
@@ -88,12 +69,12 @@ export default function Hero({ onGoState, onSearch, onGoHome }) {
             <svg className="icon-inline">
               <use href="#i-pin" />
             </svg>
-            Start with your location
+            Start Local
           </div>
           <form className="finder-card" id="heroFinder" onSubmit={handleSubmit}>
-            <span className="overline">Your starting point</span>
-            <h2>Where would you like to start?</h2>
-            <p>Get a more useful starting list by telling us where you live.</p>
+            <span className="overline">Start Local</span>
+            <h2>See What Assistance Is Available in Your State</h2>
+            <p>Look into the benefits, assistance programs and helpful resources based on where you live.</p>
 
             <div className="field">
               <label htmlFor="heroState">Your state</label>
@@ -139,7 +120,7 @@ export default function Hero({ onGoState, onSearch, onGoHome }) {
             </div>
 
             <button className="btn btn-primary" type="submit">
-              Find Resources <span>→</span>
+              Select Your State <span>→</span>
             </button>
 
             <div className="disclaimer">

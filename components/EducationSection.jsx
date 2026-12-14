@@ -5,9 +5,9 @@ export default function EducationSection({ onSearch }) {
     <section className="section" id="education">
       <div className="container">
         <div className="section-head">
-          <div className="overline">Learning and opportunity</div>
-          <h2>Education funding that opens doors.</h2>
-          <p>Find information about grants, scholarships, adult learning, and education funding by state.</p>
+          <div className="overline">Education &amp; Funding Opportunities</div>
+          <h2>Find the Support to Take Your Next Learning Step</h2>
+          <p>Education doesn&apos;t follow just one path. Whether you&apos;re planning for college, completing your high school education or building new career skills, check grants, scholarships and funding resources.</p>
         </div>
         <div className="education-layout">
           <article className="edu-feature card lift reveal">
@@ -17,9 +17,9 @@ export default function EducationSection({ onSearch }) {
               loading="lazy"
             />
             <div className="edu-feature-copy">
-              <span className="eyebrow-tag">Featured resource</span>
-              <h3>Education Grants &amp; Financial Aid</h3>
-              <p>Learn about grant and aid programs, requirements, and where to begin your research.</p>
+              <span className="eyebrow-tag">Scholarships &amp; Grants</span>
+              <h3>Scholarships &amp; Grants</h3>
+              <p>Check financial awards for college, school and career training. Learn about eligibility, application requirements and available opportunities.</p>
               <a
                 className="arrow link-arrow"
                 href="#results"
@@ -28,32 +28,12 @@ export default function EducationSection({ onSearch }) {
                   onSearch && onSearch('college grants');
                 }}
               >
-                Explore grants →
+                Check scholarships &amp; grants →
               </a>
             </div>
           </article>
 
           <div className="edu-side">
-            <a
-              href="#results"
-              className="edu-row card lift"
-              onClick={(e) => {
-                e.preventDefault();
-                onSearch && onSearch('scholarships');
-              }}
-            >
-              <span className="icon-square">
-                <svg>
-                  <use href="#i-cap" />
-                </svg>
-              </span>
-              <div>
-                <h3>Scholarships</h3>
-                <p>School, college and training opportunities</p>
-              </div>
-              <span className="arrow">→</span>
-            </a>
-
             <a
               href="#results"
               className="edu-row card lift"
@@ -68,8 +48,8 @@ export default function EducationSection({ onSearch }) {
                 </svg>
               </span>
               <div>
-                <h3>Adult Education</h3>
-                <p>GED and career-training resources</p>
+                <h3>Adult Education &amp; Training</h3>
+                <p>Discover GED preparation, adult learning programs, vocational training and career development opportunities.</p>
               </div>
               <span className="arrow">→</span>
             </a>
@@ -88,8 +68,8 @@ export default function EducationSection({ onSearch }) {
                 </svg>
               </span>
               <div>
-                <h3>State Funding</h3>
-                <p>Local education and training programs</p>
+                <h3>State Education Funding</h3>
+                <p>Learn about state funded grants, tuition assistance, workforce programs and local education resources.</p>
               </div>
               <span className="arrow">→</span>
             </a>
