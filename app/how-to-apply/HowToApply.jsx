@@ -14,47 +14,29 @@ const STATES = [
   'Wisconsin','Wyoming','Washington, D.C.'
 ];
 
-const STATE_HINTS = {
-  California: 'CalFresh · Medi-Cal · CalWORKs',
-  Texas: 'SNAP · Medicaid · TANF',
-  Florida: 'SNAP · Medicaid · Temporary Cash Assistance',
-  'New York': 'SNAP · Medicaid · HEAP'
-};
-
 const CATEGORY_CARDS = [
-  { cat: 'food',      accent: '#00a1a1', icon: '♧', title: 'Food & Nutrition Assistance', desc: 'Understand how to apply for food and grocery support.', sample: 'SNAP · WIC · SUN Bucks · School Meals' },
-  { cat: 'health',    accent: '#3688b9', icon: '♡', title: 'Healthcare Assistance', desc: 'Explore health coverage applications and enrollment resources.', sample: 'Medicaid · CHIP · Medicare Savings Programs' },
-  { cat: 'housing',   accent: '#75a79b', icon: '⌂', title: 'Housing Assistance', desc: 'Find housing agency information and application guidance.', sample: 'Section 8 · Public Housing · Rental Assistance' },
-  { cat: 'cash',      accent: '#c09a5c', icon: '$', title: 'Financial & Cash Assistance', desc: 'Explore financial support, unemployment and disability programs.', sample: 'SSI · SSDI · TANF · Unemployment' },
-  { cat: 'utility',   accent: '#efb44e', icon: 'ϟ', title: 'Utility & Energy Assistance', desc: 'Understand applications for electricity, heating and cooling help.', sample: 'LIHEAP · Weatherization · Local Utility Aid' },
-  { cat: 'education', accent: '#4b77bb', icon: '▤', title: 'Education & Student Assistance', desc: 'Learn about grants, student aid and education applications.', sample: 'FAFSA · Pell Grants · Head Start' },
-  { cat: 'technology',accent: '#008b97', icon: '▣', title: 'Phone, Internet & Technology', desc: 'Find connectivity discounts and other technology resources.', sample: 'Lifeline · Affordable Internet · Device Resources' },
+  { cat: 'food',      accent: '#00a1a1', icon: '♧', title: 'Food & Nutrition Assistance', desc: 'Learn how to apply for food and grocery support.' },
+  { cat: 'health',    accent: '#3688b9', icon: '♡', title: 'Healthcare Assistance', desc: 'Find application steps for health coverage and medical support.' },
+  { cat: 'housing',   accent: '#75a79b', icon: '⌂', title: 'Housing Assistance', desc: 'Check how to apply for affordable housing and rental support.' },
+  { cat: 'cash',      accent: '#c09a5c', icon: '$', title: 'Financial & Cash Assistance', desc: 'Understand how to apply for income, disability and cash support.' },
+  { cat: 'utility',   accent: '#efb44e', icon: 'ϟ', title: 'Utility & Energy Assistance', desc: 'Find help with electricity, heating and cooling costs.' },
+  { cat: 'education', accent: '#4b77bb', icon: '▤', title: 'Education & Student Assistance', desc: 'Look for applications for student aid, grants and early education.' },
+  { cat: 'technology',accent: '#008b97', icon: '▣', title: 'Internet & Technology', desc: 'Learn how to apply for connectivity and technology assistance.' },
 ];
 
 const PROGRAMS = [
-  { type: 'food',       tone: '#dff4ee', icon: '♧', badge: 'Food assistance',      title: 'SNAP / EBT',          desc: 'Find out how to apply for food assistance through the appropriate state SNAP agency.', link: '/how-to-apply-for-snap/', label: 'Read SNAP application guide ↗' },
-  { type: 'health',     tone: '#e4f1f9', icon: '♡', badge: 'Healthcare',           title: 'Medicaid',            desc: 'Understand health coverage applications and where to submit your information.', link: '/how-to-apply-for-medicaid/', label: 'Read Medicaid application guide ↗' },
-  { type: 'cash',       tone: '#fff3e0', icon: '◉', badge: 'Income support',       title: 'SSI',                 desc: 'Learn the steps for Supplemental Security Income and what to expect after applying.', link: '/how-to-apply-for-ssi/', label: 'Read SSI application guide ↗' },
-  { type: 'housing',    tone: '#e7f3f1', icon: '⌂', badge: 'Housing',              title: 'Section 8',           desc: 'Explore Housing Choice Voucher application information and local housing authorities.', link: '/how-to-apply-for-section-8/', label: 'Read Section 8 application guide ↗' },
-  { type: 'food',       tone: '#f0f6e8', icon: '▥', badge: 'Nutrition',            title: 'WIC',                 desc: 'Understand nutrition assistance enrollment for eligible women, infants and children.', link: '/how-to-apply-for-wic/', label: 'Read WIC application guide ↗' },
-  { type: 'utility',    tone: '#fff4e4', icon: 'ϟ', badge: 'Energy support',       title: 'LIHEAP',              desc: 'Find your local energy assistance office and review its application requirements.', link: '/how-to-apply-for-liheap/', label: 'Read LIHEAP application guide ↗' },
-  { type: 'health',     tone: '#e7f3fc', icon: '✚', badge: 'Healthcare',           title: 'CHIP',                desc: 'Explore health coverage application options for eligible children.', link: '/chip-application-guide/', label: 'Explore CHIP application guide ↗' },
-  { type: 'cash',       tone: '#eef1ff', icon: '◈', badge: 'Cash assistance',      title: 'TANF',                desc: 'Review state cash assistance application routes and related requirements.', link: '/tanf-application-guide/', label: 'Explore TANF application guide ↗' },
-  { type: 'education',  tone: '#edf2ff', icon: '▤', badge: 'Student aid',          title: 'FAFSA & Pell Grants', desc: 'Understand how to begin federal student aid applications and deadlines.', link: '/fafsa-application-guide/', label: 'Explore student aid guide ↗' },
-  { type: 'food',       tone: '#f5f5e7', icon: '☼', badge: 'Seasonal food help',   title: 'SUN Bucks',           desc: 'Explore summer food benefits for eligible children and state-specific procedures.', link: '/sun-bucks-application-guide/', label: 'Explore SUN Bucks guide ↗' },
-  { type: 'cash',       tone: '#f0eef9', icon: '◐', badge: 'Disability benefits',  title: 'SSDI',                desc: 'Review Social Security disability application steps and official resources.', link: '/how-to-apply-for-ssdi/', label: 'Read SSDI application guide ↗' },
-  { type: 'technology', tone: '#e4f5f7', icon: '▣', badge: 'Connectivity',         title: 'Lifeline',            desc: 'Learn about applying for eligible service discounts, not guaranteed free devices.', link: '/how-to-apply-for-lifeline/', label: 'Explore Lifeline application guide ↗' },
-];
-
-const TABS = [
-  { filter: 'all',       label: 'All programs' },
-  { filter: 'food',      label: 'Food' },
-  { filter: 'health',    label: 'Healthcare' },
-  { filter: 'housing',   label: 'Housing' },
-  { filter: 'cash',      label: 'Financial' },
-  { filter: 'utility',   label: 'Utilities' },
-  { filter: 'education', label: 'Education' },
-  { filter: 'technology',label: 'Technology' },
+  { type: 'food',       tone: '#dff4ee', icon: '♧', title: 'SNAP / EBT',          desc: 'Review the SNAP application steps, check your state’s requirements and find where to apply.', link: '/how-to-apply-for-snap/' },
+  { type: 'health',     tone: '#e4f1f9', icon: '♡', title: 'Medicaid',            desc: 'Check how to complete a Medicaid application, what information to prepare and where to submit it.', link: '/how-to-apply-for-medicaid/' },
+  { type: 'cash',       tone: '#fff3e0', icon: '◉', title: 'SSI',                 desc: 'Understand the SSI application process, prepare the required information and learn what happens next.', link: '/how-to-apply-for-ssi/' },
+  { type: 'housing',    tone: '#e7f3f1', icon: '⌂', title: 'Section 8',           desc: 'Review the application process, check local housing authority requirements and learn how to join a waiting list.', link: '/how-to-apply-for-section-8/' },
+  { type: 'food',       tone: '#f0f6e8', icon: '▥', title: 'WIC',                 desc: 'Check WIC eligibility, learn how to schedule an appointment and prepare for enrollment.', link: '/how-to-apply-for-wic/' },
+  { type: 'utility',    tone: '#fff4e4', icon: 'ϟ', title: 'LIHEAP',              desc: 'Find out how to apply for energy assistance, what documents you may need and where to submit your application.', link: '/how-to-apply-for-liheap/' },
+  { type: 'health',     tone: '#e7f3fc', icon: '✚', title: 'CHIP',                desc: 'Review children’s health coverage requirements and learn how to complete an application.', link: '/chip-application-guide/' },
+  { type: 'cash',       tone: '#eef1ff', icon: '◈', title: 'TANF',                desc: 'Check your state’s TANF requirements and follow the steps to apply for cash assistance.', link: '/tanf-application-guide/' },
+  { type: 'education',  tone: '#edf2ff', icon: '▤', title: 'FAFSA & Pell Grants', desc: 'Learn how to complete the FAFSA, submit required information and meet important deadlines.', link: '/fafsa-application-guide/' },
+  { type: 'food',       tone: '#f5f5e7', icon: '☼', title: 'SUN Bucks',           desc: 'Check your state’s enrollment process and find out whether your child needs separate application.', link: '/sun-bucks-application-guide/' },
+  { type: 'cash',       tone: '#f0eef9', icon: '◐', title: 'SSDI',                desc: 'Review the disability application steps, gather supporting information and learn how to apply through Social Security.', link: '/how-to-apply-for-ssdi/' },
+  { type: 'technology', tone: '#e4f5f7', icon: '▣', title: 'Lifeline',            desc: 'Check the eligibility requirements, prepare your information and learn how to apply for monthly service discount.', link: '/how-to-apply-for-lifeline/' },
 ];
 
 const ICONS = {
@@ -66,13 +48,8 @@ const ICONS = {
   checkCircle: <><circle cx="12" cy="12" r="9" /><path d="m8.2 12.2 2.6 2.6 5-5.4" /></>,
   home: <><path d="m4 11 8-6.5 8 6.5" /><path d="M6 10v9h12v-9" /></>,
   check: <path d="m5 12.5 4.5 4.5L19 7.5" />,
-  route: <><circle cx="6" cy="18" r="2" /><circle cx="18" cy="6" r="2" /><path d="M8 18h6.5a3.5 3.5 0 0 0 0-7h-5a3.5 3.5 0 0 1 0-7H16" /></>,
-  list: <><rect x="4" y="5" width="16" height="14" rx="2" /><path d="M8 10h8M8 14h6" /></>,
-  frame: <><rect x="4" y="4" width="16" height="16" rx="3" /><rect x="9" y="9" width="6" height="6" rx="1.2" /></>,
-  clock: <><circle cx="12" cy="12" r="8.5" /><path d="M12 7.5V12l3 2" /></>,
   arrowRight: <path d="M5 12h14m-5-5 5 5-5 5" />,
   arrowLeft: <path d="M19 12H5m5-5-5 5 5 5" />,
-  arrowUpRight: <path d="M7 17 17 7M8 7h9v9" />,
 };
 
 function Icon({ name }) {
@@ -84,27 +61,12 @@ function Icon({ name }) {
 }
 
 const ROADMAP_STEPS = [
-  { short: 'Discover programs',     nav: '1. Discover programs',        icon: 'search',      title: 'Discover programs',   desc: 'Find benefits and assistance programs that may fit your needs, such as food, healthcare, housing and financial support.', points: ['Browse support categories', 'Identify the program you want to explore'], link: 'Explore government benefits', url: '/find-government-benefits/', art: ['search', 'home', 'check'] },
-  { short: 'Check eligibility',     nav: '2. Check eligibility',        icon: 'shield',      title: 'Check eligibility',   desc: 'Review the program-specific rules before you start. Income, household size, age and residency requirements can differ.', points: ['Read the official eligibility criteria', 'Check state and household rules'], link: 'Explore eligibility guides', url: '#popular', art: ['shield', 'home', 'check'] },
-  { short: 'Gather documents',      nav: '3. Gather documents',         icon: 'file',        title: 'Gather documents',    desc: 'Find out what the responsible agency asks applicants to provide. You may not need every document in a general guide.', points: ['Check identity and address requirements', 'Prepare clear, current documents if requested'], link: 'View document checklist', url: '#documents', art: ['file', 'home', 'check'] },
-  { short: 'Find official application', nav: '4. Find official application', icon: 'external', title: 'Find the official application', desc: 'Use the administering agency’s official portal, approved partner or local office. Avoid sites that promise guaranteed approval.', points: ['Confirm the website is official', 'Review application methods and deadlines'], link: 'Find state application resources', url: '#states', art: ['external', 'home', 'check'] },
-  { short: 'Submit information',    nav: '5. Submit information',       icon: 'pencil',      title: 'Submit information',  desc: 'Follow the agency’s instructions, double-check your answers, and save any confirmation or reference number you receive.', points: ['Complete all required sections', 'Keep a copy of your confirmation'], link: 'Browse application guides', url: '#popular', art: ['pencil', 'home', 'check'] },
-  { short: 'Check status',          nav: '6. Check status',             icon: 'checkCircle', title: 'Check status',        desc: 'Use the agency’s portal for updates and respond promptly if it requests more information. Appeal and renewal rules vary.', points: ['Track your status through the agency', 'Review appeals and renewal instructions'], link: 'Understand your next steps', url: '#after', art: ['checkCircle', 'home', 'check'] },
-];
-
-const ROADMAP_FEATURES = [
-  { icon: 'list',  title: 'Prepare with a checklist', desc: 'Know what information and documents to check before starting.' },
-  { icon: 'frame', title: 'Follow clear guidance',    desc: 'Understand each stage and where to find official instructions.' },
-  { icon: 'clock', title: 'Stay informed',            desc: 'Learn what to do after submitting and where to check your status.' },
-];
-
-const ROADMAP_RESOURCES = [
-  { title: 'Document checklist',        desc: 'Review common documents and tick off what you have ready.', url: '#documents', label: 'Open checklist' },
-  { title: 'Application guides',        desc: 'Program-by-program guides for SNAP, Medicaid, SSI and more.', url: '#popular', label: 'Browse guides' },
-  { title: 'State resources',           desc: 'Find where to start in your state and which agency to contact.', url: '#states', label: 'Find your state' },
-  { title: 'After you apply',           desc: 'What to do about pending, incomplete or denied applications.', url: '#after', label: 'See next steps' },
-  { title: 'Common questions',          desc: 'Quick answers about applying, eligibility and status checks.', url: '#faq', label: 'Read the FAQ' },
-  { title: 'USA.gov Benefit Finder',    desc: 'An official government tool to explore programs you may qualify for.', url: 'https://www.usa.gov/benefit-finder', label: 'Visit USA.gov', external: true },
+  { nav: '1. Find The Right Programs',              icon: 'search',      title: 'Find The Right Programs',              desc: 'Start by identifying benefits that match your needs, from food and healthcare to housing and financial assistance.', points: ['Browse available benefit categories.', 'Identify programs that may suit your situation.'], art: ['search', 'home', 'check'] },
+  { nav: '2. Check The Eligibility Rules',          icon: 'shield',      title: 'Check The Eligibility Rules',          desc: 'Review the program’s requirements before applying. Income, household size, age, and state of residence can all affect eligibility.', points: ['Read the official eligibility criteria.', 'Check income and household requirements.'], art: ['shield', 'home', 'check'] },
+  { nav: '3. Prepare Your Documents',               icon: 'file',        title: 'Prepare Your Documents',               desc: 'Check which documents the program requires and gather them before starting your application.', points: ['Review identity, income and address requirements.', 'Prepare clear and up to date documents.'], art: ['file', 'home', 'check'] },
+  { nav: '4. Visit The Official Application Channel', icon: 'external',  title: 'Visit The Official Application Channel', desc: 'Find the responsible agency’s website, approved application portal or local office to begin the process.', points: ['Verify that you’re using an official source.', 'Check available application methods and deadlines.'], art: ['external', 'home', 'check'] },
+  { nav: '5. Complete And Submit Your Application', icon: 'pencil',      title: 'Complete And Submit Your Application', desc: 'Follow the agency’s instructions, provide accurate information and review your answers before submitting.', points: ['Complete all required application sections.', 'Save your confirmation or reference number.'], art: ['pencil', 'home', 'check'] },
+  { nav: '6. Track Your Application Status',        icon: 'checkCircle', title: 'Track Your Application Status',        desc: 'Check for updates from the responsible agency and respond if it requests additional information.', points: ['Follow up through the official application portal.', 'Check approval, renewal and appeal instructions.'], art: ['checkCircle', 'home', 'check'] },
 ];
 
 function RoadmapArt({ icon, rows }) {
@@ -129,28 +91,41 @@ function RoadmapArt({ icon, rows }) {
       {/* magnifier badge */}
       <circle cx="238" cy="188" r="33" fill="#fff" stroke="#0f8d94" strokeWidth="7" />
       <g color="#0f6f78" fill="none" stroke="currentColor" strokeWidth="1.9" strokeLinecap="round" strokeLinejoin="round">
-        <svg x="222" y="172" viewBox="0 0 24 24" width="32" height="32">{ICONS[icon === 'search' ? 'search' : icon]}</svg>
+        <svg x="222" y="172" viewBox="0 0 24 24" width="32" height="32">{ICONS[icon]}</svg>
       </g>
     </svg>
   );
 }
 
 const CHECK_ITEMS = [
-  'I found the correct official agency',
-  'I reviewed this program\u2019s eligibility rules',
-  'I checked which documents are required',
-  'I gathered current supporting documents, if needed',
-  'I checked application methods and deadlines',
-  'I know how to follow up after submitting',
+  'Proof of Identity (Driver’s License/ State ID/ Passport)',
+  'Proof of Address (Utility Bill/ Lease Agreement/ Bank Statement)',
+  'Proof of Income (Pay Stubs/ Tax Returns/ Benefit Statements)',
+  'Social Security Number (Social Security Card/ SSN Verification)',
+  'Household Information (Birth Certificates/ Marriage Certificate)',
+  'Employment Records (Employer Letter/ Recent Pay Stubs/ Unemployment Records)',
+];
+
+const AFTER_STEPS = [
+  { num: '1', title: 'Application Review', desc: 'The agency reviews your information and checks whether you meet the program requirements.' },
+  { num: '2', title: 'Additional Information', desc: 'Respond to requests for missing documents, verification or other details before the given deadline.' },
+  { num: '3', title: 'Application Decision', desc: 'Check your application status and review the agency’s decision including any next steps or instructions.' },
+  { num: '4', title: 'Renewal or Appeal', desc: 'Learn how to renew your benefits, report changes or appeal a decision if your application is denied.' },
+];
+
+const HELP_ROWS = [
+  { icon: '⌂', title: 'Local Government Benefits Offices', desc: 'Contact your state or local agency for program information, application support and updates.' },
+  { icon: '♡', title: 'Healthcare Enrollment Assistance', desc: 'Get guidance on health coverage applications through approved enrollment resources.' },
+  { icon: '▤', title: 'Housing and Community Organizations', desc: 'Find local housing agencies and community organizations that can help you understand available assistance.' },
+  { icon: '✓', title: 'Nonprofit Application Assistance', desc: 'Check whether trusted nonprofits offer free application guidance or referrals to relevant programs.' },
 ];
 
 const FAQ_ITEMS = [
-  { q: 'Can I apply for government benefits online?', a: 'Many programs offer online applications. Some also offer phone, in-person or other application methods. Follow the instructions from the agency managing the program.' },
-  { q: 'Can I apply for multiple government benefits?', a: 'In many situations, yes. Each program has its own eligibility criteria and application rules, so review them separately.' },
-  { q: 'Do all benefits use the same application process?', a: 'No. Food, healthcare, housing, education and income-support programs may be managed by different federal, state or local agencies.' },
-  { q: 'Can I apply for benefits in another state?', a: 'Many state-administered programs require you to apply in your state of residence. Confirm the residency requirements for the specific program.' },
-  { q: 'How do I check my application status?', a: 'Use the official agency application portal, reference number or contact details. Free Benefits Insider cannot view your application records.' },
-  { q: 'Does Free Benefits Insider accept applications?', a: 'No. Free Benefits Insider is an independent information website, not a government agency or application processor. Apply through the program\u2019s official agency or authorized provider.' },
+  { q: 'Can I apply for multiple government benefits?', a: 'Yes, you can apply for multiple programs if you meet each program’s eligibility requirements.' },
+  { q: 'Do all benefits use the same application process?', a: 'No, each program has its own application steps, eligibility rules and required documents.' },
+  { q: 'Can I apply for benefits in another state?', a: 'Generally, you must apply in the state where you live as most programs have state specific requirements.' },
+  { q: 'How do I check my application status?', a: 'Visit the official agency portal or contact the office where you submitted your application.' },
+  { q: 'Does Free Benefits Insider accept applications?', a: 'No, Free Benefits Insider is an independent information website not a government agency or application portal. We direct readers to official application resources.' },
 ];
 
 /* ---------- Component ---------- */
@@ -163,7 +138,6 @@ export default function HowToApply() {
   const [checkboxes, setCheckboxes] = useState(CHECK_ITEMS.map(() => false));
   const [openFaq, setOpenFaq] = useState(0);
   const [roadStep, setRoadStep] = useState(0);
-  const [roadView, setRoadView] = useState('roadmap');
 
   const revealObserver = useRef(null);
 
@@ -171,16 +145,6 @@ export default function HowToApply() {
   const visiblePrograms = programFilter === 'all'
     ? PROGRAMS
     : PROGRAMS.filter((p) => p.type === programFilter);
-
-  const readyCount = checkboxes.filter(Boolean).length;
-
-  const stateHint = selectedState
-    ? STATE_HINTS[selectedState] || 'SNAP · Medicaid · Cash assistance and other state services'
-    : null;
-
-  const stateLink = selectedState
-    ? `/benefits-by-state/?state=${encodeURIComponent(selectedState.toLowerCase().replaceAll(' ', '-'))}`
-    : '/benefits-by-state/';
 
   const step = ROADMAP_STEPS[roadStep];
 
@@ -210,17 +174,22 @@ export default function HowToApply() {
     document.getElementById('popular')?.scrollIntoView({ behavior: 'smooth' });
   };
 
+  const handleStateChange = (value) => {
+    setSelectedState(value);
+    if (value && typeof window !== 'undefined') {
+      window.location.href = `/benefits-by-state/?state=${encodeURIComponent(value.toLowerCase().replaceAll(' ', '-'))}`;
+    }
+  };
+
   const toggleCheck = (idx) => {
     setCheckboxes((prev) => prev.map((v, i) => (i === idx ? !v : v)));
   };
-
-  const resetChecks = () => setCheckboxes(CHECK_ITEMS.map(() => false));
 
   const goRoad = (next) => {
     setRoadStep((prev) => (next + ROADMAP_STEPS.length) % ROADMAP_STEPS.length);
   };
 
-  const handleRoadKey = (e, idx) => {
+  const handleRoadKey = (e) => {
     if (!['ArrowRight', 'ArrowLeft', 'Home', 'End'].includes(e.key)) return;
     e.preventDefault();
     if (e.key === 'Home') setRoadStep(0);
@@ -237,78 +206,56 @@ export default function HowToApply() {
           <div className="fbi-container">
             <div className="fbi-hero-grid">
               <div className="fbi-hero-copy fbi-reveal">
-                <div className="fbi-eyebrow">Government benefits application guide</div>
-                <h1>Find out <span className="fbi-teal">how to apply</span> for benefits.</h1>
+                <div className="fbi-eyebrow">Government Benefits Application Guide</div>
+                <h1>Know What To Do <span className="fbi-teal">Before You Apply</span></h1>
                 <p>
-                  From food assistance and healthcare to housing and financial support, explore simple
-                  application steps and find official resources for the programs you need.
+                  Understand how to apply for government assistance, prepare the right documents and follow
+                  the steps for programs covering food, healthcare, housing and financial support. Find clear
+                  guidance and official application resources to help you move forward.
                 </p>
                 <div className="fbi-actions">
-                  <a className="fbi-btn" href="#categories">Browse Application Guides <span className="fbi-arrow">↗</span></a>
-                  <a className="fbi-btn fbi-btn-light" href="/find-government-benefits/">Find Benefits by Category <span className="fbi-arrow">↗</span></a>
-                </div>
-                <div className="fbi-hero-points">
-                  <span>Step-by-step guidance</span>
-                  <span>Official resource links</span>
-                  <span>Programs by state</span>
+                  <a className="fbi-btn" href="#categories">Application Guides <span className="fbi-arrow">↗</span></a>
+                  <a className="fbi-btn fbi-btn-light" href="/find-government-benefits/">Browse Benefits <span className="fbi-arrow">↗</span></a>
                 </div>
               </div>
 
               <div className="fbi-hero-visual fbi-reveal">
-                <div className="fbi-float-note"><i>✓</i> Start with the right program</div>
                 <div className="fbi-navigator">
                   <div className="fbi-navigator-head">
                     <div>
-                      <div className="fbi-tiny-tag">YOUR APPLICATION STARTING POINT</div>
-                      <h3>Where would you like to begin?</h3>
+                      <div className="fbi-tiny-tag">Benefits by State</div>
+                      <h3>Find an Application Guide For Your Benefit</h3>
                     </div>
-                    <div className="fbi-counter">01 / Explore</div>
                   </div>
                   <div className="fbi-navigator-body">
                     <div className="fbi-field">
-                      <label htmlFor="hero-category">What type of assistance do you need?</label>
                       <select
                         id="hero-category"
+                        aria-label="Benefit type"
                         value={heroCategory}
                         onChange={(e) => setHeroCategory(e.target.value)}
                       >
-                        <option value="all">Choose a benefits category</option>
-                        <option value="food">Food &amp; nutrition</option>
-                        <option value="health">Healthcare coverage</option>
-                        <option value="housing">Housing support</option>
-                        <option value="cash">Cash &amp; disability support</option>
-                        <option value="utility">Utility &amp; energy help</option>
-                        <option value="education">Education &amp; student assistance</option>
-                        <option value="technology">Technology &amp; connectivity</option>
+                        <option value="all">Select your benefit</option>
+                        {CATEGORY_CARDS.map((c) => <option key={c.cat} value={c.cat}>{c.title}</option>)}
                       </select>
                     </div>
                     <div className="fbi-field">
-                      <label htmlFor="hero-state">Where do you live?</label>
                       <select
                         id="hero-state"
+                        aria-label="State"
                         value={heroState}
                         onChange={(e) => setHeroState(e.target.value)}
                       >
-                        <option value="">Select your state (optional)</option>
+                        <option value="">Select your state</option>
                         {STATES.map((st) => <option key={st} value={st}>{st}</option>)}
                       </select>
                     </div>
                     <button className="fbi-btn" onClick={handleHeroFind}>
-                      Explore Application Guides <span className="fbi-arrow">→</span>
+                      Application Guides <span className="fbi-arrow">→</span>
                     </button>
-                    <div className="fbi-navigator-note">
-                      <span>ⓘ</span>
-                      <span>Free Benefits Insider does not accept applications, determine eligibility or issue benefits.</span>
-                    </div>
                   </div>
                 </div>
-                <div className="fbi-float-note fbi-bottom"><i>↗</i> Find official application links</div>
               </div>
-            </div>
-
-            <div className="fbi-hero-bottom">
-              <strong>Before you apply</strong>
-              <span>Every program has its own eligibility rules, forms, deadlines and application process. Verify the details with the responsible agency.</span>
             </div>
           </div>
         </section>
@@ -317,14 +264,9 @@ export default function HowToApply() {
         <section className="fbi-section" id="categories">
           <div className="fbi-container fbi-category-layout">
             <div className="fbi-sticky-copy fbi-reveal">
-              <div className="fbi-eyebrow">01 / Choose your next step</div>
-              <h2>What would you like <span className="fbi-teal">to apply for?</span></h2>
-              <p>Select a benefits category to see the programs it covers and jump straight to the relevant application guides.</p>
-              <div className="fbi-pill-list">
-                <span className="fbi-pill">7 assistance categories</span>
-                <span className="fbi-pill">Clear next steps</span>
-                <span className="fbi-pill">Program-specific guides</span>
-              </div>
+              <div className="fbi-eyebrow">Choose Your Next Step</div>
+              <h2>Find Application Guidance <span className="fbi-teal">By Benefit Type</span></h2>
+              <p>Choose the type of assistance you need to find relevant programs, understand application requirements and find step by step guidance.</p>
             </div>
             <div>
               <div className="fbi-cat-stack">
@@ -334,20 +276,15 @@ export default function HowToApply() {
                     className={`fbi-cat-card fbi-reveal${programFilter === c.cat ? ' fbi-selected' : ''}`}
                     style={{ '--fbi-accent': c.accent }}
                     href="#popular"
-                    onClick={() => filterPrograms(c.cat)}
+                    onClick={() => filterPrograms(programFilter === c.cat ? 'all' : c.cat)}
                   >
                     <span className="fbi-cat-icon">{c.icon}</span>
                     <div>
                       <h3>{c.title}</h3>
                       <p>{c.desc}</p>
-                      <span className="fbi-sample">{c.sample}</span>
                     </div>
-                    <span className="fbi-go">Explore guides <span>↗</span></span>
                   </a>
                 ))}
-              </div>
-              <div className="fbi-small-disclose">
-                Each category leads to informational guides. Official applications are completed with the program or administering agency.
               </div>
             </div>
           </div>
@@ -357,186 +294,104 @@ export default function HowToApply() {
         <section className="fbi-section fbi-section-alt" id="popular">
           <div className="fbi-container">
             <div className="fbi-section-head fbi-reveal">
-              <div className="fbi-eyebrow">02 / Popular application guides</div>
+              <div className="fbi-eyebrow">Popular Application Guides</div>
               <div className="fbi-head-row">
                 <div>
-                  <h2>Popular benefits.<br /><span className="fbi-teal">Start with a guide.</span></h2>
-                  <p>Choose a program to learn about applying, important requirements and where to find its official application instructions.</p>
+                  <h2>Find Step by Step Guides <span className="fbi-teal">For Popular Benefits</span></h2>
+                  <p>Learn how to apply for programs like SNAP, WIC, Medicaid and more. Understand the application process, prepare what you need and find official resources for your next step.</p>
                 </div>
-                <span className="fbi-section-number">APPLICATION RESOURCE HUB</span>
               </div>
-            </div>
-
-            <div className="fbi-program-tools fbi-reveal">
-              <div className="fbi-tabs" role="group" aria-label="Filter application programs">
-                {TABS.map((t) => (
-                  <button
-                    key={t.filter}
-                    className={`fbi-tab${programFilter === t.filter ? ' fbi-active' : ''}`}
-                    aria-pressed={programFilter === t.filter}
-                    onClick={() => filterPrograms(t.filter)}
-                  >
-                    {t.label}
-                  </button>
-                ))}
-              </div>
-              <span className="fbi-micro">{visiblePrograms.length} guide{visiblePrograms.length === 1 ? '' : 's'} to explore</span>
             </div>
 
             <div className="fbi-program-grid">
-              {PROGRAMS.map((p) => {
-                const hidden = programFilter !== 'all' && p.type !== programFilter;
-                if (hidden) return null;
-                return (
-                  <article
-                    key={p.title}
-                    className="fbi-program-card fbi-reveal"
-                    style={{ '--fbi-tone': p.tone }}
-                  >
-                    <div className="fbi-top">
-                      <span className="fbi-bigicon">{p.icon}</span>
-                      <span className="fbi-badge">{p.badge}</span>
-                    </div>
-                    <div className="fbi-body">
-                      <h3>{p.title}</h3>
-                      <p>{p.desc}</p>
-                      <a href={p.link}>{p.label}</a>
-                    </div>
-                  </article>
-                );
-              })}
+              {visiblePrograms.map((p) => (
+                <article
+                  key={p.title}
+                  className="fbi-program-card fbi-reveal"
+                  style={{ '--fbi-tone': p.tone }}
+                >
+                  <div className="fbi-top">
+                    <span className="fbi-bigicon">{p.icon}</span>
+                  </div>
+                  <div className="fbi-body">
+                    <h3><a href={p.link}>{p.title}</a></h3>
+                    <p>{p.desc}</p>
+                  </div>
+                </article>
+              ))}
             </div>
-
-            {visiblePrograms.length === 0 && (
-              <div className="fbi-empty">No guides in this category yet. Explore another category or browse all programs.</div>
-            )}
-
-            <p className="fbi-micro" style={{ marginTop: 20 }}>
-              Guide links are suggested internal URLs for website development. Confirm published slugs and guide content before going live.
-            </p>
           </div>
         </section>
 
-        {/* ===== ROADMAP ===== */}
+        {/* ===== APPLICATION PROCESS ===== */}
         <section className="fbi-ar" id="steps">
           <div className="fbi-container">
             <div className="fbi-ar-grid">
               <div className="fbi-ar-copy fbi-reveal">
-                <div className="fbi-eyebrow">02 / Application roadmap</div>
-                <h2>Application<br />help,<br /><span className="fbi-teal">without the<br />guesswork.</span></h2>
+                <div className="fbi-eyebrow">The Application Process</div>
+                <h2>Six Steps From <span className="fbi-teal">Finding Benefits To Submitting Your Application</span></h2>
                 <p>
-                  Understand the application process from start to finish. Follow clear steps to explore programs,
-                  prepare documents, apply through official agencies, and stay informed.
+                  Follow these six steps to find relevant programs, understand eligibility, prepare your documents
+                  and apply through the right channels.
                 </p>
-                <div className="fbi-ar-btns">
-                  <a className="fbi-btn" href="#documents">View document checklist <Icon name="arrowUpRight" /></a>
-                  <a className="fbi-btn fbi-btn-light" href="#popular">Browse application guides</a>
-                </div>
-                <div className="fbi-ar-note">
-                  <Icon name="check" />
-                  <span>Independent guidance · Official agencies make all decisions</span>
-                </div>
               </div>
 
               <div className="fbi-ar-main fbi-reveal">
-                <div className="fbi-ar-toggle-row">
-                  <div className="fbi-ar-toggle" role="group" aria-label="Choose a view">
-                    <button type="button" aria-pressed={roadView === 'roadmap'} onClick={() => setRoadView('roadmap')}>
-                      <Icon name="route" /> Application roadmap
+                <div className="fbi-ar-stepper" role="tablist" aria-label="Application steps">
+                  {ROADMAP_STEPS.map((s, i) => (
+                    <button
+                      key={s.nav}
+                      type="button"
+                      role="tab"
+                      id={`roadtab${i}`}
+                      aria-controls="roadpanel"
+                      aria-selected={roadStep === i}
+                      tabIndex={roadStep === i ? 0 : -1}
+                      onClick={() => setRoadStep(i)}
+                      onKeyDown={handleRoadKey}
+                    >
+                      <span className="fbi-ar-dot"><Icon name={s.icon} /></span>
+                      <span>{s.nav}</span>
                     </button>
-                    <button type="button" aria-pressed={roadView === 'resources'} onClick={() => setRoadView('resources')}>
-                      <Icon name="list" /> Resources &amp; guides
-                    </button>
-                  </div>
+                  ))}
                 </div>
 
-                {roadView === 'roadmap' ? (
-                  <>
-                    <div className="fbi-ar-stepper" role="tablist" aria-label="Application steps">
-                      {ROADMAP_STEPS.map((s, i) => (
-                        <button
-                          key={s.nav}
-                          type="button"
-                          role="tab"
-                          id={`roadtab${i}`}
-                          aria-controls="roadpanel"
-                          aria-selected={roadStep === i}
-                          tabIndex={roadStep === i ? 0 : -1}
-                          onClick={() => setRoadStep(i)}
-                          onKeyDown={(e) => handleRoadKey(e, i)}
-                        >
-                          <span className="fbi-ar-dot"><Icon name={s.icon} /></span>
-                          <span>{s.nav}</span>
-                        </button>
-                      ))}
+                <div className="fbi-ar-card" role="tabpanel" id="roadpanel" aria-labelledby={`roadtab${roadStep}`} aria-live="polite">
+                  <div className="fbi-ar-card-body">
+                    <div>
+                      <div className="fbi-ar-step-label">Step {roadStep + 1} of {ROADMAP_STEPS.length}</div>
+                      <h3>{step.title}</h3>
+                      <p className="fbi-ar-desc">{step.desc}</p>
+                      <ul className="fbi-ar-points">
+                        {step.points.map((pt) => (
+                          <li key={pt}><Icon name="checkCircle" /> {pt}</li>
+                        ))}
+                      </ul>
                     </div>
-
-                    <div className="fbi-ar-card" role="tabpanel" id="roadpanel" aria-labelledby={`roadtab${roadStep}`} aria-live="polite">
-                      <div className="fbi-ar-card-body">
-                        <div>
-                          <div className="fbi-ar-step-label">Step {roadStep + 1} of {ROADMAP_STEPS.length}</div>
-                          <h3>{step.title}</h3>
-                          <p className="fbi-ar-desc">{step.desc}</p>
-                          <ul className="fbi-ar-points">
-                            {step.points.map((pt) => (
-                              <li key={pt}><Icon name="checkCircle" /> {pt}</li>
-                            ))}
-                          </ul>
-                          <a className="fbi-ar-link" href={step.url}>{step.link} <Icon name="arrowRight" /></a>
-                        </div>
-                        <div className="fbi-ar-art"><RoadmapArt icon={step.icon} rows={step.art} /></div>
-                      </div>
-
-                      <div className="fbi-ar-card-foot">
-                        <span className="fbi-ar-journey">Your application journey</span>
-                        <span className="fbi-ar-bar" aria-hidden="true">
-                          <i style={{ width: `${((roadStep + 1) / ROADMAP_STEPS.length) * 100}%` }} />
-                        </span>
-                        <span className="fbi-ar-count">Step {roadStep + 1} of {ROADMAP_STEPS.length}</span>
-                        <div className="fbi-ar-arrows">
-                          <button type="button" className="fbi-ar-prev" onClick={() => goRoad(roadStep - 1)} aria-label="Previous step" disabled={roadStep === 0}>
-                            <Icon name="arrowLeft" />
-                          </button>
-                          <button
-                            type="button"
-                            className="fbi-ar-next"
-                            onClick={() => goRoad(roadStep + 1)}
-                            aria-label={roadStep === ROADMAP_STEPS.length - 1 ? 'Start again' : 'Next step'}
-                          >
-                            <Icon name="arrowRight" />
-                          </button>
-                        </div>
-                      </div>
-                    </div>
-                  </>
-                ) : (
-                  <div className="fbi-ar-res">
-                    {ROADMAP_RESOURCES.map((r) => (
-                      <a key={r.title} href={r.url} {...(r.external ? { target: '_blank', rel: 'noopener noreferrer' } : {})}>
-                        <strong>{r.title}</strong>
-                        <span>{r.desc}</span>
-                        <em>{r.label} →</em>
-                      </a>
-                    ))}
+                    <div className="fbi-ar-art"><RoadmapArt icon={step.icon} rows={step.art} /></div>
                   </div>
-                )}
+
+                  <div className="fbi-ar-card-foot">
+                    <span className="fbi-ar-bar" aria-hidden="true">
+                      <i style={{ width: `${((roadStep + 1) / ROADMAP_STEPS.length) * 100}%` }} />
+                    </span>
+                    <div className="fbi-ar-arrows">
+                      <button type="button" className="fbi-ar-prev" onClick={() => goRoad(roadStep - 1)} aria-label="Previous step" disabled={roadStep === 0}>
+                        <Icon name="arrowLeft" />
+                      </button>
+                      <button
+                        type="button"
+                        className="fbi-ar-next"
+                        onClick={() => goRoad(roadStep + 1)}
+                        aria-label={roadStep === ROADMAP_STEPS.length - 1 ? 'Start again' : 'Next step'}
+                      >
+                        <Icon name="arrowRight" />
+                      </button>
+                    </div>
+                  </div>
+                </div>
               </div>
             </div>
-
-            <div className="fbi-ar-feats">
-              {ROADMAP_FEATURES.map((f) => (
-                <div className="fbi-ar-feat fbi-reveal" key={f.title}>
-                  <span className="fbi-ar-feat-icon"><Icon name={f.icon} /></span>
-                  <h3>{f.title}</h3>
-                  <p>{f.desc}</p>
-                </div>
-              ))}
-            </div>
-
-            <p className="fbi-ar-foot">
-              Free Benefits Insider is an independent information resource. We do not determine eligibility, submit applications, or guarantee approval.{' '}
-              <a href="/find-government-benefits/">Explore benefit resources →</a>
-            </p>
           </div>
         </section>
 
@@ -545,48 +400,26 @@ export default function HowToApply() {
           <div className="fbi-container">
             <div className="fbi-state-band fbi-reveal">
               <div>
-                <div className="fbi-eyebrow" style={{ color: '#8bdad8' }}>04 / Explore by location</div>
-                <h2>Find your state&apos;s <span style={{ color: '#7fe0d7' }}>application resources.</span></h2>
+                <div className="fbi-eyebrow" style={{ color: '#8bdad8' }}>Application Resources by State</div>
+                <h2>Get Application Guidance <span style={{ color: '#7fe0d7' }}>For Your State</span></h2>
                 <p style={{ margin: '19px 0' }}>
-                  SNAP, Medicaid, cash assistance and other programs may have different application portals in different states. Start with the state where you live.
+                  Government benefit applications, eligibility rules and local agency contacts can vary by state.
+                  Select your state to find relevant application resources.
                 </p>
-                <div className="fbi-hero-points" style={{ color: '#cae4e3' }}>
-                  <span>State program guidance</span>
-                  <span>Official agency websites</span>
-                </div>
               </div>
               <div className="fbi-state-card">
-                <h3>Where do you want to apply?</h3>
+                <h3>Which State Do You Live In?</h3>
                 <div className="fbi-field">
-                  <label htmlFor="state-main">Select a U.S. state</label>
                   <select
                     id="state-main"
+                    aria-label="Which state do you live in?"
                     value={selectedState}
-                    onChange={(e) => setSelectedState(e.target.value)}
+                    onChange={(e) => handleStateChange(e.target.value)}
                   >
-                    <option value="">Choose your state</option>
+                    <option value="">Select your state</option>
                     {STATES.map((st) => <option key={st} value={st}>{st}</option>)}
                   </select>
                 </div>
-                <div className="fbi-state-result">
-                  {stateHint ? (
-                    <>
-                      <strong>{selectedState} benefits application resources</strong>
-                      Explore {stateHint}. Confirm current rules with the official state agency.
-                    </>
-                  ) : (
-                    <>
-                      <strong>Find local application information</strong>
-                      Select a state to see an example of the local programs to research.
-                    </>
-                  )}
-                </div>
-                <a className="fbi-btn" href={stateLink}>
-                  {selectedState ? `Explore ${selectedState} Guides ↗` : 'Browse All States ↗'}
-                </a>
-                <p className="fbi-micro" style={{ margin: '10px 0 0' }}>
-                  State resource pages must be populated with verified agency links before publication.
-                </p>
               </div>
             </div>
           </div>
@@ -596,45 +429,37 @@ export default function HowToApply() {
         <section className="fbi-section" id="documents">
           <div className="fbi-container fbi-document-grid">
             <div className="fbi-reveal">
-              <div className="fbi-eyebrow">05 / Be prepared</div>
-              <h2>Documents you <span className="fbi-teal">may need.</span></h2>
+              <div className="fbi-eyebrow">Prepare Before Applying</div>
+              <h2>Know Which Documents <span className="fbi-teal">You May Need</span></h2>
               <p style={{ marginTop: 18 }}>
-                Every program decides what documentation it requires. These are common examples—not a universal checklist or an application form.
+                Gathering your information ahead of time can make the application process easier.
+                Requirements vary by program so check the official agency&apos;s instructions before collecting or
+                submitting documents.
               </p>
               <div className="fbi-doc-list">
-                <div className="fbi-doc-tile"><i>▤</i> Identity or residency evidence, if required</div>
-                <div className="fbi-doc-tile"><i>⌂</i> Household members and address information</div>
-                <div className="fbi-doc-tile"><i>$</i> Income and employment information</div>
-                <div className="fbi-doc-tile"><i>✓</i> Program-specific verification documents</div>
+                <div className="fbi-doc-tile"><i>▤</i> Identity and residency proof</div>
+                <div className="fbi-doc-tile"><i>⌂</i> Household information</div>
+                <div className="fbi-doc-tile"><i>$</i> Income and employment records</div>
+                <div className="fbi-doc-tile"><i>✓</i> Program specific documents</div>
               </div>
-              <a className="fbi-btn fbi-btn-light" href="/documents-required-for-benefits/" style={{ marginTop: 24 }}>
-                View Complete Documents Guide ↗
-              </a>
             </div>
 
             <div className="fbi-checkpanel fbi-reveal">
               <div className="fbi-check-head">
-                <h3>My preparation checklist</h3>
-                <span>{readyCount} of {CHECK_ITEMS.length} ready</span>
+                <h3>Your Document Checklist</h3>
               </div>
               <div className="fbi-check-body">
                 <p className="fbi-micro">
-                  Tick items as you prepare. This sample checklist stays in your browser session and is not submitted to Free Benefits Insider.
+                  Gather these documents because this is what providers mostly ask for. Look for{' '}
+                  <a href="/documents-required-for-benefits/">complete guide</a> for benefit specific checklists:
                 </p>
-                <div className="fbi-check-progress">
-                  <div style={{ width: `${(readyCount / CHECK_ITEMS.length) * 100}%` }} />
-                </div>
                 <div>
                   {CHECK_ITEMS.map((item, i) => (
                     <label className="fbi-check-line" key={i}>
                       <input type="checkbox" checked={checkboxes[i]} onChange={() => toggleCheck(i)} />
-                      {item}
+                      {i + 1}. {item}
                     </label>
                   ))}
-                </div>
-                <div className="fbi-check-foot">
-                  <span className="fbi-micro">Only share documents with a verified agency.</span>
-                  <button type="button" onClick={resetChecks}>Reset checklist ↺</button>
                 </div>
               </div>
             </div>
@@ -645,22 +470,16 @@ export default function HowToApply() {
         <section className="fbi-section fbi-section-alt" id="after">
           <div className="fbi-container">
             <div className="fbi-section-head fbi-reveal">
-              <div className="fbi-eyebrow">06 / After you apply</div>
-              <h2>What happens <span className="fbi-teal">next?</span></h2>
-              <p>An application may involve more than submission. Here&apos;s where to look for help after you have applied.</p>
+              <div className="fbi-eyebrow">After You Apply</div>
+              <h2>Your Next Steps After <span className="fbi-teal">Applying For Benefits.</span></h2>
+              <p>Submitting your application is just one part of the process. Learn what happens next, how to respond to agency requests and what to do once you receive a decision.</p>
             </div>
             <div className="fbi-after-grid">
-              {[
-                { num: '01', title: 'Application pending', desc: 'Find out how to check status and which official agency to contact for an update.', link: '/benefits-application-pending/', label: 'Check next steps ↗' },
-                { num: '02', title: 'More information requested', desc: 'Learn what to do if an agency asks for documents or additional verification.', link: '/benefits-missing-documents/', label: 'Explore document help ↗' },
-                { num: '03', title: 'Application denied', desc: 'Understand notices, possible appeals and why deadlines vary by program.', link: '/how-to-appeal-benefits-denial/', label: 'Explore appeal information ↗' },
-                { num: '04', title: 'Renewing benefits', desc: 'Review renewal and recertification information for ongoing assistance.', link: '/how-to-renew-benefits/', label: 'Learn about renewals ↗' },
-              ].map((a) => (
+              {AFTER_STEPS.map((a) => (
                 <article className="fbi-after-card fbi-reveal" key={a.num}>
                   <span className="fbi-num">{a.num}</span>
                   <h3>{a.title}</h3>
                   <p>{a.desc}</p>
-                  <a href={a.link}>{a.label}</a>
                 </article>
               ))}
             </div>
@@ -671,23 +490,20 @@ export default function HowToApply() {
         <section className="fbi-section">
           <div className="fbi-container fbi-help-layout">
             <div className="fbi-reveal">
-              <div className="fbi-eyebrow">07 / Finding assistance</div>
-              <h2>Need a hand with <span className="fbi-teal">the application?</span></h2>
+              <div className="fbi-eyebrow">Get Help With Your Application</div>
+              <h2>Find Support When You Need <span className="fbi-teal">Help Applying</span></h2>
               <p style={{ marginTop: 18 }}>
-                You may be able to get support through official benefit offices, community organizations and enrollment assistance programs. Start with verified, program-specific resources.
-              </p>
-              <a className="fbi-btn" href="https://www.usa.gov/benefit-finder" target="_blank" rel="noopener noreferrer">
-                Explore USA.gov Benefit Finder ↗
-              </a>
-              <p className="fbi-micro" style={{ marginTop: 14 }}>
-                External official government information resource. Availability of services and eligibility are determined by the relevant agencies.
+                There are several official agencies and community organizations that may be able to guide you.
+                Find reliable assistance, understand what support is available and confirm where to get help.
               </p>
             </div>
             <div className="fbi-helper-card fbi-reveal">
-              <div className="fbi-helper-row"><b>⌂</b><div><strong>Local government benefits offices</strong><small>Find the agency responsible for your program.</small></div></div>
-              <div className="fbi-helper-row"><b>♡</b><div><strong>Healthcare enrollment assistance</strong><small>Check official Medicaid and coverage resources.</small></div></div>
-              <div className="fbi-helper-row"><b>▤</b><div><strong>Housing and community organizations</strong><small>Look for legitimate local organizations and authorized offices.</small></div></div>
-              <div className="fbi-helper-row"><b>✓</b><div><strong>Nonprofit application assistance</strong><small>Confirm the organization&apos;s role and whether services have a cost.</small></div></div>
+              {HELP_ROWS.map((h) => (
+                <div className="fbi-helper-row" key={h.title}>
+                  <b>{h.icon}</b>
+                  <div><strong>{h.title}</strong><small>{h.desc}</small></div>
+                </div>
+              ))}
             </div>
           </div>
         </section>
@@ -696,10 +512,10 @@ export default function HowToApply() {
         <section className="fbi-section fbi-section-alt" id="faq">
           <div className="fbi-container fbi-faq-layout">
             <div className="fbi-reveal">
-              <div className="fbi-eyebrow">08 / Common questions</div>
-              <h2>Answers before <span className="fbi-teal">you apply.</span></h2>
+              <div className="fbi-eyebrow">Frequently Asked Questions</div>
+              <h2>Get Answers Before <span className="fbi-teal">Starting Your Application</span></h2>
               <p style={{ marginTop: 17 }}>
-                Explore common questions about program applications, eligibility and next steps.
+                Find answers to common questions about benefit applications and what to expect after submitting.
               </p>
             </div>
             <div className="fbi-reveal">
@@ -714,32 +530,6 @@ export default function HowToApply() {
                   <div className="fbi-faq-answer">{item.a}</div>
                 </div>
               ))}
-            </div>
-          </div>
-        </section>
-
-        {/* ===== CTA ===== */}
-        <section className="fbi-section">
-          <div className="fbi-container">
-            <div className="fbi-cta-box fbi-reveal">
-              <div>
-                <div className="fbi-eyebrow">Start with clear information</div>
-                <h2>Ready to find the <span className="fbi-teal">right benefits program?</span></h2>
-                <p style={{ marginTop: 15 }}>
-                  Choose your assistance category, understand the requirements and continue through the official application process.
-                </p>
-              </div>
-              <div className="fbi-right">
-                <h3>Take your next step</h3>
-                <p>Explore programs and read their application guides before submitting your information.</p>
-                <div className="fbi-actions">
-                  <a href="/find-government-benefits/" className="fbi-btn">Find Government Benefits ↗</a>
-                  <a href="#categories" className="fbi-btn fbi-btn-light">Browse Application Guides ↗</a>
-                </div>
-                <p className="fbi-micro" style={{ margin: '15px 0 0' }}>
-                  Independent informational website. We do not approve or process government benefit applications.
-                </p>
-              </div>
             </div>
           </div>
         </section>

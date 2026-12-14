@@ -323,13 +323,8 @@ html { scroll-behavior: smooth; }
 }
 .fbi-program-card h3 { margin: 13px 0 8px; }
 .fbi-program-card p { font-size: 12px; flex: 1; }
-.fbi-program-card a {
-  border-top: 1px solid #e8eff1;
-  padding-top: 13px;
-  color: var(--fbi-teal);
-  font-size: 11px;
-  font-weight: 850;
-}
+.fbi-program-card h3 a { color: inherit; font: inherit; border: 0; padding: 0; }
+.fbi-program-card h3 a:hover { color: var(--fbi-teal); }
 .fbi-program-card[hidden] { display: none; }
 .fbi-empty { padding: 20px; border-radius: 10px; background: #fff; text-align: center; color: #607b88; }
 
@@ -347,7 +342,7 @@ html { scroll-behavior: smooth; }
 .fbi-ar .fbi-eyebrow { font-size: 9.5px; letter-spacing: .16em; margin-bottom: 22px; }
 .fbi-ar .fbi-eyebrow::before { width: 26px; height: 1.5px; }
 .fbi-body .fbi-ar-copy h2 {
-  font-size: clamp(40px, 4.6vw, 56px); font-weight: 800; line-height: 1.02; letter-spacing: -.048em; margin-bottom: 30px;
+  font-size: clamp(40px, 4.6vw, 50px); font-weight: 800; line-height: 1.02; letter-spacing: -.048em; margin-bottom: 30px;
 }
 .fbi-body .fbi-ar-copy > p { font-size: 14px; line-height: 1.85; color: #5d7886; max-width: 340px; margin-bottom: 26px; }
 .fbi-ar-btns { display: flex; flex-direction: column; align-items: flex-start; gap: 10px; }
