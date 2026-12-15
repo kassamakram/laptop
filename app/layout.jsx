@@ -3,6 +3,14 @@ import './globals.css';
 export const metadata = {
   title: 'Free Benefits Insider — Find Benefits & Assistance',
   description: 'Free Benefits Insider: independent information to explore benefit programs, resources by state, and helpful guides.',
+  robots: {
+    index: false,
+    follow: false,
+    googleBot: {
+      index: false,
+      follow: false,
+    },
+  },
 };
 
 export const viewport = {
