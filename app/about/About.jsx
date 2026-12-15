@@ -373,7 +373,7 @@ export default function About() {
               <h2>
                 Making Benefits
                 <br />
-                <span style={{ color: '#7cdce0' }}>Easier For Everyone</span>
+                <span style={{ color: '#7cdce0' }}>Making Benefits Easier For Everyone</span>
               </h2>
               <p>
                 Our mission is to make assistance information easier to understand and navigate. We bring relevant resources together, explain in plain language and help readers identify where to find reliable information and what steps to take next.
@@ -481,8 +481,7 @@ export default function About() {
           <div className="fbi-wrap fbi-trust-grid">
             <div className="fbi-trust-card fbi-dark fbi-reveal">
               <div className="fbi-eyebrow" style={{ color: '#7edcde' }}>
-                Our Commitment
-              </div>
+What We Promise              </div>
               <h2>What We Promise</h2>
               <p>
                 Free Benefits Insider is an independent information website. We are not affiliated with, endorsed by or operated by the US government or any government agency. Our role is to explain available assistance programs and help readers find relevant resources. We don’t make eligibility decisions or provide official approvals.
