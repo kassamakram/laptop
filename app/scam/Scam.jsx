@@ -4,39 +4,39 @@ import { useEffect, useRef, useState } from 'react';
 import './scam.css';
 
 const SIGNALS = [
-  { num: '01', title: 'Guaranteed approval', desc: '“Everyone qualifies” or “instant benefits” without eligibility checks.' },
-  { num: '02', title: 'Unexpected fees', desc: 'Gift cards, crypto, or transfers demanded to release government benefits.' },
-  { num: '03', title: 'Pressure to act now', desc: 'Threats to cancel benefits or arrest you unless you respond immediately.' },
-  { num: '04', title: 'Requests for secrets', desc: 'Unexpected demands for EBT PINs, passwords, or verification codes.' },
-  { num: '05', title: 'Copycat websites', desc: "Official-looking logos on a domain you can't independently verify." },
-  { num: '06', title: 'Too-good-to-be-true offers', desc: 'Free cash or devices supposedly available to anyone without conditions.' },
+  { num: '01', title: 'Guaranteed Approval', desc: 'Claims like “Everyone qualifies” or “Instant approval” without checking eligibility are major warning signs.' },
+  { num: '02', title: 'Pay First Then Benefits', desc: 'Requests for gift cards, cryptocurrency, wire transfers or upfront payments to release government benefits are a serious red flag.' },
+  { num: '03', title: 'Creating Panic For A Quick Decision', desc: 'Messages threatening benefit cancellation, legal trouble or arrest unless you respond immediately are designed to scare you into acting.' },
+  { num: '04', title: 'Requests for sensitive information', desc: 'Be suspicious of unexpected requests for your EBT PIN, account passwords, Social Security details or one time verification codes.' },
+  { num: '05', title: 'Fake websites & impersonation', desc: "Scammers can copy government logos, agency names and website designs. Always check web address and verify it through the agency's official website." },
+  { num: '06', title: 'Free Money With No Strings Attached', desc: 'Be cautious of promises of free cash, expensive devices or guaranteed benefits for everyone without eligibility rules or clear program details.' },
 ];
 
 const OFFER_OPTIONS = [
   {
     id: 'pin',
-    label: 'They asked for my EBT PIN, password, or verification code',
-    outcome: 'An unexpected request for your EBT PIN, password, or verification code is a serious warning sign. Do not share it. Contact the agency through its official website or verified phone number.',
+    label: 'They asked for my EBT PIN, password or verification code.',
+    outcome: 'Never share these details. Contact your benefits provider through its official website or phone number.',
   },
   {
     id: 'fee',
-    label: 'They asked for a fee to release benefits or a free device',
-    outcome: 'Payment demands using gift cards, cryptocurrency, or transfers are a major red flag. Do not send money. Verify any fee independently with the actual agency or provider.',
+    label: 'They asked for a fee to release benefits or a free device.',
+    outcome: "Don't pay yet. Verify the program's fees and payment requirements directly with the official provider.",
   },
   {
     id: 'urgency',
-    label: 'They said I must act immediately or lose benefits',
-    outcome: 'Pressure and threats are common manipulation tactics. Do not follow the message link. Find the official agency website yourself and verify the claim.',
+    label: 'They said I must act immediately or lose benefits.',
+    outcome: 'Ignore the pressure and contact the responsible agency using its verified contact details.',
   },
   {
     id: 'unknown',
-    label: 'The website or organization is unfamiliar',
-    outcome: 'A professional-looking website is not enough. Check the exact domain and locate the organization through an independent, trusted source before sharing information.',
+    label: 'The website or organization is unfamiliar.',
+    outcome: 'Check its official website, contact information and program details before sharing anything.',
   },
   {
     id: 'none',
-    label: 'None of these — I just want to verify safely',
-    outcome: 'That is a useful first step. Even if none of these warning signs appears, verify the program, eligibility rules, and application website independently. No checklist can guarantee an offer is legitimate.',
+    label: 'None of these, I just want to verify safely.',
+    outcome: 'Find the program through an official government or provider website instead of following an unsolicited link.',
   },
 ];
 
@@ -45,103 +45,103 @@ const SCAM_TABS = [
   { id: 'social', label: 'SSI & SSDI' },
   { id: 'device', label: 'Free devices' },
   { id: 'medical', label: 'Medicaid' },
-  { id: 'grants', label: 'Fake grants' },
+  { id: 'grants', label: 'Fake Grants' },
   { id: 'charity', label: 'Charities' },
 ];
 
 const SCAM_DATA = {
   ebt: {
-    label: 'SNAP / EBT',
+    label: 'SNAP & EBT',
     title: 'Fake messages about a locked EBT card',
-    desc: 'A message says your benefits are frozen and asks you to enter your card number or PIN at a link.',
+    desc: 'A message claims your benefits are frozen and asks you to enter your card number or PIN through a link.',
     quote: '“Your EBT benefits are on hold. Verify now.”',
     items: [
-      'Never share your EBT PIN in response to a message.',
-      "Use the verified number on your card or your state agency's website.",
-      'Review recent transactions if you suspect misuse.',
+      'Never share your EBT PIN in response to a text or email.',
+      "Use the verified number on your card or your state's official benefits website.",
+      'Review recent transactions and report any suspicious activity.',
     ],
   },
   social: {
-    label: 'SOCIAL SECURITY',
-    title: 'Threats about a suspended Social Security number',
-    desc: 'An impersonator claims your SSN or benefits will be suspended unless you pay or reveal information immediately.',
-    quote: '“Your Social Security number will be suspended.”',
+    label: 'SSI & SSDI',
+    title: 'Social Security Suspension Warnings',
+    desc: 'A fake caller, text or email claims your Social Security benefits will be suspended unless you verify your identity or pay an urgent fee.',
+    quote: '“Your Social Security benefits will be suspended.”',
     items: [
-      'Do not pay to stop a supposed SSN suspension.',
-      'Contact Social Security through an official channel.',
-      'Report suspicious communications to the SSA Office of Inspector General.',
+      'Never pay anyone to prevent a supposed benefit suspension.',
+      "Don't share your Social Security number or verification codes with unexpected callers.",
+      'Contact the SSA through its official website or verified phone number.',
     ],
   },
   device: {
-    label: 'FREE LAPTOPS & IPADS',
-    title: 'Unverified free device giveaway pages',
-    desc: 'An ad promises a government laptop or iPad, but the provider, eligibility criteria, or charges cannot be verified.',
+    label: 'Free devices',
+    title: 'Fake Free Phone And Laptop Giveaways',
+    desc: 'A website or social media post promises a free iPhone, laptop or tablet but asks for an upfront payment or personal details to claim it.',
     quote: '“Everyone with EBT gets a free iPad today.”',
     items: [
-      'Confirm the provider actually offers the device.',
-      'Check eligibility, inventory, shipping, deposits, and ownership terms.',
-      'Do not upload documents to an unverified website.',
+      "Don't pay unexpected fees to claim a supposedly free device.",
+      'Verify the offer directly with the organization or provider.',
+      'Avoid websites that request unnecessary personal or financial information.',
     ],
   },
   medical: {
-    label: 'HEALTHCARE',
-    title: 'Unsolicited Medicaid or Medicare calls',
-    desc: 'A caller claims to represent an agency and pressures you to share enrollment or identification details.',
-    quote: '“Confirm your healthcare details now.”',
+    label: 'Medicaid',
+    title: 'Fake Medicaid Renewal And Eligibility Alerts',
+    desc: 'A message claims your Medicaid coverage is expiring and asks you to click a link, pay a fee or provide personal information to renew it.',
+    quote: '“Your Medicaid coverage is expiring. Renew now.”',
     items: [
-      'Use an official agency number to verify the request.',
-      'Do not share sensitive information with unexpected callers.',
-      'Review changes through your verified program account.',
+      "Don't follow unexpected renewal links or share personal details through them.",
+      "Check your coverage through your state's official Medicaid agency.",
+      'Report suspicious messages to your state Medicaid office.',
     ],
   },
   grants: {
-    label: 'FINANCIAL HELP',
-    title: 'Fake grant or cash release fees',
-    desc: 'Someone tells you that grant money is waiting, but you must pay a fee to collect it.',
+    label: 'Fake Grants',
+    title: 'False Government Grant Approval Notices',
+    desc: "A caller or message claims you've been selected for a government grant even though you never applied and asked for a processing fee or banking details.",
     quote: '“Pay the release fee to receive your grant.”',
     items: [
-      'Do not send gift cards, crypto, or money transfers.',
-      'Verify any government grant through the actual agency.',
-      'Report the incident to the FTC.',
+      'Be suspicious of grants you supposedly won without applying.',
+      'Never pay upfront fees to receive a government grant.',
+      'Verify grant opportunities through official government agencies offering them.',
     ],
   },
   charity: {
-    label: 'NONPROFIT OFFERS',
-    title: 'Imitation charities and assistance programs',
-    desc: 'A fake organization uses a familiar-sounding name, copied logo, or emotional story to collect donations or information.',
-    quote: '“Send a deposit to reserve your assistance.”',
+    label: 'Charities',
+    title: 'Fake Charities Collecting Donations',
+    desc: 'Scammers create fake charity websites or impersonate genuine organizations to collect donations for people in need.',
+    quote: '“Donate today by gift card to help families in need.”',
     items: [
-      'Verify the organization through independent sources.',
-      'Check its official contacts and published eligibility terms.',
-      'Avoid payments to personal accounts or pressure tactics.',
+      'Research charity before making a donation.',
+      'Check its registration and legitimacy through trusted charity databases.',
+      'Avoid pressure to donate through gift cards, cryptocurrency or personal payment accounts.',
     ],
   },
 };
 
 const COMPARE_BAD = [
-  'Trust the logo or a padlock as proof of legitimacy',
-  'Use a link from an unsolicited text or social post',
-  'Pay unexplained “release” or “verification” fees',
-  'Send documents to a stranger or unfamiliar account',
+  'Trust a logo, website design or padlock icon without checking the source.',
+  'Open application links from unexpected texts, emails or social media posts.',
+  'Pay suspicious processing, release or verification fees.',
+  'Send identity documents or financial details to unknown people or accounts.',
 ];
 
 const COMPARE_GOOD = [
-  'Check the organization and its exact domain name',
-  'Locate the program through a trusted agency directory',
-  'Confirm eligibility, inventory, conditions, and any real fees',
-  'Submit information only through the verified process',
+  'Search for the organization and verify its exact website address.',
+  'Find programs through an official agency or trusted provider directory.',
+  'Check eligibility rules, available benefits, conditions and all applicable costs.',
+  "Apply only through the provider's verified website or authorized application process.",
 ];
 
 const RESPOND_STEPS = [
-  { title: 'Stop the conversation.', desc: "Don't reply, follow links, or open unexpected files." },
-  { title: "Don't send money.", desc: 'Be especially cautious of gift cards, cryptocurrency, wires, and payment-app transfers.' },
-  { title: 'Secure affected accounts.', desc: "Use the actual provider's website or verified support number to change passwords or PINs." },
-  { title: 'Verify the claimed organization.', desc: 'Contact the real agency using details you found independently.' },
-  { title: 'Report and monitor.', desc: 'Use the relevant reporting channel and watch for unauthorized transactions.' },
+  { title: 'Cut Off Contact', desc: "Stop responding to calls, texts or emails. Don't click more links, download files or follow further instructions." },
+  { title: 'Stop All Payments', desc: "Don't send more money even if the scammer promises to refund you or release your benefits." },
+  { title: 'Lock Down Your Accounts', desc: 'Change affected passwords and PINs through official websites. Contact your bank or benefits provider if your financial details were exposed.' },
+  { title: 'Contact The Real Organization', desc: 'Reach out to the agency or provider using its verified phone number or official website, not the contact details in suspicious messages.' },
+  { title: 'Report The Incident And Stay Alert', desc: 'Report the scam through the appropriate official channel. Check your accounts and transactions regularly for unauthorized activity.' },
 ];
 
 const RECOVERY_TABS = [
-  { id: 'ebt', label: 'EBT card or PIN' },
+  { id: 'ebt', label: 'EBT Card or PIN' },
   { id: 'ssn', label: 'Social Security number' },
   { id: 'money', label: 'Money or bank details' },
   { id: 'file', label: 'Suspicious file' },
@@ -149,59 +149,60 @@ const RECOVERY_TABS = [
 
 const RECOVERY_DATA = {
   ebt: {
-    title: 'If you shared your EBT card details',
-    intro: "Contact your state's EBT agency or card issuer immediately using a verified number.",
+    title: 'If You Shared Your EBT Card Details',
+    intro: "Contact your state's EBT agency or card issuer immediately using a verified phone number.",
     steps: [
-      'Ask how to change your PIN and secure the card.',
-      'Check recent transactions for unfamiliar activity.',
-      'Ask the agency about reporting theft and applicable replacement processes.',
+      'Ask how to lock or replace your card and change your PIN.',
+      'Review recent transactions for unfamiliar purchases or withdrawals.',
+      'Report unauthorized activity and ask about available benefit replacement options.',
     ],
   },
   ssn: {
-    title: 'If you shared your Social Security number',
-    intro: 'Follow an identity theft recovery plan and secure accounts that might be affected.',
+    title: 'If You Shared Your Social Security Number',
+    intro: 'Contact the Social Security Administration and take steps to protect your identity.',
     steps: [
-      'Visit IdentityTheft.gov and follow its recovery guidance.',
-      'Review credit reports and consider a credit freeze if appropriate.',
-      'Contact Social Security through official channels if your account may be affected.',
+      'Visit the official SSA website to review your account and check for suspicious activity.',
+      'Consider placing a fraud alert or credit freeze with the major credit bureaus.',
+      "Report suspected identity theft through the Federal Trade Commission's IdentityTheft.gov service.",
     ],
   },
   money: {
-    title: 'If you sent money or banking details',
-    intro: 'Contact your bank or payment provider as soon as possible.',
+    title: 'If You Shared Bank Details Or Sent Money',
+    intro: 'Contact your bank or payment provider immediately to protect your funds.',
     steps: [
-      'Describe the transaction and ask whether it can be stopped or reversed.',
-      'Change affected passwords and turn on account security features.',
-      'Monitor your accounts and report the fraud to the FTC.',
+      'Ask the bank to block unauthorized transactions and secure your account.',
+      'Report payment and ask if it can be stopped, reversed or disputed.',
+      'Change your banking passwords and monitor statements for unfamiliar activity.',
     ],
   },
   file: {
-    title: 'If you opened a suspicious file',
-    intro: 'Avoid opening the file again or entering more information.',
+    title: 'If You Opened Or Downloaded A Suspicious File',
+    intro: 'Act quickly to protect your device and any accounts accessed through it.',
     steps: [
-      'Run an updated security scan using trusted software.',
-      'Change any passwords entered on the suspicious site from a trusted device.',
-      'Review accounts for unauthorized logins or unusual activity.',
+      'Disconnect the affected device from the internet if you suspect malware.',
+      'Run a security scan using trusted antivirus software.',
+      'Change exposed passwords from separate device and seek technical help.',
     ],
   },
 };
 
 const OFFICIAL_SOURCES = [
-  { href: 'https://reportfraud.ftc.gov/', title: 'Federal Trade Commission', desc: 'Report fraud and government impersonation' },
-  { href: 'https://www.fns.usda.gov/snap/scam-alerts', title: 'USDA SNAP Scam Alerts', desc: 'Learn about EBT and SNAP scam tactics' },
-  { href: 'https://oig.ssa.gov/report/', title: 'Social Security OIG', desc: 'Report Social Security-related scams' },
-  { href: 'https://www.identitytheft.gov/', title: 'IdentityTheft.gov', desc: 'Follow steps after identity theft' },
-  { href: 'https://www.usa.gov/imposter-scams', title: 'USA.gov', desc: 'Government impersonation guidance' },
-  { href: '/contact-us/', title: 'Report an issue on our website', desc: 'Tell our team about an incorrect or suspicious listing' },
+  { href: 'https://reportfraud.ftc.gov/', title: 'Federal Trade Commission (FTC)', desc: 'Report fraud, deceptive offer and government impersonation scams.' },
+  { href: 'https://www.fns.usda.gov/snap/scam-alerts', title: 'USDA SNAP Scam Alerts', desc: 'Learn about EBT card theft, phishing messages, fake SNAP offers and card protection.' },
+  { href: 'https://www.ssa.gov/scams/', title: 'Social Security Administration (SSA)', desc: 'Learn how to recognize Social Security fraud and report suspicious activity.' },
+  { href: 'https://www.identitytheft.gov/', title: 'IdentityTheft.gov', desc: 'Get a personalized recovery plan if someone has stolen or misused your personal information.' },
+  { href: 'https://www.usa.gov/imposter-scams', title: 'USA.gov', desc: 'Find guidance on government impersonation, common scams and where to report fraud.' },
+  { href: 'https://www.ic3.gov/', title: 'FBI Internet Crime Complaint Center (IC3)', desc: 'Submit a complaint about online scams, phishing and internet related financial fraud.' },
+  { href: 'https://www.consumerfinance.gov/', title: 'Consumer Financial Protection Bureau (CFPB)', desc: 'Get help with financial scams, unauthorized transactions, suspicious payments and problems involving banks or financial companies.' },
 ];
 
 const FAQS = [
-  { q: 'How do I know if a benefits offer is real?', a: 'Find the relevant agency or organization independently, confirm the exact website and program terms, and avoid relying solely on ads, texts, or social media posts.' },
-  { q: 'Is every free laptop or iPad offer a scam?', a: 'No. Some schools, nonprofits, and other providers offer legitimate device assistance. Confirm the provider, eligibility criteria, device type, and any costs before applying.' },
-  { q: 'Should I pay to unlock government benefits?', a: 'Be highly suspicious of someone requesting gift cards, cryptocurrency, or transfers to release benefits. Verify any fee directly with the agency using official contact information.' },
-  { q: 'What if I shared my EBT PIN?', a: 'Immediately contact your state EBT agency or card issuer through its verified number, change your PIN if possible, and report suspicious transactions.' },
-  { q: 'What if I shared my Social Security number?', a: 'Visit IdentityTheft.gov for guidance and consider monitoring your credit and securing affected accounts.' },
-  { q: 'Can Free Benefits Insider investigate an offer for me?', a: 'We provide general safety guidance and can review issues reported in our own published content. We cannot investigate crimes, guarantee the legitimacy of third-party offers, or recover stolen money.' },
+  { q: 'How do I know if a benefits offer is real?', a: 'Verify the organization, website address, eligibility rules and offer details through official sources.' },
+  { q: 'Is every free laptop or an iPad offer a scam?', a: 'No, legitimate assistance programs exist but always check the provider, eligibility requirements and actual costs.' },
+  { q: 'Should I pay to unlock government benefits?', a: 'No, never pay suspicious upfront fees to release government benefits or claim supposed rewards.' },
+  { q: 'What if I shared my EBT PIN?', a: "Contact your state's EBT agency immediately to secure your card, change your PIN and report unauthorized transactions." },
+  { q: 'What if I shared my Social Security number?', a: 'Visit IdentityTheft.gov to create a recovery plan and take steps to protect your identity.' },
+  { q: 'Can Free Benefits Insider investigate an offer for me?', a: "No, we provide independent information and scam awareness guidance but don't investigate individual offers or verify specific claims." },
 ];
 
 export default function Scam() {
@@ -239,23 +240,24 @@ export default function Scam() {
           <div>
             <div className="scam-eyebrow">Safety &amp; Awareness</div>
             <h1>
-              Not every “free offer” is{' '}
-              <span className="scam-accent">the real deal.</span>
+              Spot Scams{' '}
+              <span className="scam-accent">Before They Catch You Off Guard</span>
             </h1>
             <p>
-              Scammers can imitate government agencies, SNAP and EBT services,
-              Social Security, and free device programs. Learn what to check
-              before you click, pay, or share information.
+              Scammers know how to make fake offers look convincing. They may
+              impersonate government agencies, SNAP and EBT services, Social
+              Security or legitimate benefit programs. Know warning signs before
+              you click a link, pay a fee or hand over personal information.
             </p>
             <div className="scam-actions">
               <a
                 className="scam-btn scam-btn-primary scam-btn-arrow"
                 href="#scam-offer-check"
               >
-                Check an offer
+                Check An Offer
               </a>
               <a className="scam-btn scam-btn-arrow" href="#scam-respond">
-                I think I found a scam
+                I Think I Found A Scam
               </a>
             </div>
             <div className="scam-hero-note">
@@ -302,17 +304,18 @@ export default function Scam() {
         <div className="scam-wrap">
           <div className="scam-introline">
             <div>
-              <div className="scam-eyebrow">01 / Know the signs</div>
+              <div className="scam-eyebrow">Know the signs</div>
               <h2>
-                Six red flags worth
+                Six Red Flags
                 <br />
-                <span className="scam-accent">a second look.</span>
+                <span className="scam-accent">You Shouldn&apos;t Ignore.</span>
               </h2>
             </div>
             <p>
-              You don&apos;t need to be a technology expert. If you notice any of
-              these warning signs, stop and verify the offer directly with the
-              responsible agency.
+              You don&apos;t need to be a scam expert to spot a suspicious offer.
+              A few warning signs can tell you when something isn&apos;t right.
+              If you notice any of these, pause, verify the source and
+              don&apos;t share your information just yet.
             </p>
           </div>
           <div className="scam-checks">
@@ -334,11 +337,12 @@ export default function Scam() {
       >
         <div className="scam-wrap scam-tool-layout">
           <div className="scam-sticky">
-            <div className="scam-eyebrow">02 / Interactive check</div>
-            <h2>Does this offer look suspicious?</h2>
+            <div className="scam-eyebrow">Interactive safety check</div>
+            <h2>Put It To The Test Before You Trust It</h2>
             <p>
-              Select what you noticed. The page explains the next step, without
-              collecting a link, name, PIN, or personal documents.
+              Select the warning signs you&apos;ve noticed. We&apos;ll help you
+              understand what they could mean and what steps to take next. No
+              links, names, PINs or personal documents required.
             </p>
             <p style={{ fontSize: 13 }}>
               This tool helps identify warning signs. It cannot determine whether
@@ -350,7 +354,7 @@ export default function Scam() {
               <strong>Quick Offer Check</strong>
               <span className="scam-mini-tag">No personal details needed</span>
             </div>
-            <div className="scam-question">Which of these happened?</div>
+            <div className="scam-question">Situation You Faced:</div>
             <div className="scam-options">
               {OFFER_OPTIONS.map((opt) => (
                 <button
@@ -388,15 +392,16 @@ export default function Scam() {
       >
         <div className="scam-wrap">
           <div className="scam-section-heading">
-            <div className="scam-eyebrow">03 / Common scam types</div>
+            <div className="scam-eyebrow">Common scam types</div>
             <h2>
-              Different disguises.
+              Same Deceptive Tricks
               <br />
-              <span className="scam-accent">Similar tricks.</span>
+              <span className="scam-accent">For Different Benefits</span>
             </h2>
             <p>
-              Explore one example at a time. This keeps the information focused
-              rather than displaying another crowded grid of cards.
+              Scammers use different tactics to make fake benefit offers look
+              legitimate. Explore common scam examples, learn how they work and
+              learn what to watch out for before you get caught off guard.
             </p>
           </div>
           <div className="scam-tabrow" role="tablist" aria-label="Scam types">
@@ -453,16 +458,18 @@ export default function Scam() {
       >
         <div className="scam-wrap">
           <div className="scam-section-heading">
-            <div className="scam-eyebrow">04 / Verify before applying</div>
+            <div className="scam-eyebrow">Verify before applying</div>
             <h2>
-              Two ways to respond.
+              One Wrong Click
               <br />
-              <span className="scam-accent">Only one is safer.</span>
+              <span className="scam-accent">Can Cost You</span>
             </h2>
             <p>
-              A fake application page might look polished. Verify the exact
-              organization and its official website before using an application
-              form.
+              A professional looking website doesn&apos;t guarantee a legitimate
+              offer. Scammers can copy official logos, create convincing
+              application pages and imitate real organizations. Make sure
+              you&apos;re dealing with the actual provider before submitting an
+              application:
             </p>
           </div>
           <div className="scam-compare-grid">
@@ -470,7 +477,7 @@ export default function Scam() {
               <div className="scam-eyebrow" style={{ color: '#ad7253' }}>
                 Risky approach
               </div>
-              <h3>Follow an unexpected link.</h3>
+              <h3>Here’s what you SHOULDN&apos;T do:</h3>
               <ul>
                 {COMPARE_BAD.map((item) => (
                   <li key={item}>{item}</li>
@@ -479,7 +486,7 @@ export default function Scam() {
             </div>
             <div className="scam-compare-panel scam-compare-panel-good">
               <div className="scam-eyebrow">Safer approach</div>
-              <h3>Find the provider yourself.</h3>
+              <h3>Here is what you SHOULD do:</h3>
               <ul>
                 {COMPARE_GOOD.map((item) => (
                   <li key={item}>{item}</li>
@@ -494,15 +501,15 @@ export default function Scam() {
       <section className="scam-section" id="scam-respond">
         <div className="scam-wrap scam-flow-layout">
           <div>
-            <div className="scam-eyebrow">05 / Take action</div>
-            <h2>Think you&apos;ve encountered a scam?</h2>
+            <div className="scam-eyebrow">Take action</div>
+            <h2>Take Action Before More Damage Is Done</h2>
             <p>
-              Use this straightforward sequence. If you&apos;ve already shared
-              sensitive information, act promptly through the official services
-              below.
+              Don&apos;t panic but don&apos;t wait either. If an offer feels
+              suspicious or you&apos;ve already shared personal information then
+              take these steps to limit damage and protect your accounts.
             </p>
             <a className="scam-btn scam-btn-arrow" href="#scam-recovery">
-              I already shared information
+              I&apos;ve already shared my information
             </a>
           </div>
           <div className="scam-steps">
@@ -525,12 +532,17 @@ export default function Scam() {
       >
         <div className="scam-wrap">
           <div className="scam-section-heading">
-            <div className="scam-eyebrow">06 / If something was shared</div>
+            <div className="scam-eyebrow">If something was shared</div>
             <h2>
-              Choose what happened.
+              Take These Steps
               <br />
-              <span className="scam-accent">See your next steps.</span>
+              <span className="scam-accent">If Your Information Is Exposed</span>
             </h2>
+            <p>
+              Select what information you shared or what happened. We&apos;ll
+              walk you through the next steps to secure your accounts, protect
+              your benefits and limit potential damage.
+            </p>
           </div>
           <div className="scam-recovery-box">
             <div
@@ -574,18 +586,21 @@ export default function Scam() {
         <div className="scam-wrap">
           <div className="scam-introline">
             <div>
-              <div className="scam-eyebrow">07 / Trusted resources</div>
+              <div className="scam-eyebrow">Trusted resources</div>
               <h2>
-                Official places
+                Get Help From
                 <br />
-                <span className="scam-accent">to get help.</span>
+                <span className="scam-accent">Trusted Sources</span>
               </h2>
             </div>
             <p>
-              Use these external government resources for reporting, recovery, or
-              verification. For EBT theft, contact your state agency as well.
+              Don&apos;t rely on advice from strangers or unverified websites.
+              These official government resources can help you report scams,
+              protect your benefits, recover your identity and check suspicious
+              claims.
             </p>
           </div>
+          <h3 style={{ margin: '0 0 12px' }}>Official Resources Worth Bookmarking</h3>
           <div className="scam-source-list">
             {OFFICIAL_SOURCES.map((src) => (
               <a
@@ -611,16 +626,21 @@ export default function Scam() {
       <section className="scam-section" style={{ paddingTop: 0 }}>
         <div className="scam-wrap">
           <div className="scam-plain-warning">
+            <div className="scam-eyebrow">Sharing Facts</div>
             <h2>
               Information you can use.
               <br />
               <span style={{ color: '#7cdbd5' }}>No guarantees.</span>
             </h2>
             <p>
-              Free Benefits Insider is an independent information website, not a
-              government agency or fraud investigation service. We do not process
-              benefit applications, issue benefits or devices, or recover stolen
-              funds. Verify every offer through the responsible organization.
+              Free Benefits Insider is an independent information resource not a
+              government agency, benefit provider or fraud investigation
+              service. We don&apos;t process applications, approve benefits,
+              distribute free devices or recover stolen money. Our goal is to
+              help you recognize suspicious offers and find reliable
+              information. Always confirm program details directly with a
+              responsible agency or organization before sharing personal
+              information or taking action.
             </p>
           </div>
         </div>
@@ -630,8 +650,7 @@ export default function Scam() {
       <section className="scam-section" id="scam-faq">
         <div className="scam-wrap scam-faq">
           <div className="scam-section-heading">
-            <div className="scam-eyebrow">08 / Quick answers</div>
-            <h2>Common questions.</h2>
+            <h2>Quick answers</h2>
           </div>
           {FAQS.map((faq) => (
             <details key={faq.q}>
