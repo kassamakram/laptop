@@ -16,7 +16,7 @@ export default function StatesSection({ onGoState }) {
       return;
     }
     setErrorMsg('');
-    onGoState && onGoState(matched);
+    window.location.href = `/state/?state=${encodeURIComponent(matched)}`;
   };
 
   return (

@@ -507,7 +507,7 @@ const TERMS = [
 const RELATED = [
   { href: '/privacy-policy/', title: 'Privacy Policy ↗', desc: 'How information and cookies may be used' },
   { href: '/disclaimer/', title: 'Disclaimer ↗', desc: 'Understand the limits of our informational resources' },
-  { href: '/find-government-benefits/', title: 'Find Government Benefits ↗', desc: 'Explore programs and official information resources' },
+  { href: '/programs/', title: 'Programs ↗', desc: 'Explore programs and official information resources' },
 ];
 
 export default function TermsAndConditions() {

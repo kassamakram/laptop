@@ -11,7 +11,6 @@ const CATEGORIES = [
   ['housing', 'Housing'],
   ['financial', 'Financial'],
   ['utilities', 'Utilities'],
-  ['education', 'Education'],
   ['technology', 'Technology'],
 ];
 
@@ -50,13 +49,6 @@ const PROGRAMS = [
   ['utilities', 'Utility Bill Assistance', 'Explore local programs that may help with utility bills.', '/', 'ϟ', '#e0ab3d'],
   ['utilities', 'Energy Assistance for Seniors', 'Energy assistance resources for eligible older adults.', '/', 'ϟ', '#e0ab3d'],
   ['utilities', 'Emergency Utility Assistance', 'Learn about local help for urgent energy bills.', '/', 'ϟ', '#e0ab3d'],
-  ['education', 'Federal Pell Grant', 'Need-based federal student grant information.', '/', '▣', '#7896af'],
-  ['education', 'FAFSA Financial Aid', 'How to access the federal student aid application.', '/', '▣', '#7896af'],
-  ['education', 'Federal Student Aid', 'Explore federal grants, loans, and education aid resources.', '/', '▣', '#7896af'],
-  ['education', 'Head Start Program', 'Early learning and family support program information.', '/', '▣', '#7896af'],
-  ['education', 'Childcare Assistance (CCDF)', 'Child Care and Development Fund assistance basics.', '/', '▣', '#7896af'],
-  ['education', 'Education Grants', 'Education grant opportunities and eligibility information.', '/', '▣', '#7896af'],
-  ['education', 'Job Training Assistance', 'Explore workforce and job training programs.', '/', '▣', '#7896af'],
   ['technology', 'Lifeline Assistance', 'Federal discount on qualifying phone or internet service.', '/', '⌁', '#0e9ba4'],
   ['technology', 'Free Government Phone Guides', 'Learn about provider-specific offers and Lifeline service.', '/', '⌁', '#0e9ba4'],
   ['technology', 'Affordable Internet Options', 'Explore discounted connectivity and local resources.', '/', '⌁', '#0e9ba4'],
@@ -120,7 +112,6 @@ const HERO_SHORTCUTS = [
   { jump: 'housing', icon: '⌂', label: 'Housing Help' },
   { jump: 'financial', icon: '$', label: 'Cash Support' },
   { jump: 'utilities', icon: 'ϟ', label: 'Utility Assistance' },
-  { jump: 'education', icon: '▣', label: 'Education Grants' },
 ];
 
 /* ---------- Component ---------- */
@@ -192,8 +183,8 @@ export default function FindGovernmentBenefits() {
                   more. Find clear program summaries, eligibility information, and guides for your next step.
                 </p>
                 <div className="fgb-hero-actions">
-                  <a className="fgb-btn fgb-btn-primary" href="#fgb-directory">Explore All Benefits →</a>
-                  <a className="fgb-btn fgb-btn-secondary" href="#fgb-life">Find Help for My Situation ↗</a>
+                  <a className="fgb-btn fgb-btn-primary" href="/find-benefits-you-may-qualify/">Explore All Benefits →</a>
+                  <a className="fgb-btn fgb-btn-secondary" href="/contact/">Find Help for My Situation ↗</a>
                 </div>
                 <div className="fgb-trust">
                   <span>Browse by category</span>
@@ -575,7 +566,7 @@ export default function FindGovernmentBenefits() {
               </div>
               <div className="fgb-hero-actions">
                 <a href="#fgb-directory" className="fgb-btn fgb-btn-primary">Explore Benefits →</a>
-                <a href="#fgb-states" className="fgb-btn fgb-btn-secondary">Browse by State ↗</a>
+                <a href="/state/" className="fgb-btn fgb-btn-secondary">Browse State ↗</a>
               </div>
             </div>
           </div>

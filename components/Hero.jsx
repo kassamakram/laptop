@@ -19,11 +19,12 @@ export default function Hero({ onGoState, onSearch, onGoHome }) {
     }
     setValidationError('');
 
+    const stateParam = encodeURIComponent(matchedState);
     if (selectedCategory) {
-      onSearch && onSearch('', selectedCategory, matchedState);
-    } else {
-      onGoState && onGoState(matchedState);
+      window.location.href = `/programs/?category=${encodeURIComponent(selectedCategory)}&state=${stateParam}`;
+      return;
     }
+    window.location.href = `/state/?state=${stateParam}`;
   };
 
   return (
@@ -41,22 +42,14 @@ export default function Hero({ onGoState, onSearch, onGoHome }) {
           </p>
           <div className="hero-action">
             <a
-              href="#categories"
+              href="/find-benefits-you-may-qualify/"
               className="btn btn-primary"
-              onClick={(e) => {
-                e.preventDefault();
-                onGoHome && onGoHome('categories');
-              }}
             >
               Available Benefits <span>→</span>
             </a>
             <a
-              href="#states"
+              href="/state/"
               className="btn btn-outline"
-              onClick={(e) => {
-                e.preventDefault();
-                onGoHome && onGoHome('states');
-              }}
             >
               Browse By State ↗
             </a>
@@ -114,7 +107,6 @@ export default function Hero({ onGoState, onSearch, onGoHome }) {
                 <option value="Health">Health coverage</option>
                 <option value="Cash">Cash &amp; disability</option>
                 <option value="Energy">Utility &amp; energy</option>
-                <option value="Education">Education funding</option>
                 <option value="Technology">Technology assistance</option>
               </select>
             </div>

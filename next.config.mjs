@@ -8,7 +8,17 @@ const nextConfig = {
     return [
       {
         source: '/government-benefits/',
-        destination: '/find-government-benefits/',
+        destination: '/programs/',
+        permanent: true,
+      },
+      {
+        source: '/browse-benefits/',
+        destination: '/state/',
+        permanent: true,
+      },
+      {
+        source: '/find-government-benefits/',
+        destination: '/programs/',
         permanent: true,
       },
       {
@@ -33,7 +43,7 @@ const nextConfig = {
       },
       {
         source: '/benefits-by-state/',
-        destination: '/browse-benefits/',
+        destination: '/state/',
         permanent: true,
       },
       {
@@ -43,7 +53,7 @@ const nextConfig = {
       },
       {
         source: '/ipad-assistance/',
-        destination: '/find-government-benefits/',
+        destination: '/programs/',
         permanent: true,
       },
       {
@@ -53,7 +63,7 @@ const nextConfig = {
       },
       {
         source: '/benefits/',
-        destination: '/find-government-benefits/',
+        destination: '/programs/',
         permanent: true,
       },
       {

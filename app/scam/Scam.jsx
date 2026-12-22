@@ -675,13 +675,13 @@ export default function Scam() {
           <div className="scam-actions">
             <a
               className="scam-btn scam-btn-primary scam-btn-arrow"
-              href="/find-government-benefits/"
+              href="/programs/"
             >
               Explore benefits
             </a>
             <a
               className="scam-btn scam-btn-arrow"
-              href="/browse-benefits/"
+              href="/state/"
             >
               Browse by state
             </a>

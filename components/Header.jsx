@@ -19,17 +19,13 @@ export default function Header({ onSearch, onGoHome }) {
 
   const handleMiniSearchSubmit = (e) => {
     e.preventDefault();
-    if (onSearch) {
-      onSearch(miniSearchQuery.trim());
-    }
+    window.location.href = `/programs/?q=${encodeURIComponent(miniSearchQuery.trim())}`;
     setSearchPopOpen(false);
   };
 
   const handleTopicClick = (topic) => {
     setMegaOpen(false);
-    if (onSearch) {
-      onSearch(topic);
-    }
+    window.location.href = `/programs/?q=${encodeURIComponent(topic)}`;
   };
 
   return (
@@ -57,15 +53,11 @@ export default function Header({ onSearch, onGoHome }) {
               }
             }}
           >
-            <span className="brand-symbol">
-              <svg>
-                <use href="/" />
-              </svg>
-            </span>
-            <span>
-              <strong>Free Benefits Insider</strong>
-              <small>Independent benefits information</small>
-            </span>
+            <img
+              className="brand-symbol"
+              src="/assets/free-benefits-insider-logo.webp"
+              alt="Free Benefits Insider"
+            />
           </a>
 
           <nav className="nav-main" aria-label="Main navigation">
@@ -90,10 +82,11 @@ export default function Header({ onSearch, onGoHome }) {
             </a>
             <a
               className="nav-link"
-              href="/browse-benefits/"
+              href="/state/"
               onClick={() => onGoHome && onGoHome('education')}
             >
-Browse Benefits            </a>
+              State
+            </a>
 
                <a
               className="nav-link"
@@ -104,10 +97,10 @@ Browse Benefits            </a>
             </a>
              <a
               className="nav-link"
-              href="/find-government-benefits/"
+              href="/programs/"
               onClick={() => onGoHome && onGoHome('education')}
             >
-             Find Government Benefits
+             Programs
             </a>
 
                <a
@@ -183,11 +176,11 @@ Browse Benefits            </a>
           <a href="/about/">About</a>
           <a href="/how-to-apply/">How To Apply</a>
           <a href="/documents/">Documents Checklist</a>
-          <a href="#states" onClick={() => { setMobileNavOpen(false); onGoHome && onGoHome('states'); }}>By State</a>
-          <a href="#calculators" onClick={() => { setMobileNavOpen(false); onGoHome && onGoHome('calculators'); }}>Calculators</a>
-          <a href="#education" onClick={() => { setMobileNavOpen(false); onGoHome && onGoHome('education'); }}>Education</a>
-          <a href="#technology" onClick={() => { setMobileNavOpen(false); onGoHome && onGoHome('technology'); }}>Technology Help</a>
-          <a href="#editorial" onClick={() => { setMobileNavOpen(false); onGoHome && onGoHome('editorial'); }}>Editorial Process</a>
+          <a href="/state/" onClick={() => setMobileNavOpen(false)}>State</a>
+          <a href="/find-benefits-you-may-qualify/" onClick={() => setMobileNavOpen(false)}>Find Benefits</a>
+          <a href="/programs/" onClick={() => setMobileNavOpen(false)}>Programs</a>
+          <a href="/blog/" onClick={() => setMobileNavOpen(false)}>Blog</a>
+          <a href="/contact/" onClick={() => setMobileNavOpen(false)}>Contact</a>
         </div>
 
         {/* Search Popover */}

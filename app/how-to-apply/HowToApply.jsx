@@ -214,8 +214,8 @@ export default function HowToApply() {
                   guidance and official application resources to help you move forward.
                 </p>
                 <div className="fbi-actions">
-                  <a className="fbi-btn" href="#categories">Application Guides <span className="fbi-arrow">↗</span></a>
-                  <a className="fbi-btn fbi-btn-light" href="/find-government-benefits/">Browse Benefits <span className="fbi-arrow">↗</span></a>
+                  <a className="fbi-btn" href="/how-to-apply/">Application Guides <span className="fbi-arrow">↗</span></a>
+                  <a className="fbi-btn fbi-btn-light" href="/programs/">Programs <span className="fbi-arrow">↗</span></a>
                 </div>
               </div>
 

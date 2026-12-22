@@ -11,12 +11,8 @@ export default function TechnologySection({ onSearch }) {
         </div>
         <div className="mini-grid">
           <a
-            href="#results"
+            href="/programs/?category=Technology"
             className="mini-card card lift"
-            onClick={(e) => {
-              e.preventDefault();
-              onSearch && onSearch('phone assistance');
-            }}
           >
             <span className="icon-square">
               <svg>
@@ -29,12 +25,8 @@ export default function TechnologySection({ onSearch }) {
           </a>
 
           <a
-            href="#results"
+            href="/programs/"
             className="mini-card card lift"
-            onClick={(e) => {
-              e.preventDefault();
-              onSearch && onSearch('internet assistance');
-            }}
           >
             <span className="icon-square">
               <svg>
@@ -47,12 +39,8 @@ export default function TechnologySection({ onSearch }) {
           </a>
 
           <a
-            href="#results"
+            href="/programs/?category=Technology"
             className="mini-card card lift"
-            onClick={(e) => {
-              e.preventDefault();
-              onSearch && onSearch('laptop help');
-            }}
           >
             <span className="icon-square">
               <svg>

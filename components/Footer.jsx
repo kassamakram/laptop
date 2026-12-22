@@ -12,15 +12,11 @@ export default function Footer({ onGoHome, onGoState }) {
               className="brand" 
               href="/"
             >
-              <span className="brand-symbol">
-                <svg>
-                  <use href="/" />
-                </svg>
-              </span>
-              <span>
-                <strong>Free Benefits Insider</strong>
-                <small>Independent benefits information</small>
-              </span>
+              <img
+                className="brand-symbol"
+                src="/assets/free-benefites-insider-logo-white.png"
+                alt="Free Benefits Insider"
+              />
             </a>
             <p>Clear, independent program information to help you find resources and understand your next steps.</p>
           </div>
@@ -30,13 +26,13 @@ export default function Footer({ onGoHome, onGoState }) {
             <a href="/how-to-apply/">How to Apply</a>
             <a href="/documents/">Documents Checklist</a>
             <a href="/find-benefits-you-may-qualify/">Find Benefits</a>
-            <a href="/find-government-benefits/">Find Government Benefits</a>
+            <a href="/programs/">Programs</a>
             <a href="/blog/">Blog</a>
           </div>
 
           <div>
             <h3>State directory</h3>
-            <a href="/browse-benefits/">Browse by State</a>
+            <a href="/state/">State</a>
 
           </div>
 

@@ -5,6 +5,10 @@ export const metadata = {
   title: 'SNAP EBT Guide | Free Benefits Insider',
   description:
     'Understand SNAP, EBT, Summer EBT and EBT Cash. Compare 2027 income limits, eligibility rules, benefit amounts and the application process.',
+  alternates: {
+    canonical:
+      'https://freebenefitsinsider.com/snap-ebt-what-it-is-who-qualifies-and-how-to-use-it/',
+  },
 };
 
 const faqSchema = {
@@ -63,9 +67,41 @@ const breadcrumbSchema = {
   ],
 };
 
+const articleSchema = {
+  '@context': 'https://schema.org',
+  '@type': 'Article',
+  headline: 'SNAP EBT: What It Is, Who Qualifies & How to Use It',
+  description:
+    'Understand SNAP, EBT, Summer EBT and EBT Cash. Compare eligibility rules, benefit amounts and the application process.',
+  image: [
+    'https://freebenefitsinsider.com/assets/snap-ebt-what-it-is-who-qualifies-and-how-to-use-it.webp',
+  ],
+  datePublished: '2026-12-22',
+  dateModified: '2026-12-22',
+  author: {
+    '@type': 'Organization',
+    name: 'Free Benefits Insider',
+  },
+  publisher: {
+    '@type': 'Organization',
+    name: 'Free Benefits Insider',
+    url: 'https://freebenefitsinsider.com/',
+  },
+  mainEntityOfPage: {
+    '@type': 'WebPage',
+    '@id':
+      'https://freebenefitsinsider.com/snap-ebt-what-it-is-who-qualifies-and-how-to-use-it/',
+  },
+  inLanguage: 'en-US',
+};
+
 export default function Page() {
   return (
     <>
+      <script
+        type="application/ld+json"
+        dangerouslySetInnerHTML={{ __html: JSON.stringify(articleSchema) }}
+      />
       <script
         type="application/ld+json"
         dangerouslySetInnerHTML={{ __html: JSON.stringify(faqSchema) }}

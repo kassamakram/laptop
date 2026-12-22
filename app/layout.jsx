@@ -4,6 +4,9 @@ import InPageLinkNavigation from '../components/InPageLinkNavigation';
 export const metadata = {
   title: 'Free Benefits Insider — Find Benefits & Assistance',
   description: 'Free Benefits Insider: independent information to explore benefit programs, resources by state, and helpful guides.',
+  icons: {
+    icon: '/assets/favicon.ico',
+  },
   robots: {
     index: true,
     follow: true,

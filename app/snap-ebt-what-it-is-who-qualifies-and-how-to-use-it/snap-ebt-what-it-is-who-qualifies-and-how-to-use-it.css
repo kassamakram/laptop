@@ -194,6 +194,7 @@ font-family: Arial, Helvetica, sans-serif;  margin: 0;
   grid-template-columns: minmax(0, 1fr) 295px;
   gap: 24px;
   align-items: start;
+  margin-bottom: 29px;
 }
 
 .sbi-article-card {

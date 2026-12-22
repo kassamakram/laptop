@@ -17,7 +17,8 @@ export default function CheckEligibilitySection({ onSearch }) {
 
   const handleSubmit = (e) => {
     e.preventDefault();
-    onSearch && onSearch(benefit || 'eligibility');
+    const params = benefit ? `?benefit=${encodeURIComponent(benefit)}` : '';
+    window.location.href = `/find-benefits-you-may-qualify/${params}`;
   };
 
   return (

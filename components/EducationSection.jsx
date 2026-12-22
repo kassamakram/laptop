@@ -22,11 +22,7 @@ export default function EducationSection({ onSearch }) {
               <p>Check financial awards for college, school and career training. Learn about eligibility, application requirements and available opportunities.</p>
               <a
                 className="arrow link-arrow"
-                href="#results"
-                onClick={(e) => {
-                  e.preventDefault();
-                  onSearch && onSearch('college grants');
-                }}
+                href="/programs/"
               >
                 Check scholarships &amp; grants →
               </a>
@@ -35,12 +31,8 @@ export default function EducationSection({ onSearch }) {
 
           <div className="edu-side">
             <a
-              href="#results"
+              href="/programs/"
               className="edu-row card lift"
-              onClick={(e) => {
-                e.preventDefault();
-                onSearch && onSearch('adult education');
-              }}
             >
               <span className="icon-square">
                 <svg>
@@ -55,12 +47,8 @@ export default function EducationSection({ onSearch }) {
             </a>
 
             <a
-              href="#results"
+              href="/programs/"
               className="edu-row card lift"
-              onClick={(e) => {
-                e.preventDefault();
-                onSearch && onSearch('state education');
-              }}
             >
               <span className="icon-square">
                 <svg>

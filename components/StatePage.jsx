@@ -28,7 +28,7 @@ export default function StatePage({ state, onGoHome, onShowToast }) {
           <nav className="crumb" aria-label="Breadcrumb">
             <a href="#home" onClick={(e) => { e.preventDefault(); onGoHome('home'); }}>Home</a>
             <span>›</span>
-            <a href="#states" onClick={(e) => { e.preventDefault(); onGoHome('states'); }}>By State</a>
+            <a href="/state/">State</a>
             <span>›</span>
             <span>{state}</span>
           </nav>

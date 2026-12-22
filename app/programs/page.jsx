@@ -5,7 +5,7 @@ export const metadata = {
   description:
     'Find government benefits and assistance programs in the USA, including SNAP, Medicaid, SSI, housing, food, utility, and financial assistance resources.',
   alternates: {
-    canonical: 'https://freebenefitsinsider.com/find-government-benefits/',
+    canonical: 'https://freebenefitsinsider.com/programs/',
   },
 };
 

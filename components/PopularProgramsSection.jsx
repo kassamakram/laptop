@@ -14,11 +14,11 @@ export default function PopularProgramsSection({ onSelectProgram }) {
         <div className="popular-stack-shell">
           <div className="popular-track">
             {POPULAR_PROGRAMS_DATA.map((prog) => (
-              <article
+              <a
                 key={prog.code}
                 className={`popular-card ${prog.toneClass}`}
-                style={{ cursor: 'pointer' }}
-                onClick={() => onSelectProgram && onSelectProgram(prog.query)}
+                // href={`/programs/`}
+                style={{ cursor: 'pointer', textDecoration: 'none', color: 'inherit' }}
               >
                 <div className="popular-card-top">
                   <span className="popular-badge">{prog.badge}</span>
@@ -30,7 +30,7 @@ export default function PopularProgramsSection({ onSelectProgram }) {
                   <p>{prog.desc}</p>
                 </div>
                 <div className="popular-link">{prog.linkText}</div>
-              </article>
+              </a>
             ))}
           </div>
         </div>

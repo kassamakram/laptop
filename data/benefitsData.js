@@ -38,13 +38,6 @@ export const CATEGORIES_DATA = [
     iconId: 'i-bolt'
   },
   {
-    category: 'Education',
-    title: 'Education Support',
-    desc: 'It\u2019s about scholarships, grants, student aid, adult education opportunities and workforce training resources.',
-    link: 'Explore Education Funding',
-    iconId: 'i-cap'
-  },
-  {
     category: 'Technology',
     title: 'Internet & Technology',
     desc: 'Explore affordable phone and internet options, free or low cost laptop and other technology assistance programs.',

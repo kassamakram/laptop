@@ -165,7 +165,7 @@ export default function Contact() {
                 <a href="#contact-form" className="cti-btn">
                   Send Us a Message <span className="cti-arrow">↗</span>
                 </a>
-                <a href="/find-government-benefits/" className="cti-btn cti-btn-outline">
+                <a href="/programs/" className="cti-btn cti-btn-outline">
                   Explore Benefits <span className="cti-arrow">→</span>
                 </a>
               </div>

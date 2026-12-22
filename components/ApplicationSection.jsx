@@ -11,12 +11,8 @@ export default function ApplicationSection({ onSearch }) {
         </div>
         <div className="steps-grid">
           <a
-            href="#results"
+            href="/find-benefits-you-may-qualify/"
             className="step-card card lift"
-            onClick={(e) => {
-              e.preventDefault();
-              onSearch && onSearch('eligibility requirements');
-            }}
           >
             <span className="num">01</span>
             <span className="icon-square">
@@ -30,12 +26,8 @@ export default function ApplicationSection({ onSearch }) {
           </a>
 
           <a
-            href="#results"
+            href="/documents/"
             className="step-card card lift"
-            onClick={(e) => {
-              e.preventDefault();
-              onSearch && onSearch('documents');
-            }}
           >
             <span className="num">02</span>
             <span className="icon-square">
@@ -49,12 +41,8 @@ export default function ApplicationSection({ onSearch }) {
           </a>
 
           <a
-            href="#results"
+            href="/how-to-apply/"
             className="step-card card lift"
-            onClick={(e) => {
-              e.preventDefault();
-              onSearch && onSearch('application help');
-            }}
           >
             <span className="num">03</span>
             <span className="icon-square">
@@ -68,12 +56,8 @@ export default function ApplicationSection({ onSearch }) {
           </a>
 
           <a
-            href="#results"
+            href="/how-to-apply/"
             className="step-card card lift"
-            onClick={(e) => {
-              e.preventDefault();
-              onSearch && onSearch('track application');
-            }}
           >
             <span className="num">04</span>
             <span className="icon-square">

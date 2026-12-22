@@ -11,12 +11,8 @@ export default function GuidesSection({ onSearch }) {
             <p>We have written these useful guides about every benefit that helps at every step from finding the program to applying.</p>
           </div>
           <a
-            href="#results"
+            href="/blog/"
             className="arrow link-arrow"
-            onClick={(e) => {
-              e.preventDefault();
-              onSearch && onSearch('guide');
-            }}
           >
             View guides →
           </a>
@@ -25,34 +21,26 @@ export default function GuidesSection({ onSearch }) {
         <div className="guides-grid">
           <a
             className="guide-card card lift"
-            href="#results"
-            onClick={(e) => {
-              e.preventDefault();
-              onSearch && onSearch('SNAP');
-            }}
+            href="/snap-ebt-what-it-is-who-qualifies-and-how-to-use-it/"
           >
             <div className="cover">
               <img
-                src="https://images.unsplash.com/photo-1542838132-92c53300491e?w=900&q=85&fit=crop"
-                alt="Fresh groceries at a market"
+                src="/assets/snap-ebt-what-it-is-who-qualifies-and-how-to-use-it.webp"
+                alt="SNAP EBT food assistance guide"
                 loading="lazy"
               />
             </div>
             <div className="inside">
               <span className="tag">Food assistance</span>
-              <h3>SNAP Benefits: What to Know Before Applying</h3>
-              <p style={{ fontSize: '13px' }}>A plain-language introduction to food assistance and next steps.</p>
-              <span className="review">Review date: add verified date</span>
+              <h3>SNAP EBT: What It Is, Who Qualifies &amp; How to Use It</h3>
+              <p style={{ fontSize: '13px' }}>Understand SNAP and EBT, income limits, eligibility and how to apply for food assistance.</p>
+              <span className="review">Review date: December 2026</span>
             </div>
           </a>
 
           <a
             className="guide-card card lift"
-            href="#results"
-            onClick={(e) => {
-              e.preventDefault();
-              onSearch && onSearch('college grants');
-            }}
+            href="/blog/"
           >
             <div className="cover">
               <img
@@ -71,11 +59,7 @@ export default function GuidesSection({ onSearch }) {
 
           <a
             className="guide-card card lift"
-            href="#results"
-            onClick={(e) => {
-              e.preventDefault();
-              onSearch && onSearch('energy assistance');
-            }}
+            href="/blog/"
           >
             <div className="cover">
               <img

@@ -16,11 +16,7 @@ export default function CategoriesSection({ onSelectCategory }) {
             <a
               key={cat.category}
               className="category card lift reveal"
-              href="#results"
-              onClick={(e) => {
-                e.preventDefault();
-                onSelectCategory && onSelectCategory(cat.category);
-              }}
+              href={`/programs/`}
               aria-label={cat.link}
             >
               <span className="icon-square">

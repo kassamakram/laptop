@@ -113,8 +113,8 @@ export default function BlogClient() {
 
   function handleSearch(query = '') {
     const destination = query
-      ? `/browse-benefits/?q=${encodeURIComponent(query)}`
-      : '/browse-benefits/';
+      ? `/state/?q=${encodeURIComponent(query)}`
+      : '/state/';
     window.location.href = destination;
   }
 

@@ -21,12 +21,12 @@ const RESEARCH = [
 ];
 
 const BENEFIT_CARDS = [
-  { id: 'food', accent: '#008f9b', label: 'Food & Nutrition', title: 'Food & Nutrition Help', desc: 'Find information about SNAP, WIC, SUN Bucks, school meals and other food assistance programs.', href: '/find-government-benefits/', cta: 'Explore Food Assistance ↗', icon: (<svg viewBox="0 0 24 24"><path d="M4 10h16M6 10l2 9h8l2-9M9 10V6m6 4V6M8 6c0-1 1-2 2-2s2 1 2 2m0 0c0-1 1-2 2-2s2 1 2 2" /></svg>) },
-  { id: 'health', accent: '#2487b4', label: 'Healthcare Support', title: 'Healthcare Coverage', desc: 'Understand Medicaid, CHIP, Medicare related assistance and other healthcare coverage options.', href: '/find-government-benefits/', cta: 'Explore Healthcare ↗', icon: (<svg viewBox="0 0 24 24"><path d="M12 20s-8-4.9-8-10.3a4.6 4.6 0 0 1 8-3 4.6 4.6 0 0 1 8 3C20 15.1 12 20 12 20Z" /><path d="M8 12h2l1-2 2 4 1-2h2" /></svg>) },
-  { id: 'financial', accent: '#5c8c7a', label: 'Income & Disability', title: 'Cash & Disability Support', desc: 'Learn about SSI, SSDI, TANF, unemployment benefits and other financial assistance programs.', href: '/find-government-benefits/', cta: 'Explore Financial Help ↗', icon: (<svg viewBox="0 0 24 24"><rect height="13" rx="2" width="16" x="4" y="6" /><path d="M7 10h10M7 14h5M15 15h2" /></svg>) },
-  { id: 'utility', accent: '#ce9b47', label: 'Home Essentials', title: 'Utility & Energy Help', desc: 'Find information about LIHEAP, energy assistance, weatherization and programs that help with utility bills.', href: '/find-government-benefits/', cta: 'Explore Utility Help ↗', icon: (<svg viewBox="0 0 24 24"><path d="M12 2 5 13h6l-1 9 9-12h-7l2-8Z" /></svg>) },
-  { id: 'education', accent: '#477cbd', label: 'Learning & Opportunity', title: 'Education Funding', desc: 'Get information about FAFSA, Pell Grants, Head Start, childcare assistance and other education resources.', href: '/find-government-benefits/', cta: 'Explore Education ↗', icon: (<svg viewBox="0 0 24 24"><path d="m3 9 9-5 9 5-9 5-9-5ZM7 12v5c3 2 7 2 10 0v-5M21 9v7" /></svg>) },
-  { id: 'technology', accent: '#078f9d', label: 'Digital Access', title: 'Technology Assistance', desc: 'Learn about phone, internet, laptop and device assistance programs offered by government agencies, nonprofits and other organizations.', href: '/find-government-benefits/', cta: 'Explore Technology ↗', icon: (<svg viewBox="0 0 24 24"><rect height="20" rx="2" width="10" x="7" y="2" /><path d="M10 5h4M11 19h2" /></svg>) },
+  { id: 'food', accent: '#008f9b', label: 'Food & Nutrition', title: 'Food & Nutrition Help', desc: 'Find information about SNAP, WIC, SUN Bucks, school meals and other food assistance programs.', href: '/programs/', cta: 'Explore Food Assistance ↗', icon: (<svg viewBox="0 0 24 24"><path d="M4 10h16M6 10l2 9h8l2-9M9 10V6m6 4V6M8 6c0-1 1-2 2-2s2 1 2 2m0 0c0-1 1-2 2-2s2 1 2 2" /></svg>) },
+  { id: 'health', accent: '#2487b4', label: 'Healthcare Support', title: 'Healthcare Coverage', desc: 'Understand Medicaid, CHIP, Medicare related assistance and other healthcare coverage options.', href: '/programs/', cta: 'Explore Healthcare ↗', icon: (<svg viewBox="0 0 24 24"><path d="M12 20s-8-4.9-8-10.3a4.6 4.6 0 0 1 8-3 4.6 4.6 0 0 1 8 3C20 15.1 12 20 12 20Z" /><path d="M8 12h2l1-2 2 4 1-2h2" /></svg>) },
+  { id: 'financial', accent: '#5c8c7a', label: 'Income & Disability', title: 'Cash & Disability Support', desc: 'Learn about SSI, SSDI, TANF, unemployment benefits and other financial assistance programs.', href: '/programs/', cta: 'Explore Financial Help ↗', icon: (<svg viewBox="0 0 24 24"><rect height="13" rx="2" width="16" x="4" y="6" /><path d="M7 10h10M7 14h5M15 15h2" /></svg>) },
+  { id: 'utility', accent: '#ce9b47', label: 'Home Essentials', title: 'Utility & Energy Help', desc: 'Find information about LIHEAP, energy assistance, weatherization and programs that help with utility bills.', href: '/programs/', cta: 'Explore Utility Help ↗', icon: (<svg viewBox="0 0 24 24"><path d="M12 2 5 13h6l-1 9 9-12h-7l2-8Z" /></svg>) },
+  { id: 'education', accent: '#477cbd', label: 'Learning & Opportunity', title: 'Education Funding', desc: 'Get information about FAFSA, Pell Grants, Head Start, childcare assistance and other education resources.', href: '/programs/', cta: 'Explore Education ↗', icon: (<svg viewBox="0 0 24 24"><path d="m3 9 9-5 9 5-9 5-9-5ZM7 12v5c3 2 7 2 10 0v-5M21 9v7" /></svg>) },
+  { id: 'technology', accent: '#078f9d', label: 'Digital Access', title: 'Technology Assistance', desc: 'Learn about phone, internet, laptop and device assistance programs offered by government agencies, nonprofits and other organizations.', href: '/programs/', cta: 'Explore Technology ↗', icon: (<svg viewBox="0 0 24 24"><rect height="20" rx="2" width="10" x="7" y="2" /><path d="M10 5h4M11 19h2" /></svg>) },
 ];
 
 const AUDIENCES = [
@@ -187,7 +187,7 @@ export default function About() {
                 Free Benefits Insider brings helpful information about government assistance, healthcare, housing, education, financial support and technology programs into one accessible resource. We break down complex requirements and explain where to find programs, how they work and what steps to take next.
               </p>
               <div className="fbi-buttons">
-                <a className="fbi-btn" href="/find-government-benefits/">
+                <a className="fbi-btn" href="/programs/">
                   Explore Government Benefits ↗
                 </a>
                 <a className="fbi-btn fbi-outline" href="/documents/">
@@ -360,7 +360,7 @@ export default function About() {
                 <strong>Need help deciding where to start?</strong> Explore
                 categories or browse programs in your state.
               </span>
-              <a href="/browse-benefits/">Browse benefits by state ↗</a>
+              <a href="/state/">Browse State ↗</a>
             </div>
           </div>
         </section>
@@ -432,7 +432,7 @@ export default function About() {
                   <span>
                     {researchIndex + 1} of {RESEARCH.length} editorial stages
                   </span>
-                  <a href="/about/#fbi-research" style={{ fontWeight: 800, color: 'var(--fbi-teal)' }}>
+                  <a href="/privacy-policy/" style={{ fontWeight: 800, color: 'var(--fbi-teal)' }}>
                     Read our editorial policy ↗
                   </a>
                 </div>
@@ -585,11 +585,11 @@ What We Promise              </div>
                 </p>
               </div>
               <div className="fbi-buttons">
-                <a className="fbi-btn" href="/find-government-benefits/">
+                <a className="fbi-btn" href="/programs/">
                   Explore Government Benefits ↗
                 </a>
-                <a className="fbi-btn fbi-outline" href="/browse-benefits/">
-                  Browse by State →
+                <a className="fbi-btn fbi-outline" href="/state/">
+                  Browse State →
                 </a>
               </div>
             </div>

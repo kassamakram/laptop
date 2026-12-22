@@ -7,9 +7,7 @@ export default function SearchBand({ onSearch }) {
 
   const handleSubmit = (e) => {
     e.preventDefault();
-    if (onSearch) {
-      onSearch(query.trim());
-    }
+    window.location.href = `/programs/?q=${encodeURIComponent(query.trim())}`;
   };
 
   return (
