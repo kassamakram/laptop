@@ -700,7 +700,7 @@ export default function FindBenefitsYouMayQualify() {
                       <a
                         className="fbmq-link"
                         href={x.url}
-                        {...(x.url.startsWith('http') ? { target: '_blank', rel: 'noopener noreferrer' } : {})}
+                        {...(x.url.startsWith('http') ? { target: '_blank', rel: 'noopener noreferrer nofollow' } : {})}
                       >
                         {x.url.startsWith('http') ? 'Visit official resource ↗' : 'Explore resources ↗'}
                       </a>
@@ -715,8 +715,8 @@ export default function FindBenefitsYouMayQualify() {
                 <button className="fbmq-btn fbmq-btn-primary" onClick={() => window.print()}>
                   Print / Save Results as PDF ↗
                 </button>
-                <a className="fbmq-btn fbmq-btn-outline" href="/documents-required-for-benefits/">Prepare documents ↗</a>
-                <a className="fbmq-btn fbmq-btn-outline" href="/apply-for-benefits/">How to apply ↗</a>
+                <a className="fbmq-btn fbmq-btn-outline" href="/documents/">Prepare documents ↗</a>
+                <a className="fbmq-btn fbmq-btn-outline" href="/how-to-apply/">How to apply ↗</a>
               </div>
               <p className="fbmq-footnote">
                 Results are an educational starting point only, not a benefits determination. No live state eligibility
@@ -814,7 +814,7 @@ export default function FindBenefitsYouMayQualify() {
               <div className="fbmq-micro">06 / common questions</div>
               <h2>Questions, <span className="fbmq-accent">answered clearly.</span></h2>
               <p>Use these answers to understand how screening differs from official approval.</p>
-              <a className="fbmq-btn fbmq-btn-outline" href="/apply-for-benefits/">Explore Application Guides ↗</a>
+              <a className="fbmq-btn fbmq-btn-outline" href="/how-to-apply/">Explore Application Guides ↗</a>
             </div>
             <div>
               {FAQS.map((f) => (

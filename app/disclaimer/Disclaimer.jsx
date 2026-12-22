@@ -648,7 +648,7 @@ export default function Disclaimer() {
                 more information.
               </p>
               <div className="disc-cta-actions">
-                <a className="disc-btn disc-btn-primary" href="/contact-us/">
+                <a className="disc-btn disc-btn-primary" href="/contact/">
                   Contact Us
                 </a>
                 <a className="disc-btn disc-btn-secondary" href="/privacy-policy/">
@@ -656,7 +656,7 @@ export default function Disclaimer() {
                 </a>
                 <a
                   className="disc-btn disc-btn-secondary"
-                  href="/terms-and-conditions/"
+                  href="/term-and-condition/"
                 >
                   Terms &amp; Conditions
                 </a>

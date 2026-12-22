@@ -165,8 +165,8 @@ export default function Contact() {
                 <a href="#contact-form" className="cti-btn">
                   Send Us a Message <span className="cti-arrow">↗</span>
                 </a>
-                <a href="/ipad-assistance/" className="cti-btn cti-btn-outline">
-                  Explore iPad Resources <span className="cti-arrow">→</span>
+                <a href="/find-government-benefits/" className="cti-btn cti-btn-outline">
+                  Explore Benefits <span className="cti-arrow">→</span>
                 </a>
               </div>
               <div className="cti-disclosure">

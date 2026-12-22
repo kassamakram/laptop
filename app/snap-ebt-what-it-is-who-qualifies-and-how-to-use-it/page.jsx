@@ -1,0 +1,80 @@
+// page.jsx
+import SnapEbtGuideClient from './SnapEbtWhatItIsQualifiesAndHowToUseItClient';
+
+export const metadata = {
+  title: 'SNAP EBT Guide | Free Benefits Insider',
+  description:
+    'Understand SNAP, EBT, Summer EBT and EBT Cash. Compare 2027 income limits, eligibility rules, benefit amounts and the application process.',
+};
+
+const faqSchema = {
+  '@context': 'https://schema.org',
+  '@type': 'FAQPage',
+  mainEntity: [
+    {
+      '@type': 'Question',
+      name: "Do SNAP benefits roll over if you don't use them every month?",
+      acceptedAnswer: {
+        '@type': 'Answer',
+        text: 'Unused SNAP benefits usually stay in your EBT account and carry over to the next month. Your state may remove benefits if the card remains inactive for a certain period.',
+      },
+    },
+    {
+      '@type': 'Question',
+      name: 'Can someone else use your EBT card to buy groceries for you?',
+      acceptedAnswer: {
+        '@type': 'Answer',
+        text: 'You can generally allow a trusted person to shop for you using your EBT card and PIN. Some states also let you appoint an authorized representative.',
+      },
+    },
+    {
+      '@type': 'Question',
+      name: 'Can you use your SNAP EBT card in another state?',
+      acceptedAnswer: {
+        '@type': 'Answer',
+        text: 'Yes. Your SNAP EBT card can generally be used at authorized grocery stores and retailers across the United States.',
+      },
+    },
+  ],
+};
+
+const breadcrumbSchema = {
+  '@context': 'https://schema.org',
+  '@type': 'BreadcrumbList',
+  itemListElement: [
+    {
+      '@type': 'ListItem',
+      position: 1,
+      name: 'Home',
+      item: 'https://freebenefitsinsider.com/',
+    },
+    {
+      '@type': 'ListItem',
+      position: 2,
+      name: 'Blog & Guides',
+      item: 'https://freebenefitsinsider.com/blog/',
+    },
+    {
+      '@type': 'ListItem',
+      position: 3,
+      name: 'SNAP EBT: What It Is, Who Qualifies & How to Use It',
+      item: 'https://freebenefitsinsider.com/snap-ebt-what-it-is-who-qualifies-and-how-to-use-it/',
+    },
+  ],
+};
+
+export default function Page() {
+  return (
+    <>
+      <script
+        type="application/ld+json"
+        dangerouslySetInnerHTML={{ __html: JSON.stringify(faqSchema) }}
+      />
+      <script
+        type="application/ld+json"
+        dangerouslySetInnerHTML={{ __html: JSON.stringify(breadcrumbSchema) }}
+      />
+      <SnapEbtGuideClient />
+    </>
+  );
+}

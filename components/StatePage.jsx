@@ -79,7 +79,7 @@ export default function StatePage({ state, onGoHome, onShowToast }) {
                         className="btn btn-outline btn-small"
                         href="https://benefitscal.com/"
                         target="_blank"
-                        rel="noopener noreferrer"
+                        rel="noopener noreferrer nofollow"
                       >
                         Visit Official Application ↗
                       </a>
@@ -104,7 +104,7 @@ export default function StatePage({ state, onGoHome, onShowToast }) {
               <h3>Official agencies</h3>
               <p>Official portals vary by state. Use verified government source links when integrating real content.</p>
               {isCA ? (
-                <a href="https://www.cdss.ca.gov/" target="_blank" rel="noopener noreferrer">
+                <a href="https://www.cdss.ca.gov/" target="_blank" rel="noopener noreferrer nofollow">
                   California Department of Social Services ↗
                 </a>
               ) : (

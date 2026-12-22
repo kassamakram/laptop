@@ -25,18 +25,18 @@ const CATEGORY_CARDS = [
 ];
 
 const PROGRAMS = [
-  { type: 'food',       tone: '#dff4ee', icon: '♧', title: 'SNAP / EBT',          desc: 'Review the SNAP application steps, check your state’s requirements and find where to apply.', link: '/how-to-apply-for-snap/' },
-  { type: 'health',     tone: '#e4f1f9', icon: '♡', title: 'Medicaid',            desc: 'Check how to complete a Medicaid application, what information to prepare and where to submit it.', link: '/how-to-apply-for-medicaid/' },
-  { type: 'cash',       tone: '#fff3e0', icon: '◉', title: 'SSI',                 desc: 'Understand the SSI application process, prepare the required information and learn what happens next.', link: '/how-to-apply-for-ssi/' },
-  { type: 'housing',    tone: '#e7f3f1', icon: '⌂', title: 'Section 8',           desc: 'Review the application process, check local housing authority requirements and learn how to join a waiting list.', link: '/how-to-apply-for-section-8/' },
-  { type: 'food',       tone: '#f0f6e8', icon: '▥', title: 'WIC',                 desc: 'Check WIC eligibility, learn how to schedule an appointment and prepare for enrollment.', link: '/how-to-apply-for-wic/' },
-  { type: 'utility',    tone: '#fff4e4', icon: 'ϟ', title: 'LIHEAP',              desc: 'Find out how to apply for energy assistance, what documents you may need and where to submit your application.', link: '/how-to-apply-for-liheap/' },
-  { type: 'health',     tone: '#e7f3fc', icon: '✚', title: 'CHIP',                desc: 'Review children’s health coverage requirements and learn how to complete an application.', link: '/chip-application-guide/' },
-  { type: 'cash',       tone: '#eef1ff', icon: '◈', title: 'TANF',                desc: 'Check your state’s TANF requirements and follow the steps to apply for cash assistance.', link: '/tanf-application-guide/' },
-  { type: 'education',  tone: '#edf2ff', icon: '▤', title: 'FAFSA & Pell Grants', desc: 'Learn how to complete the FAFSA, submit required information and meet important deadlines.', link: '/fafsa-application-guide/' },
-  { type: 'food',       tone: '#f5f5e7', icon: '☼', title: 'SUN Bucks',           desc: 'Check your state’s enrollment process and find out whether your child needs separate application.', link: '/sun-bucks-application-guide/' },
-  { type: 'cash',       tone: '#f0eef9', icon: '◐', title: 'SSDI',                desc: 'Review the disability application steps, gather supporting information and learn how to apply through Social Security.', link: '/how-to-apply-for-ssdi/' },
-  { type: 'technology', tone: '#e4f5f7', icon: '▣', title: 'Lifeline',            desc: 'Check the eligibility requirements, prepare your information and learn how to apply for monthly service discount.', link: '/how-to-apply-for-lifeline/' },
+  { type: 'food',       tone: '#dff4ee', icon: '♧', title: 'SNAP / EBT',          desc: 'Review the SNAP application steps, check your state’s requirements and find where to apply.', link: '/how-to-apply/' },
+  { type: 'health',     tone: '#e4f1f9', icon: '♡', title: 'Medicaid',            desc: 'Check how to complete a Medicaid application, what information to prepare and where to submit it.', link: '/how-to-apply/' },
+  { type: 'cash',       tone: '#fff3e0', icon: '◉', title: 'SSI',                 desc: 'Understand the SSI application process, prepare the required information and learn what happens next.', link: '/how-to-apply/' },
+  { type: 'housing',    tone: '#e7f3f1', icon: '⌂', title: 'Section 8',           desc: 'Review the application process, check local housing authority requirements and learn how to join a waiting list.', link: '/how-to-apply/' },
+  { type: 'food',       tone: '#f0f6e8', icon: '▥', title: 'WIC',                 desc: 'Check WIC eligibility, learn how to schedule an appointment and prepare for enrollment.', link: '/how-to-apply/' },
+  { type: 'utility',    tone: '#fff4e4', icon: 'ϟ', title: 'LIHEAP',              desc: 'Find out how to apply for energy assistance, what documents you may need and where to submit your application.', link: '/how-to-apply/' },
+  { type: 'health',     tone: '#e7f3fc', icon: '✚', title: 'CHIP',                desc: 'Review children’s health coverage requirements and learn how to complete an application.', link: '/how-to-apply/' },
+  { type: 'cash',       tone: '#eef1ff', icon: '◈', title: 'TANF',                desc: 'Check your state’s TANF requirements and follow the steps to apply for cash assistance.', link: '/how-to-apply/' },
+  { type: 'education',  tone: '#edf2ff', icon: '▤', title: 'FAFSA & Pell Grants', desc: 'Learn how to complete the FAFSA, submit required information and meet important deadlines.', link: '/how-to-apply/' },
+  { type: 'food',       tone: '#f5f5e7', icon: '☼', title: 'SUN Bucks',           desc: 'Check your state’s enrollment process and find out whether your child needs separate application.', link: '/how-to-apply/' },
+  { type: 'cash',       tone: '#f0eef9', icon: '◐', title: 'SSDI',                desc: 'Review the disability application steps, gather supporting information and learn how to apply through Social Security.', link: '/how-to-apply/' },
+  { type: 'technology', tone: '#e4f5f7', icon: '▣', title: 'Lifeline',            desc: 'Check the eligibility requirements, prepare your information and learn how to apply for monthly service discount.', link: '/how-to-apply/' },
 ];
 
 const ICONS = {
@@ -451,7 +451,7 @@ export default function HowToApply() {
               <div className="fbi-check-body">
                 <p className="fbi-micro">
                   Gather these documents because this is what providers mostly ask for. Look for{' '}
-                  <a href="/documents-required-for-benefits/">complete guide</a> for benefit specific checklists:
+                  <a href="/documents/">complete guide</a> for benefit specific checklists:
                 </p>
                 <div>
                   {CHECK_ITEMS.map((item, i) => (

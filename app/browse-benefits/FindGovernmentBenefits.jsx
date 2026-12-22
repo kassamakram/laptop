@@ -708,7 +708,7 @@ export default function FindGovernmentBenefits() {
               ))}
             </div>
             <div style={{ marginTop: 24 }}>
-              <a className="fbg-btn fbg-primary" href="/apply-for-benefits/">
+              <a className="fbg-btn fbg-primary" href="/how-to-apply/">
                 View application help <Ico><ArrowRight /></Ico>
               </a>
             </div>

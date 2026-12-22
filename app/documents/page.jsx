@@ -9,7 +9,7 @@ export const metadata = {
     follow: true,
   },
   alternates: {
-    canonical: 'https://www.freegovernmentipadinsider.com/documents/',
+    canonical: 'https://freebenefitsinsider.com/documents/',
   },
 };
 

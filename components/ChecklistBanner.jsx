@@ -42,7 +42,7 @@ export default function ChecklistBanner() {
               unclear or expired proof of income.
             </p>
             <div className="banner-btn-wrap">
-              <a href="/documents" className="btn-gold-action">
+              <a href="/documents/" className="btn-gold-action">
                 <Printer size={16} />
                 <span>View &amp; Print Checklist</span>
               </a>

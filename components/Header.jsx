@@ -38,9 +38,9 @@ export default function Header({ onSearch, onGoHome }) {
         <div className="container">
           <span>Independent benefits information · Not a government website</span>
           <span className="links">
-            <a href="/about">About Us</a>
+            <a href="/about/">About Us</a>
             <a href="/#editorial" onClick={() => onGoHome && onGoHome('editorial')}>Editorial Process</a>
-            <a href="/contact">Contact</a>
+            <a href="/contact/">Contact</a>
           </span>
         </div>
       </div>
@@ -59,7 +59,7 @@ export default function Header({ onSearch, onGoHome }) {
           >
             <span className="brand-symbol">
               <svg>
-                <use href="#i-leaf" />
+                <use href="/" />
               </svg>
             </span>
             <span>
@@ -71,47 +71,54 @@ export default function Header({ onSearch, onGoHome }) {
           <nav className="nav-main" aria-label="Main navigation">
             <a
               className="nav-link"
-              href="/about"
+              href="/about/"
             >
               About
             </a>
             <a
               className="nav-link"
-              href="/how-to-apply"
+              href="/how-to-apply/"
               onClick={() => onGoHome && onGoHome('calculators')}
             >
               How To Apply
             </a>
             <a
               className="nav-link"
-              href="/scam"
+              href="/documents/"
             >
-              Scam Alert
+              Documents
             </a>
             <a
               className="nav-link"
-              href="/browse-benefits"
+              href="/browse-benefits/"
               onClick={() => onGoHome && onGoHome('education')}
             >
 Browse Benefits            </a>
 
                <a
               className="nav-link"
-              href="/find-benefits-you-may-qualify"
+              href="/find-benefits-you-may-qualify/"
               onClick={() => onGoHome && onGoHome('education')}
             >
              Find Benefits
             </a>
              <a
               className="nav-link"
-              href="/find-government-benefits"
+              href="/find-government-benefits/"
               onClick={() => onGoHome && onGoHome('education')}
             >
              Find Government Benefits
             </a>
+
+               <a
+              className="nav-link"
+              href="/blog/"
+            >
+              Blog
+            </a>
             <a
               className="nav-link"
-              href="/contact"
+              href="/contact/"
             >
               Contact
             </a>
@@ -173,9 +180,9 @@ Browse Benefits            </a>
 
         {/* Mobile Navigation */}
         <div className={`mobile-nav ${mobileNavOpen ? 'open' : ''}`} id="mobileNav">
-          <a href="/about">About</a>
-          <a href="/how-to-apply">How To Apply</a>
-          <a href="/documents">Documents Checklist</a>
+          <a href="/about/">About</a>
+          <a href="/how-to-apply/">How To Apply</a>
+          <a href="/documents/">Documents Checklist</a>
           <a href="#states" onClick={() => { setMobileNavOpen(false); onGoHome && onGoHome('states'); }}>By State</a>
           <a href="#calculators" onClick={() => { setMobileNavOpen(false); onGoHome && onGoHome('calculators'); }}>Calculators</a>
           <a href="#education" onClick={() => { setMobileNavOpen(false); onGoHome && onGoHome('education'); }}>Education</a>

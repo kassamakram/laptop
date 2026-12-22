@@ -608,7 +608,7 @@ export default function Scam() {
                 className="scam-source-item"
                 href={src.href}
                 {...(src.href.startsWith('http')
-                  ? { target: '_blank', rel: 'noopener noreferrer' }
+                  ? { target: '_blank', rel: 'noopener noreferrer nofollow' }
                   : {})}
               >
                 <span>
@@ -675,13 +675,13 @@ export default function Scam() {
           <div className="scam-actions">
             <a
               className="scam-btn scam-btn-primary scam-btn-arrow"
-              href="/government-benefits/"
+              href="/find-government-benefits/"
             >
               Explore benefits
             </a>
             <a
               className="scam-btn scam-btn-arrow"
-              href="/benefits-by-state/"
+              href="/browse-benefits/"
             >
               Browse by state
             </a>

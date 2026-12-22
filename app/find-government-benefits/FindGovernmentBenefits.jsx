@@ -280,7 +280,7 @@ export default function FindGovernmentBenefits() {
                   repeating an entire article here.
                 </p>
               </div>
-              <a className="fgb-link" href="/apply-for-benefits/">Need help applying? ↗</a>
+              <a className="fgb-link" href="/how-to-apply/">Need help applying? ↗</a>
             </div>
 
             <div className="fgb-directory-tabs fgb-reveal" aria-label="Benefit category filters">
@@ -498,7 +498,7 @@ export default function FindGovernmentBenefits() {
                   steps.
                 </p>
               </div>
-              <a className="fgb-btn fgb-btn-secondary" href="/apply-for-benefits/">
+              <a className="fgb-btn fgb-btn-secondary" href="/how-to-apply/">
                 Complete application guide ↗
               </a>
             </div>
@@ -523,7 +523,7 @@ export default function FindGovernmentBenefits() {
                 <h2>Guides for <span className="fgb-accent">what comes next.</span></h2>
                 <p className="fgb-sub">Read about individual programs, documents, and the application process.</p>
               </div>
-              <a href="/guides/" className="fgb-link">View all guides ↗</a>
+              <a href="/how-to-apply/" className="fgb-link">View all guides ↗</a>
             </div>
             <div className="fgb-guides fgb-reveal">
               {GUIDES.map((g) => (

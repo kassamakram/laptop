@@ -160,7 +160,7 @@ const TERMS = [
           <li>You should verify your results with the relevant agency.</li>
         </ol>
         <p>
-          <a className="terms-text-link" href="/calculators/">
+          <a className="terms-text-link" href="/#calculators">
             Explore our informational tools <span aria-hidden="true">↗</span>
           </a>
         </p>
@@ -496,7 +496,7 @@ const TERMS = [
           clarification, or want to report a problem with our website, please
           contact our team.
         </p>
-        <a className="terms-action-light" href="/contact-us/">
+        <a className="terms-action-light" href="/contact/">
           Contact Us <span aria-hidden="true">↗</span>
         </a>
       </>
@@ -507,7 +507,7 @@ const TERMS = [
 const RELATED = [
   { href: '/privacy-policy/', title: 'Privacy Policy ↗', desc: 'How information and cookies may be used' },
   { href: '/disclaimer/', title: 'Disclaimer ↗', desc: 'Understand the limits of our informational resources' },
-  { href: '/government-benefits/', title: 'Find Government Benefits ↗', desc: 'Explore programs and official information resources' },
+  { href: '/find-government-benefits/', title: 'Find Government Benefits ↗', desc: 'Explore programs and official information resources' },
 ];
 
 export default function TermsAndConditions() {
@@ -915,7 +915,7 @@ export default function TermsAndConditions() {
               approve benefits applications.
             </p>
           </div>
-          <a href="/contact-us/" className="terms-btn terms-btn-primary">
+          <a href="/contact/" className="terms-btn terms-btn-primary">
             Contact our team ↗
           </a>
         </div>
