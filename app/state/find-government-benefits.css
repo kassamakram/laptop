@@ -604,3 +604,8 @@ html { scroll-behavior: smooth; }
   }
   .fbg-fade-in { opacity: 1; transform: none; }
 }
+.fbg-situation-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 250px), 1fr)); gap: 12px; margin-top: 28px; }
+.fbg-situation-card { background: #fff; border: 1px solid #dce7ea; border-radius: 12px; padding: 20px; }
+.fbg-situation-card h3 { font-size: 16px; margin: 0 0 8px; }
+.fbg-situation-card p { font-size: 13px; margin: 0 0 12px; }
+.fbg-situation-card ul { margin: 0; padding-left: 18px; font-size: 13px; line-height: 1.8; }

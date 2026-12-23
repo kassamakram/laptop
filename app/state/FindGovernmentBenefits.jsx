@@ -196,12 +196,23 @@ const SNAP_NAMES = [
   ['Wisconsin', 'FoodShare Wisconsin'],
 ];
 
+const SITUATIONS = [
+  ['1. Low Income Families', 'Find programs that help low income households manage essential expenses including groceries, healthcare, housing and utility bills.', ['SNAP', 'Medicaid', 'LIHEAP', 'Section 8 Housing Choice Voucher']],
+  ['2. Seniors', 'Discover assistance programs designed to help older adults with healthcare, food, housing, prescription costs and retirement income.', ['Social Security Retirement', 'Medicare', 'SSI', 'SNAP']],
+  ['3. People with Disabilities', 'Check financial, medical, housing and employment support available to eligible individuals living with disabilities.', ['SSDI', 'SSI', 'Medicaid', 'Medicare']],
+  ['4. Benefits for Students', 'Find financial assistance and educational resources that can help students manage tuition, school expenses, meals and technology needs.', ['Federal Pell Grant', 'FAFSA', 'Federal Work Study', 'School Breakfast Program']],
+  ['5. Parents and Children', "Learn about programs that support families with childcare expenses, children's healthcare, nutritious food and everyday parenting costs.", ['WIC', 'CHIP', 'Child Care', 'Development Fund (CCDF)']],
+  ['Emergency and Immediate Assistance', 'Find resources for urgent situations involving food shortages, housing instability, utility emergencies and unexpected financial difficulties.', ['Emergency Food Assistance Program (TEFAP)', 'Emergency Solutions Grants (ESG)', 'LIHEAP crisis assistance', 'Disaster SNAP (D-SNAP).']],
+  ['7. Unemployed Individuals', 'Find available support while looking for work including temporary income assistance, healthcare coverage, food support and job training.', ['Unemployment Insurance', 'SNAP', 'Workforce Innovation', 'Opportunity Act (WIOA) services']],
+  ['8. Benefits for Veterans', 'Discover programs that help eligible veterans access healthcare, disability compensation, education funding, housing support and other services.', ['VA Disability Compensation', 'VA Health Care', 'GI Bill', 'Veterans Pension']],
+];
+
 const FAQS = [
-  { q: 'Do benefits have different names in different states?', a: 'Yes. Many programs have federal rules but state-specific names or agencies. SNAP is called CalFresh in California and FoodShare in Wisconsin, for example.' },
-  { q: 'Can I apply for benefits in another state?', a: 'Most state-administered programs require you to apply where you live. Always check the rules of the specific program and the responsible state agency.' },
-  { q: 'Are all benefits available in every state?', a: 'Many federal programs operate nationwide, but eligibility, funding, applications and local availability may vary. Some programs are state or locally funded.' },
-  { q: 'Can I receive more than one benefit?', a: 'Some households may qualify for multiple programs. Each benefit has its own rules, including how certain income or other benefits are counted.' },
-  { q: 'Does Free Benefits Insider process applications?', a: 'No. We are an independent information website. Applications and eligibility decisions are handled by the responsible official agency or program provider.' },
+  { q: 'Do benefits have different names in different states?', a: 'Yes, some states use different names for same federal assistance programs or their state administered services.' },
+  { q: 'Can I apply for benefits in another state?', a: 'Yes, you must apply in the state where you currently live. Eligibility and residency requirements vary by program.' },
+  { q: 'Are all benefits available in every state?', a: 'No, some programs are available nationwide while others depend on state funding, local rules and program availability.' },
+  { q: 'Can I receive more than one benefit?', a: 'Yes, you may qualify for multiple assistance programs at the same time depending on their individual eligibility requirements.' },
+  { q: 'Does Free Benefits Insider process applications?', a: 'No. Free Benefits Insider is an independent information website. Applications must be submitted through the responsible government agency or authorized provider.' },
 ];
 
 const QUICK_PICKS = ['California', 'Texas', 'Florida', 'New York', 'North Carolina', 'Georgia'];
@@ -293,17 +304,14 @@ export default function FindGovernmentBenefits() {
         <section className="fbg-hero">
           <div className="fbg-container fbg-hero-grid">
             <div>
-              <div className="fbg-eyebrow">BENEFITS DIRECTORY / UNITED STATES</div>
-              <h1>Find Government Benefits <span className="fbg-teal">in Your State.</span></h1>
-              <p>
-                Find information about food assistance, healthcare, housing, cash support, utility bills and more.
-                Explore the programs and application resources relevant to where you live.
-              </p>
+              <div className="fbg-eyebrow">All in One Benefit Browser</div>
+              <h1>Browse All Benefits At One Place</h1>
+              <p>Find information about food assistance, healthcare, housing, cash support, utility assistance and many other government benefits. Browse programs and application resources based on your state and needs.</p>
               <div className="fbg-hero-actions">
                 <a href="#fbg-state-finder" className="fbg-btn fbg-primary">
-                  Find my state <Ico><ArrowRight /></Ico>
+                  Find My State <Ico><ArrowRight /></Ico>
                 </a>
-                <a href="#fbg-all-states" className="fbg-btn">Browse all states</a>
+                <a href="#fbg-all-states" className="fbg-btn">Browse All States</a>
               </div>
               <div className="fbg-hero-meta">
                 <span><Ico><Check /></Ico> 50 states + Washington, D.C.</span>
@@ -373,19 +381,16 @@ export default function FindGovernmentBenefits() {
         <section className="fbg-section" id="fbg-state-finder">
           <div className="fbg-container">
             <div className="fbg-section-head fbg-fade-in">
-              <div className="fbg-eyebrow">01 / FIND YOUR STATE</div>
-              <h2>Where are you looking for <span className="fbg-teal">benefits?</span></h2>
-              <p>
-                Choose your state to preview common assistance programs and open its benefits guide.
-                Program names and application rules can differ by location.
-              </p>
+              <div className="fbg-eyebrow">Find Benefits By Location</div>
+              <h2>See Available Benefits in Your State?</h2>
+              <p>Select your state to discover commonly available benefits, learn about eligibility requirements and find relevant application guides. Available programs and rules may vary depending on where you live.</p>
             </div>
 
             <div className="fbg-finder-layout">
               <div className="fbg-finder-card fbg-fade-in">
-                <div className="fbg-eyebrow">START HERE</div>
-                <h3>Find state resources.</h3>
-                <p>Select a state to update your guide preview.</p>
+                <div className="fbg-eyebrow">Let’s Begin</div>
+                <h3>Benefits Available in Your State</h3>
+                <p>Select your state and enter ZIP code to find benefits:</p>
 
                 <label className="fbg-field-label" htmlFor="fbg-state-select">
                   Choose your state or district
@@ -499,12 +504,9 @@ export default function FindGovernmentBenefits() {
         <section className="fbg-section fbg-soft" id="fbg-all-states">
           <div className="fbg-container">
             <div className="fbg-section-head fbg-fade-in">
-              <div className="fbg-eyebrow">02 / COMPLETE STATE DIRECTORY</div>
-              <h2>Browse all <span className="fbg-teal">50 states.</span></h2>
-              <p>
-                Search by name or choose a letter. Every state opens its own dedicated page, where verified local
-                resources can be published.
-              </p>
+              <div className="fbg-eyebrow">Complete State Directory</div>
+              <h2>Browse Benefits Across All 50 States</h2>
+              <p>Choose any state to find information about available assistance programs, eligibility guidelines and application resources. Visit individual state guides to learn more about support available in each location.</p>
             </div>
 
             <div className="fbg-directory-top">
@@ -562,8 +564,7 @@ export default function FindGovernmentBenefits() {
             </div>
 
             <div className="fbg-directory-foot">
-              Washington, D.C. is listed separately from the 50 states. State guide links use the suggested site URL
-              structure and should be published with verified local information.
+              Washington, DC is listed separately from the 50 states. Each state guide should include verified local information and follow suggested site URL structure before publication.
             </div>
           </div>
         </section>
@@ -572,12 +573,9 @@ export default function FindGovernmentBenefits() {
         <section className="fbg-section">
           <div className="fbg-container">
             <div className="fbg-section-head fbg-fade-in">
-              <div className="fbg-eyebrow">03 / EXPLORE BENEFITS</div>
-              <h2>What kind of help are <span className="fbg-teal">you looking for?</span></h2>
-              <p>
-                Explore the kinds of assistance commonly covered on state pages. Categories help you find the right
-                program guide faster.
-              </p>
+              <div className="fbg-eyebrow">Explore Benefit Categories</div>
+              <h2>Find Benefits That Matches Your Needs</h2>
+              <p>Browse different types of benefits and support from food and healthcare to housing, financial assistance, utility bills and education. Choose category to find relevant programs and helpful application information.</p>
             </div>
             <div className="fbg-category-grid">
               {CATEGORY_TILES.map((c) => (
@@ -595,6 +593,26 @@ export default function FindGovernmentBenefits() {
                     Explore category <Ico><ArrowRight /></Ico>
                   </span>
                 </button>
+              ))}
+            </div>
+          </div>
+        </section>
+
+        {/* ===== SITUATIONS ===== */}
+        <section className="fbg-section fbg-soft">
+          <div className="fbg-container">
+            <div className="fbg-section-head">
+              <div className="fbg-eyebrow">Situation Based Benefits</div>
+              <h2>Find Benefits Based on Your Situation</h2>
+              <p>Your age, income, family circumstances or personal needs can help determine which assistance programs may be relevant to you.</p>
+            </div>
+            <div className="fbg-situation-grid">
+              {SITUATIONS.map(([title, text, programs]) => (
+                <div className="fbg-situation-card" key={title}>
+                  <h3>{title}</h3>
+                  <p>{text}</p>
+                  <ul>{programs.map((p) => <li key={p}>{p}</li>)}</ul>
+                </div>
               ))}
             </div>
           </div>
@@ -647,20 +665,19 @@ export default function FindGovernmentBenefits() {
         <section className="fbg-section">
           <div className="fbg-container fbg-snap-layout">
             <div className="fbg-snap-feature fbg-fade-in">
-              <div className="fbg-eyebrow">05 / PROGRAM NAMES</div>
-              <h3  style={{ color: '#fff' }}>SNAP may have a different name in your state.</h3>
+              <div className="fbg-eyebrow">State Specific Program Names</div>
+              <h3  style={{ color: '#fff' }}>SNAP May Go By A Different Name In Your State.</h3>
               <p>
-                Knowing the local program name can make it easier to recognize the right agency or application
-                instructions.
+                Although SNAP is nationwide food assistance program but some states use different names for their benefits or EBT services. Knowing local name can help you identify the right program, state agency and application resources.
               </p>
               <a href="#fbg-state-finder" className="fbg-btn fbg-small">
-                Find my state <Ico><ArrowRight /></Ico>
+                Find My State <Ico><ArrowRight /></Ico>
               </a>
             </div>
             <div className="fbg-fade-in">
               <div className="fbg-section-head">
-                <h2 style={{ fontSize: 30 }}>Recognize your state&apos;s <span className="fbg-teal">food benefits.</span></h2>
-                <p>Some examples of state-specific SNAP names:</p>
+                <h2 style={{ fontSize: 30 }}>Know What Your State Calls Food Assistance.</h2>
+                <p>Check examples of state specific SNAP names to recognize food benefits when searching for local program information.</p>
               </div>
               <div className="fbg-snap-table">
                 <div className="fbg-snap-table-head">
@@ -686,19 +703,16 @@ export default function FindGovernmentBenefits() {
         <section className="fbg-section fbg-soft">
           <div className="fbg-container">
             <div className="fbg-section-head fbg-fade-in">
-              <div className="fbg-eyebrow">06 / YOUR NEXT STEPS</div>
-              <h2>From finding your state to <span className="fbg-teal">applying.</span></h2>
-              <p>
-                Free Benefits Insider helps with research and navigation. Your application is handled through the
-                official agency.
-              </p>
+              <div className="fbg-eyebrow">Your Next Steps</div>
+              <h2>Know How to Apply</h2>
+              <p>Finding assistance is easier when you know where to look and what to do next. Free Benefits Insider helps you research programs, understand their requirements and locate official application resources. Applications are submitted directly through responsible government agency.</p>
             </div>
             <div className="fbg-steps">
               {[
-                { n: '01', t: 'Select your state', d: 'Open the state directory and choose your location.' },
-                { n: '02', t: 'Explore the programs', d: 'Compare benefit categories and read program-specific guides.' },
-                { n: '03', t: 'Review the requirements', d: 'Check eligibility, documents, deadlines and application methods.' },
-                { n: '04', t: 'Apply through the agency', d: 'Visit the verified official portal or contact the responsible office.' },
+                { n: '01', t: 'Choose your state', d: 'Select your state to find assistance programs and resources available in your area.' },
+                { n: '02', t: 'Find relevant programs', d: 'Browse benefit categories and explore programs that may match your needs and circumstances.' },
+                { n: '03', t: 'Understand requirements', d: 'Review eligibility criteria, required documents, deadlines and available application options.' },
+                { n: '04', t: 'Apply through official channels', d: 'Follow application instructions and submit your information through the verified government agency or authorized portal.' },
               ].map((s) => (
                 <div className="fbg-step-card fbg-fade-in" key={s.n}>
                   <div className="fbg-step-num">{s.n}</div>
@@ -709,7 +723,7 @@ export default function FindGovernmentBenefits() {
             </div>
             <div style={{ marginTop: 24 }}>
               <a className="fbg-btn fbg-primary" href="/how-to-apply/">
-                View application help <Ico><ArrowRight /></Ico>
+                View Application Guides <Ico><ArrowRight /></Ico>
               </a>
             </div>
           </div>
@@ -719,9 +733,9 @@ export default function FindGovernmentBenefits() {
         <section className="fbg-section">
           <div className="fbg-container fbg-faq-layout">
             <div className="fbg-fade-in">
-              <div className="fbg-eyebrow">07 / COMMON QUESTIONS</div>
-              <h2>Questions, <span className="fbg-teal">answered.</span></h2>
-              <p>Key things to understand when exploring government benefits in different states.</p>
+              <div className="fbg-eyebrow">Common Questions</div>
+              <h2>Have Questions About Finding Benefits?</h2>
+              <p>Get answers to common questions about state specific assistance programs, eligibility and where to find reliable application information.</p>
             </div>
             <div className="fbg-fade-in">
               {FAQS.map((f) => (
