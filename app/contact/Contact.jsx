@@ -550,7 +550,7 @@ export default function Contact() {
                     General questions, corrections and resource suggestions.
                   </p>
                   <span className="cti-email-placeholder">
-                    [Insert your verified contact email]
+                    [freebenefitsinsider@gmail.com]
                   </span>
                 </div>
               </div>

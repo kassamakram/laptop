@@ -670,14 +670,7 @@ export default function TermsAndConditions() {
                 Privacy Policy <span>↗</span>
               </a>
             </div>
-            <div className="terms-last">
-              <span>●</span>
-              <span>
-                <strong>Last updated</strong> November 26, 2026
-              </span>
-              <span>·</span>
-              <span>17 sections</span>
-            </div>
+          
           </div>
           <div className="terms-hero-art">
             <div className="terms-visual">
