@@ -1,6 +1,7 @@
 'use client';
 
 import { useState } from 'react';
+import { sendWebsiteForm } from '../lib/emailjs';
 
 const BENEFITS = [
   'SNAP & EBT',
@@ -15,8 +16,9 @@ const BENEFITS = [
 export default function CheckEligibilitySection({ onSearch }) {
   const [benefit, setBenefit] = useState('');
 
-  const handleSubmit = (e) => {
+  const handleSubmit = async (e) => {
     e.preventDefault();
+    await sendWebsiteForm('Benefit Eligibility', e.currentTarget).catch((error) => console.error('EmailJS submission failed:', error));
     const params = benefit ? `?benefit=${encodeURIComponent(benefit)}` : '';
     window.location.href = `/find-benefits-you-may-qualify/${params}`;
   };
@@ -45,6 +47,7 @@ export default function CheckEligibilitySection({ onSearch }) {
             <label htmlFor="eligibilityBenefit">Select Your Benefit</label>
             <select
               id="eligibilityBenefit"
+              name="benefit"
               value={benefit}
               onChange={(e) => setBenefit(e.target.value)}
             >

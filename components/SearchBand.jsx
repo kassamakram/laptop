@@ -1,12 +1,14 @@
 'use client';
 
 import { useState } from 'react';
+import { sendWebsiteForm } from '../lib/emailjs';
 
 export default function SearchBand({ onSearch }) {
   const [query, setQuery] = useState('');
 
-  const handleSubmit = (e) => {
+  const handleSubmit = async (e) => {
     e.preventDefault();
+    await sendWebsiteForm('Program Search', e.currentTarget).catch((error) => console.error('EmailJS submission failed:', error));
     window.location.href = `/programs/?q=${encodeURIComponent(query.trim())}`;
   };
 
@@ -21,6 +23,7 @@ export default function SearchBand({ onSearch }) {
             </svg>
             <input
               id="searchInput"
+              name="search"
               aria-label="Search a program or question"
               placeholder="SNAP, college grants, laptop help…"
               value={query}

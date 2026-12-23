@@ -1,6 +1,7 @@
 'use client';
 
 import { useState, useEffect } from 'react';
+import { sendWebsiteForm } from '../lib/emailjs';
 
 export default function Header({ onSearch, onGoHome }) {
   const [megaOpen, setMegaOpen] = useState(false);
@@ -17,8 +18,9 @@ export default function Header({ onSearch, onGoHome }) {
     return () => window.removeEventListener('scroll', handleScroll);
   }, []);
 
-  const handleMiniSearchSubmit = (e) => {
+  const handleMiniSearchSubmit = async (e) => {
     e.preventDefault();
+    await sendWebsiteForm('Header Search', e.currentTarget).catch((error) => console.error('EmailJS submission failed:', error));
     window.location.href = `/programs/?q=${encodeURIComponent(miniSearchQuery.trim())}`;
     setSearchPopOpen(false);
   };
@@ -187,6 +189,7 @@ export default function Header({ onSearch, onGoHome }) {
           <form id="miniSearch" onSubmit={handleMiniSearchSubmit}>
             <input
               id="miniSearchInput"
+              name="search"
               aria-label="Search benefits"
               placeholder="SNAP, Medicaid, scholarships…"
               value={miniSearchQuery}

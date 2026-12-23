@@ -2,13 +2,14 @@
 
 import { useState } from 'react';
 import { US_STATES } from '../data/benefitsData';
+import { sendWebsiteForm } from '../lib/emailjs';
 
 export default function Hero({ onGoState, onSearch, onGoHome }) {
   const [selectedState, setSelectedState] = useState('');
   const [selectedCategory, setSelectedCategory] = useState('');
   const [validationError, setValidationError] = useState('');
 
-  const handleSubmit = (e) => {
+  const handleSubmit = async (e) => {
     e.preventDefault();
     const trimmed = selectedState.trim();
     const matchedState = US_STATES.find(s => s.toLowerCase() === trimmed.toLowerCase());
@@ -18,6 +19,7 @@ export default function Hero({ onGoState, onSearch, onGoHome }) {
       return;
     }
     setValidationError('');
+    await sendWebsiteForm('State and Benefits Finder', e.currentTarget).catch((error) => console.error('EmailJS submission failed:', error));
 
     const stateParam = encodeURIComponent(matchedState);
     if (selectedCategory) {
@@ -73,6 +75,7 @@ export default function Hero({ onGoState, onSearch, onGoHome }) {
               <label htmlFor="heroState">Your state</label>
               <input
                 id="heroState"
+                name="state"
                 list="heroStateChoices"
                 required
                 autoComplete="off"
@@ -98,6 +101,7 @@ export default function Hero({ onGoState, onSearch, onGoHome }) {
                 What do you need help with? <span className="muted" style={{ fontWeight: 400 }}>(optional)</span>
               </label>
               <select
+                name="category"
                 id="heroCategory"
                 value={selectedCategory}
                 onChange={(e) => setSelectedCategory(e.target.value)}

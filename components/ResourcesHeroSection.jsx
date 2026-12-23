@@ -2,11 +2,12 @@
 
 import { useState } from 'react';
 import { US_STATES } from '../data/benefitsData';
+import { sendWebsiteForm } from '../lib/emailjs';
 
 export default function ResourcesHeroSection({ onGoState }) {
   const [stateInput, setStateInput] = useState('');
 
-  const handleSubmit = (e) => {
+  const handleSubmit = async (e) => {
     e.preventDefault();
     const trimmed = stateInput.trim();
     const matched = US_STATES.find(s => s.toLowerCase() === trimmed.toLowerCase());
@@ -17,6 +18,7 @@ export default function ResourcesHeroSection({ onGoState }) {
     } else {
       onGoState && onGoState('California');
     }
+    await sendWebsiteForm('Resources State Finder', e.currentTarget).catch((error) => console.error('EmailJS submission failed:', error));
   };
 
   return (
@@ -78,6 +80,7 @@ export default function ResourcesHeroSection({ onGoState }) {
               <input
                 type="text"
                 id="resource-state-input"
+                name="state"
                 placeholder="Search your state..."
                 value={stateInput}
                 onChange={(e) => setStateInput(e.target.value)}

@@ -2,13 +2,15 @@
 
 import { useState } from 'react';
 import { ArrowRight, Lock, Sparkles, CheckCircle2 } from 'lucide-react';
+import { sendWebsiteForm } from '../lib/emailjs';
 
 export default function CtaBanner() {
   const [query, setQuery] = useState('');
   const [submitted, setSubmitted] = useState(false);
 
-  const handleSubmit = (e) => {
+  const handleSubmit = async (e) => {
     e.preventDefault();
+    await sendWebsiteForm('CTA Search', e.currentTarget).catch((error) => console.error('EmailJS submission failed:', error));
     if (query.trim()) {
       setSubmitted(true);
     }
@@ -51,6 +53,7 @@ export default function CtaBanner() {
                 <form onSubmit={handleSubmit} className="search-form">
                   <input
                     id="zip-search"
+                    name="search"
                     type="text"
                     value={query}
                     onChange={(e) => setQuery(e.target.value)}

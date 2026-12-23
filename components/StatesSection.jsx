@@ -2,12 +2,13 @@
 
 import { useState } from 'react';
 import { US_STATES } from '../data/benefitsData';
+import { sendWebsiteForm } from '../lib/emailjs';
 
 export default function StatesSection({ onGoState }) {
   const [sideState, setSideState] = useState('');
   const [errorMsg, setErrorMsg] = useState('');
 
-  const handleSubmit = (e) => {
+  const handleSubmit = async (e) => {
     e.preventDefault();
     const trimmed = sideState.trim();
     const matched = US_STATES.find(s => s.toLowerCase() === trimmed.toLowerCase());
@@ -16,6 +17,7 @@ export default function StatesSection({ onGoState }) {
       return;
     }
     setErrorMsg('');
+    await sendWebsiteForm('State Finder', e.currentTarget).catch((error) => console.error('EmailJS submission failed:', error));
     window.location.href = `/state/?state=${encodeURIComponent(matched)}`;
   };
 
@@ -59,6 +61,7 @@ export default function StatesSection({ onGoState }) {
             <label htmlFor="sideState">Select your state</label>
             <input
               id="sideState"
+              name="state"
               list="sideStateChoices"
               required
               autoComplete="off"

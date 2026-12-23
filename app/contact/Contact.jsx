@@ -1,6 +1,7 @@
 'use client';
 
 import { useEffect, useRef, useState } from 'react';
+import { sendWebsiteForm } from '../../lib/emailjs';
 import './contact.css';
 
 /* ===== Static Data ===== */
@@ -97,42 +98,27 @@ export default function Contact() {
     e.preventDefault();
     const form = e.currentTarget;
     if (!form.reportValidity()) return;
-
-    const clean = (key) => String(formValues[key] || '').trim();
-    const message = [
-      'Free Government iPad Insider — Contact Inquiry',
-      'Name: ' + clean('name'),
-      'Email: ' + clean('email'),
-      'Category: ' + category,
-      'Subject: ' + clean('subject'),
-      clean('sourceUrl') ? 'Related URL: ' + clean('sourceUrl') : '',
-      clean('programName') ? 'Program: ' + clean('programName') : '',
-      clean('serviceArea') ? 'Service area: ' + clean('serviceArea') : '',
-      'Message:',
-      clean('message'),
-    ]
-      .filter(Boolean)
-      .join('\n');
-
+    
     try {
-      if (!navigator.clipboard?.writeText) throw new Error('Clipboard unavailable');
-      await navigator.clipboard.writeText(message);
-      setCopyStatus(
-        'Message copied. You can paste it into an email to the official contact address once it is published. This demo has not sent your message.'
-      );
-    } catch {
-      const blob = new Blob([message], { type: 'text/plain' });
-      const url = URL.createObjectURL(blob);
-      const a = document.createElement('a');
-      a.href = url;
-      a.download = 'ipad-insider-contact-message.txt';
-      a.click();
-      setTimeout(() => URL.revokeObjectURL(url), 1000);
-      setCopyStatus(
-        'Your message was saved as a text file. This demonstration has not submitted or sent it.'
-      );
+      await sendWebsiteForm('Contact', form);
+      setCopyStatus('Thank you. Your message has been sent successfully.');
+      setCopyVisible(true);
+      form.reset();
+      setFormValues({
+        name: '',
+        email: '',
+        subject: '',
+        sourceUrl: '',
+        programName: '',
+        serviceArea: '',
+        message: '',
+        privacyAgree: false,
+      });
+    } catch (error) {
+      console.error('EmailJS submission failed:', error);
+      setCopyStatus('Sorry, your message could not be sent. Please try again.');
+      setCopyVisible(true);
     }
-    setCopyVisible(true);
   };
 
   const showSourceField =
@@ -403,6 +389,7 @@ export default function Contact() {
                   <input
                     type="checkbox"
                     id="cti-privacyAgree"
+                    name="privacyAgree"
                     required
                     checked={formValues.privacyAgree}
                     onChange={(e) => setField('privacyAgree', e.target.checked)}
@@ -419,7 +406,7 @@ export default function Contact() {
 
                 <div className="cti-form-actions">
                   <button className="cti-btn" type="submit">
-                    Copy Message to Send <span className="cti-arrow">→</span>
+                    Send Message <span className="cti-arrow">→</span>
                   </button>
                   <span className="cti-helper">
                     No application or government benefit details needed.
@@ -433,8 +420,7 @@ export default function Contact() {
                   {copyStatus}
                 </div>
                 <p className="cti-form-notice">
-                  To receive actual submissions, connect this form to your
-                  WordPress form backend or email service before publishing.
+                  Your message is sent securely through EmailJS.
                 </p>
               </form>
             </div>

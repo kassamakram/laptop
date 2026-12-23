@@ -2,6 +2,7 @@
 
 import { useState } from 'react';
 import { SEARCH_INDEX, US_STATES } from '../data/benefitsData';
+import { sendWebsiteForm } from '../lib/emailjs';
 
 export default function ResultsPage({
   initialQuery = '',
@@ -23,8 +24,9 @@ export default function ResultsPage({
     'college aid': 'college grants'
   };
 
-  const handleUpdate = (e) => {
+  const handleUpdate = async (e) => {
     e.preventDefault();
+    await sendWebsiteForm('Results Search', e.currentTarget).catch((error) => console.error('EmailJS submission failed:', error));
   };
 
   const handleClear = () => {
@@ -65,6 +67,7 @@ export default function ResultsPage({
           <form id="resultsForm" className="searchfilters" onSubmit={handleUpdate}>
             <input
               id="resultsQuery"
+              name="query"
               aria-label="Search keyword"
               placeholder="Search a program or question"
               value={query}
@@ -72,6 +75,7 @@ export default function ResultsPage({
             />
             <select
               id="resultsState"
+              name="state"
               aria-label="State filter"
               value={state}
               onChange={(e) => setState(e.target.value)}
@@ -83,6 +87,7 @@ export default function ResultsPage({
             </select>
             <select
               id="resultsCategory"
+              name="category"
               aria-label="Category filter"
               value={category}
               onChange={(e) => setCategory(e.target.value)}
@@ -97,6 +102,7 @@ export default function ResultsPage({
             </select>
             <select
               id="resultsType"
+              name="type"
               aria-label="Resource type"
               value={type}
               onChange={(e) => setType(e.target.value)}
