@@ -1,5 +1,6 @@
 import './globals.css';
 import InPageLinkNavigation from '../components/InPageLinkNavigation';
+import SiteUtilities from '../components/SiteUtilities';
 
 export const metadata = {
   title: 'Free Benefits Insider — Find Benefits & Assistance',
@@ -79,6 +80,7 @@ export default function RootLayout({ children }) {
       <body>
         <InPageLinkNavigation />
         {children}
+        <SiteUtilities />
       </body>
     </html>
   );
