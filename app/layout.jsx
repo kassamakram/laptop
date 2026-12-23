@@ -5,16 +5,33 @@ import SiteUtilities from '../components/SiteUtilities';
 export const metadata = {
   title: 'Free Benefits Insider — Find Benefits & Assistance',
   description: 'Free Benefits Insider: independent information to explore benefit programs, resources by state, and helpful guides.',
+  metadataBase: new URL('https://freebenefitsinsider.com'),
   icons: {
     icon: '/assets/favicon.ico',
   },
-  robots: {
-    index: true,
-    follow: true,
-    googleBot: {
-      index: true,
-      follow: true,
-    },
+  openGraph: {
+    type: 'website',
+    locale: 'en_US',
+    url: '/',
+    siteName: 'Free Benefits Insider',
+    title: 'Free Benefits Insider — Find Benefits & Assistance',
+    description: 'Free Benefits Insider: independent information to explore benefit programs, resources by state, and helpful guides.',
+    images: [
+      {
+        url: '/assets/social-share.jpg',
+        secureUrl: 'https://freebenefitsinsider.com/assets/social-share.jpg',
+        width: 1200,
+        height: 630,
+        alt: 'Free Benefits Insider',
+        type: 'image/jpeg',
+      },
+    ],
+  },
+  twitter: {
+    card: 'summary_large_image',
+    title: 'Free Benefits Insider — Find Benefits & Assistance',
+    description: 'Free Benefits Insider: independent information to explore benefit programs, resources by state, and helpful guides.',
+    images: ['/assets/social-share.jpg'],
   },
 };
 

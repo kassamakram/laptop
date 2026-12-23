@@ -2,9 +2,22 @@
 import SnapEbtGuideClient from './SnapEbtWhatItIsQualifiesAndHowToUseItClient';
 
 export const metadata = {
-  title: 'SNAP EBT Guide | Free Benefits Insider',
+  title: 'SNAP EBT: What It Is, Who Qualifies & How to Use It in 2027',
   description:
-    'Understand SNAP, EBT, Summer EBT and EBT Cash. Compare 2027 income limits, eligibility rules, benefit amounts and the application process.',
+    'Learn what SNAP EBT is, who qualifies in 2027, income and asset limits, maximum monthly benefits, what you can buy, and how to apply for food assistance.',
+  openGraph: {
+    title: 'SNAP EBT: What It Is, Who Qualifies & How to Use It in 2027',
+    description:
+      'Learn what SNAP EBT is, who qualifies in 2027, income and asset limits, maximum monthly benefits, what you can buy, and how to apply for food assistance.',
+    images: [{ url: '/assets/snap-ebt-what-it-is.webp', alt: 'SNAP EBT Guide' }],
+  },
+  twitter: {
+    card: 'summary_large_image',
+    title: 'SNAP EBT: What It Is, Who Qualifies & How to Use It in 2027',
+    description:
+      'Learn what SNAP EBT is, who qualifies in 2027, income and asset limits, maximum monthly benefits, what you can buy, and how to apply for food assistance.',
+    images: ['/assets/snap-ebt-what-it-is.webp'],
+  },
   alternates: {
     canonical:
       'https://freebenefitsinsider.com/snap-ebt-what-it-is/',

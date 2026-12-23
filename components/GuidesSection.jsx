@@ -32,8 +32,8 @@ export default function GuidesSection({ onSearch }) {
             </div>
             <div className="inside">
               <span className="tag">Food assistance</span>
-              <h3>SNAP EBT: What It Is, Who Qualifies &amp; How to Use It</h3>
-              <p style={{ fontSize: '13px' }}>Understand SNAP and EBT, income limits, eligibility and how to apply for food assistance.</p>
+              <h3>SNAP EBT: What It Is, Who Qualifies &amp; How to Use It in 2027</h3>
+              <p style={{ fontSize: '13px' }}>Learn what SNAP EBT is, who qualifies in 2027, income and asset limits, maximum monthly benefits, what you can buy, and how to apply for food assistance.</p>
               <span className="review">Review date: December 2026</span>
             </div>
           </a>

@@ -46,8 +46,8 @@ const articles = [
   {
     id: 'snap-ebt',
     category: 'Food & Nutrition',
-    title: 'SNAP EBT: What It Is, Who Qualifies & How to Use It',
-    desc: 'Understand SNAP and EBT, household eligibility, income limits, benefits and how to apply for food assistance.',
+    title: 'SNAP EBT: What It Is, Who Qualifies & How to Use It in 2027',
+    desc: 'Learn what SNAP EBT is, who qualifies in 2027, income and asset limits, maximum monthly benefits, what you can buy, and how to apply for food assistance.',
     image: '/assets/snap-ebt-what-it-is.webp',
     href: '/snap-ebt-what-it-is/',
   },

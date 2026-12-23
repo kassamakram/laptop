@@ -4,6 +4,8 @@ export const metadata = {
   title: 'Scam Alerts | Free Benefits Insider',
   description:
     'Understand warning signs of fake government benefits, EBT scams, and misleading free device offers, and find official reporting resources.',
+  openGraph: { images: [{ url: '/assets/social-share.jpg', alt: 'Scam Alerts | Free Benefits Insider' }] },
+  twitter: { card: 'summary_large_image', images: ['/assets/social-share.jpg'] },
 };
 
 export default function Page() {
