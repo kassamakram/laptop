@@ -7,7 +7,7 @@ export const metadata = {
     'Understand SNAP, EBT, Summer EBT and EBT Cash. Compare 2027 income limits, eligibility rules, benefit amounts and the application process.',
   alternates: {
     canonical:
-      'https://freebenefitsinsider.com/snap-ebt-what-it-is-who-qualifies-and-how-to-use-it/',
+      'https://freebenefitsinsider.com/snap-ebt-what-it-is/',
   },
 };
 
@@ -62,7 +62,7 @@ const breadcrumbSchema = {
       '@type': 'ListItem',
       position: 3,
       name: 'SNAP EBT: What It Is, Who Qualifies & How to Use It',
-      item: 'https://freebenefitsinsider.com/snap-ebt-what-it-is-who-qualifies-and-how-to-use-it/',
+      item: 'https://freebenefitsinsider.com/snap-ebt-what-it-is/',
     },
   ],
 };
@@ -74,7 +74,7 @@ const articleSchema = {
   description:
     'Understand SNAP, EBT, Summer EBT and EBT Cash. Compare eligibility rules, benefit amounts and the application process.',
   image: [
-    'https://freebenefitsinsider.com/assets/snap-ebt-what-it-is-who-qualifies-and-how-to-use-it.webp',
+    'https://freebenefitsinsider.com/assets/snap-ebt-what-it-is.webp',
   ],
   datePublished: '2026-12-22',
   dateModified: '2026-12-22',
@@ -90,7 +90,7 @@ const articleSchema = {
   mainEntityOfPage: {
     '@type': 'WebPage',
     '@id':
-      'https://freebenefitsinsider.com/snap-ebt-what-it-is-who-qualifies-and-how-to-use-it/',
+      'https://freebenefitsinsider.com/snap-ebt-what-it-is/',
   },
   inLanguage: 'en-US',
 };

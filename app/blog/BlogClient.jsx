@@ -48,8 +48,8 @@ const articles = [
     category: 'Food & Nutrition',
     title: 'SNAP EBT: What It Is, Who Qualifies & How to Use It',
     desc: 'Understand SNAP and EBT, household eligibility, income limits, benefits and how to apply for food assistance.',
-    image: '/assets/snap-ebt-what-it-is-who-qualifies-and-how-to-use-it.webp',
-    href: '/snap-ebt-what-it-is-who-qualifies-and-how-to-use-it/',
+    image: '/assets/snap-ebt-what-it-is.webp',
+    href: '/snap-ebt-what-it-is/',
   },
 ];
 

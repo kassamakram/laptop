@@ -2,7 +2,7 @@
 'use client';
 
 import { useEffect, useRef, useState } from 'react';
-import './snap-ebt-what-it-is-who-qualifies-and-how-to-use-it.css';
+import './snap-ebt-what-it-is.css';
 
 function removeHashFromUrl() {
   if (!window.location.hash) return;
@@ -308,7 +308,7 @@ export default function SnapEbtGuide() {
           </div>
           <div className="sbi-hero-image">
             <img
-              src="/assets/snap-ebt-what-it-is-who-qualifies-and-how-to-use-it.webp"
+              src="/assets/snap-ebt-what-it-is.webp"
               alt="SNAP EBT food assistance guide"
             />
             <div className="sbi-image-caption">

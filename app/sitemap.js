@@ -13,7 +13,7 @@ export default function sitemap() {
     '/how-to-apply/',
     '/privacy-policy/',
     '/scam/',
-    '/snap-ebt-what-it-is-who-qualifies-and-how-to-use-it/',
+    '/snap-ebt-what-it-is/',
     '/term-and-condition/',
   ];
 

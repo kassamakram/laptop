@@ -35,8 +35,7 @@ export default function Header({ onSearch, onGoHome }) {
           <span>Independent benefits information · Not a government website</span>
           <span className="links">
             <a href="/about/">About Us</a>
-            <a href="/#editorial" onClick={() => onGoHome && onGoHome('editorial')}>Editorial Process</a>
-            <a href="/contact/">Contact</a>
+      <a href="/blog/">Blog</a>            <a href="/contact/">Contact</a>
           </span>
         </div>
       </div>

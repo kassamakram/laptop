@@ -21,11 +21,11 @@ export default function GuidesSection({ onSearch }) {
         <div className="guides-grid">
           <a
             className="guide-card card lift"
-            href="/snap-ebt-what-it-is-who-qualifies-and-how-to-use-it/"
+            href="/snap-ebt-what-it-is/"
           >
             <div className="cover">
               <img
-                src="/assets/snap-ebt-what-it-is-who-qualifies-and-how-to-use-it.webp"
+                src="/assets/snap-ebt-what-it-is.webp"
                 alt="SNAP EBT food assistance guide"
                 loading="lazy"
               />
