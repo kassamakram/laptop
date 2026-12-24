@@ -19,6 +19,25 @@ export default function GuidesSection({ onSearch }) {
         </div>
 
         <div className="guides-grid">
+          {/* <a
+            className="guide-card card lift"
+            href="/medicaid-explained-eligibility-coverage/"
+          >
+            <div className="cover">
+              <img
+                src="/assets/medicaid-explained-eligibility-coverage.webp"
+                alt="Medicaid eligibility and coverage guide"
+                loading="lazy"
+              />
+            </div>
+            <div className="inside">
+              <span className="tag">Health Coverage</span>
+              <h3>Medicaid Explained: Eligibility, Coverage &amp; How to Apply</h3>
+              <p style={{ fontSize: '13px' }}>Understand Medicaid eligibility, coverage, income limits, and how to apply in 2026.</p>
+              <span className="review">Review date: December 2026</span>
+            </div>
+          </a> */}
+
           <a
             className="guide-card card lift"
             href="/snap-ebt-what-it-is/"
@@ -75,6 +94,7 @@ export default function GuidesSection({ onSearch }) {
               <span className="review">Review date: add verified date</span>
             </div>
           </a>
+
         </div>
       </div>
     </section>

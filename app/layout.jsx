@@ -87,6 +87,7 @@ export default function RootLayout({ children }) {
   return (
     <html lang="en">
       <head>
+        <meta name="google-site-verification" content="0d7cvA6eO9duv61YMP5KdJf_IVsjwsMgolQ2nWBNL8Q" />
         <link rel="preconnect" href="https://fonts.googleapis.com" />
         <link rel="preconnect" href="https://fonts.gstatic.com" crossOrigin="anonymous" />
         <script async src="https://www.googletagmanager.com/gtm.js?id=GTM-KWPB35HC" />

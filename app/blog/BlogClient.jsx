@@ -43,6 +43,14 @@ const articles = [
     title: 'Finding the right benefits starts here.',
     desc: 'Learn how to explore assistance programs, understand common eligibility factors and prepare for your next steps.',
   },
+  // {
+  //   id: 'medicaid-explained',
+  //   category: 'Health Coverage',
+  //   title: 'Medicaid Explained: Eligibility, Coverage & How to Apply',
+  //   desc: 'Understand Medicaid eligibility, coverage, income limits, and how to apply in 2026.',
+  //   image: '/assets/medicaid-explained-eligibility-coverage.webp',
+  //   href: '/medicaid-explained-eligibility-coverage/',
+  // },
   {
     id: 'snap-ebt',
     category: 'Food & Nutrition',
