@@ -181,7 +181,7 @@ function Faq({ summary, children }) {
 
 export default function SnapEbtGuide() {
   const [active, setActive] = useState(0);
-  const [allMode, setAllMode] = useState(false);
+  const [allMode, setAllMode] = useState(true);
   const [fontSize, setFontSize] = useState(17);
   const [query, setQuery] = useState('');
   const [topicLinks, setTopicLinks] = useState([]);
