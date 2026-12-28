@@ -14,6 +14,7 @@ export default function sitemap() {
     '/privacy-policy/',
     '/scam/',
     '/snap-ebt-what-it-is/',
+    '/medicaid-explained-eligibility-coverage/',
     '/term-and-condition/',
   ];
 

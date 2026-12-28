@@ -3,13 +3,10 @@ import MedicaidExplainedClient from './MedicaidExplainedEligibilityCoverageClien
 
 export const metadata = {
   title:
-    'Medicaid Explained: Eligibility, Coverage & How to Apply | Free Benefits Insider',
+    'Medicaid Eligibility: Income Limits & How to Apply',
   description:
-    'Understand Medicaid eligibility, coverage, income limits, and how to apply in 2026. A clear guide to Medicaid vs Medicare, benefits, and the application process.',
-  robots: {
-    index: false,
-    follow: true,
-  },
+    'Learn who qualifies for Medicaid in 2026, including income limits, MAGI and non-MAGI rules, covered benefits, asset limits, and how to apply',
+
   openGraph: {
     title: 'Medicaid Explained: Eligibility, Coverage & How to Apply',
     description:

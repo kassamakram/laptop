@@ -19,7 +19,7 @@ export default function GuidesSection({ onSearch }) {
         </div>
 
         <div className="guides-grid">
-          {/* <a
+          <a
             className="guide-card card lift"
             href="/medicaid-explained-eligibility-coverage/"
           >
@@ -32,11 +32,11 @@ export default function GuidesSection({ onSearch }) {
             </div>
             <div className="inside">
               <span className="tag">Health Coverage</span>
-              <h3>Medicaid Explained: Eligibility, Coverage &amp; How to Apply</h3>
-              <p style={{ fontSize: '13px' }}>Understand Medicaid eligibility, coverage, income limits, and how to apply in 2026.</p>
+              <h3>Medicaid Eligibility: Income Limits & How to Apply</h3>
+              <p style={{ fontSize: '13px' }}>Learn who qualifies for Medicaid in 2026, including income limits, MAGI and non-MAGI rules, covered benefits, asset limits, and how to apply</p>
               <span className="review">Review date: December 2026</span>
             </div>
-          </a> */}
+          </a>
 
           <a
             className="guide-card card lift"
