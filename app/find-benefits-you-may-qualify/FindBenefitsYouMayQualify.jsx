@@ -2,6 +2,12 @@
 
 import { useEffect, useMemo, useState } from 'react';
 import './find-benefits-you-may-qualify.css';
+import { evaluate, money, GUIDES, RULES_MONTH } from './rules';
+import { FAQS } from './faqs';
+
+const AUTHOR = ''; // add author name
+const REVIEWER = ''; // optional
+const LABEL = { likely: 'Likely eligible', possibly: 'Possibly eligible', already: 'You already get this', not: 'Not likely' };
 
 /* ---------- Data ---------- */
 const STATES = [
@@ -49,168 +55,32 @@ const BENEFITS = [
 ];
 
 const INFO_CARDS = [
-  { icon: '🥕', title: 'Food & family', text: 'SNAP, WIC, SUN Bucks, school meals and nutrition support.' },
-  { icon: '♡', title: 'Healthcare', text: 'Medicaid, CHIP, Medicare-related assistance and health coverage.' },
-  { icon: '⌂', title: 'Housing & utilities', text: 'Housing vouchers, rental assistance and energy support.' },
-  { icon: '＄', title: 'Cash & disability', text: 'TANF, SSI, SSDI, unemployment and retirement resources.' },
+  { icon: '🥕', guide: 'snap', title: 'Food & family', text: 'SNAP, WIC, SUN Bucks, school meals and nutrition support.' },
+  { icon: '♡', guide: 'medicaid', title: 'Healthcare', text: 'Medicaid, CHIP, Medicare-related assistance and health coverage.' },
+  { icon: '⌂', guide: 'housing', title: 'Housing & utilities', text: 'Housing vouchers, rental assistance and energy support.' },
+  { icon: '＄', guide: 'tanf', title: 'Cash & disability', text: 'TANF, SSI, SSDI, unemployment and retirement resources.' },
   { icon: '✎', title: 'Education & children', text: 'FAFSA, Pell Grants, childcare and Head Start.' },
   { icon: '▣', title: 'Technology & connectivity', text: 'Lifeline, affordable internet and separate nonprofit device resources.' },
 ];
 
-const FAQS = [
-  { q: 'Does this checker tell me whether I am approved?', a: 'No. It helps you identify relevant program information and possible pathways. Only a government agency or authorized administrator can determine eligibility.' },
-  { q: 'If I receive SNAP, what else should I check?', a: 'SNAP participation can be a qualifying pathway for Lifeline and an income-eligibility pathway for WIC, but additional conditions apply. It may also relate to SUN Bucks and school meals for eligible children under applicable rules.' },
-  { q: 'Does Medicaid automatically qualify me for WIC?', a: 'Medicaid participation can establish WIC income eligibility, but WIC also has participant-category, residency, and nutrition-related requirements.' },
-  { q: 'Can I receive more than one benefit?', a: 'Sometimes. Each program has its own rules, and some benefits interact. Check the relevant agency\'s guidance.' },
-  { q: 'Is Lifeline a free laptop or tablet program?', a: 'No. Lifeline helps eligible households with qualifying phone or internet service costs. Separate providers, schools or nonprofits may offer devices under their own terms.' },
-  { q: 'Does this site store my income or benefit details?', a: 'This demonstration processes your selections in your browser while this page is open. It does not send questionnaire responses to a server or store them in your browser\'s persistent storage. Your browser or hosting provider may still process standard website technical data.' },
-];
-
 /* ---------- Helpers ---------- */
 const initialData = {
-  cats: [],
-  state: '',
-  size: 1,
-  children: 0,
-  age: '18–64',
-  pregnant: 'not-sure',
-  disability: 'not-sure',
-  student: 'none',
-  status: 'not-sure',
-  income: '',
-  frequency: 'monthly',
-  current: [],
+  cats: [], state: '', size: '', under5: '', kids: '', pregnant: 'skip', sixty: 'skip', disability: 'skip', student: 'none',
+  earned: '', unearned: '', frequency: 'monthly', savings: '', status: 'not-sure',
+  rent: '', electric: '', heating: '', water: '', phone: '', internet: '', care: '', medical: '', childSupport: '', heatInRent: false, current: [],
 };
-
-const P = (id, title, cat, tag, reason, url) => ({ id, title, cat, tag, reason, url });
-
-function getPrograms(data) {
-  const cur = new Set(data.current);
-  const cats = new Set(data.cats);
-  const all = !cats.size;
-  const has = (...x) => x.some((v) => cur.has(v));
-  const include = (...x) => all || x.some((v) => cats.has(v));
-  const r = [];
-  const add = (...x) => r.push(P(...x));
-
-  if (include('food', 'family', 'senior')) {
-    add('snap', 'SNAP / Food Assistance', 'food', 'check',
-      'Food assistance eligibility depends on state rules, household composition, income, deductions and other factors.',
-      'https://www.fns.usda.gov/snap/state-directory');
-    if (data.children > 0 || data.pregnant === 'yes' || has('snap', 'medicaid', 'tanf'))
-      add('wic', 'WIC Nutrition Assistance', 'food',
-        has('snap', 'medicaid', 'tanf') ? 'strong' : 'check',
-        has('snap', 'medicaid', 'tanf')
-          ? 'Your selected benefit may establish WIC income eligibility; an eligible participant category, residency and nutrition assessment also apply.'
-          : 'WIC serves eligible pregnant, postpartum or breastfeeding women, infants and children under age five; the household answers do not establish individual age eligibility.',
-        'https://www.fns.usda.gov/wic');
-    if (data.children > 0)
-      add('sun', 'SUN Bucks / Summer EBT', 'food', 'check',
-        'This program concerns eligible children, with state, school, age and program-year requirements; SNAP or qualifying Medicaid may support a pathway.',
-        'https://www.fns.usda.gov/summer/sunbucks');
-    if (data.age === '65 or older')
-      add('csfp', 'Senior Food Assistance (CSFP)', 'food', 'check',
-        'CSFP may assist eligible adults age 60 or older; income and local service availability matter.',
-        'https://www.fns.usda.gov/csfp');
-  }
-
-  if (include('health', 'family', 'senior')) {
-    add('medicaid', 'Medicaid', 'health', 'check',
-      'State-specific eligibility depends on coverage group, household information and applicable income-counting rules.',
-      'https://www.medicaid.gov/');
-    if (data.children > 0)
-      add('chip', 'CHIP – Children\u2019s Coverage', 'health', 'check',
-        'Children\u2019s coverage uses state-specific income and eligibility standards.',
-        'https://www.medicaid.gov/chip');
-    if (data.age === '65 or older' || has('medicare'))
-      add('msp', 'Medicare Savings Programs', 'health', 'check',
-        'May help some Medicare beneficiaries with costs; income and resource standards vary.',
-        'https://www.medicare.gov/basics/costs/help/medicare-savings-programs');
-  }
-
-  if (include('cash', 'senior', 'jobs')) {
-    add('tanf', 'TANF / State Cash Assistance', 'cash', 'check',
-      'TANF is state- or Tribal-administered. Family, income and other requirements must be checked.',
-      'https://www.usa.gov/welfare-benefits');
-    if (data.disability === 'yes' || data.age === '65 or older')
-      add('ssi', 'Supplemental Security Income (SSI)', 'cash', 'check',
-        'SSI has individual income/resource and age, blindness or disability rules.',
-        'https://www.ssa.gov/ssi');
-    if (data.disability === 'yes')
-      add('ssdi', 'Social Security Disability Insurance (SSDI)', 'cash', 'check',
-        'SSDI eligibility depends on disability and insured work history, not simply household income.',
-        'https://www.ssa.gov/disability');
-    if (data.status === 'unemployed')
-      add('ui', 'Unemployment Insurance', 'cash', 'check',
-        'State rules consider work history, reason for separation and other factors.',
-        'https://www.dol.gov/general/topic/unemployment-insurance');
-  }
-
-  if (include('housing'))
-    add('housing', 'Housing Vouchers & Local Housing Assistance', 'housing', 'check',
-      'Local income limits, housing authority rules, screening and waitlists may apply.',
-      'https://www.hud.gov/topics/housing_choice_voucher_program_section_8');
-
-  if (include('utility', 'housing'))
-    add('liheap', 'LIHEAP / Energy Assistance', 'utility', 'check',
-      'Assistance with eligible energy costs depends on state plans, income, season and funding.',
-      'https://www.acf.hhs.gov/ocs/programs/liheap');
-
-  if (include('family', 'education')) {
-    if (data.children > 0 || data.pregnant === 'yes')
-      add('headstart', 'Head Start / Early Head Start', 'family',
-        has('snap', 'tanf', 'ssi') ? 'strong' : 'check',
-        has('snap', 'tanf', 'ssi')
-          ? 'Participation in certain programs may support Head Start eligibility, subject to the child\u2019s age and local enrollment decisions.'
-          : 'Head Start serves eligible young children and pregnant families; local program requirements apply.',
-        'https://www.headstart.gov/');
-    if (data.children > 0)
-      add('childcare', 'Child Care Assistance', 'family', 'check',
-        'State childcare subsidies may depend on work or school status, family income and available funding.',
-        'https://childcare.gov/');
-  }
-
-  if (include('education') || data.student === 'college' || data.student === 'planning') {
-    add('fafsa', 'FAFSA & Federal Student Aid', 'education', 'check',
-      'FAFSA is the starting point for federal college aid. Awards require additional student and school information.',
-      'https://studentaid.gov/');
-    add('pell', 'Federal Pell Grants', 'education', 'check',
-      'Pell eligibility is determined using FAFSA information and federal rules, not by SNAP or Medicaid receipt alone.',
-      'https://studentaid.gov/understand-aid/types/grants/pell');
-  }
-
-  if (include('connect'))
-    add('lifeline', 'Lifeline Phone / Internet Discount', 'connect',
-      has('snap', 'medicaid', 'ssi', 'housing', 'veterans') ? 'strong' : 'check',
-      has('snap', 'medicaid', 'ssi', 'housing', 'veterans')
-        ? 'Your selected benefits may provide a Lifeline qualifying-program pathway. Official verification, household and provider rules still apply.'
-        : 'Lifeline may be available through certain qualifying programs or an income pathway; official verification is required.',
-      'https://www.lifelinesupport.org/');
-
-  if (include('technology'))
-    add('tech', 'Community Laptop & Tablet Resources', 'technology', 'other',
-      'Schools, libraries, nonprofits and sellers may offer device support. There is no universal federal free laptop or iPad benefit.',
-      '/government-benefits/');
-
-  if (include('jobs'))
-    add('jobs', 'Workforce & Job Training Resources', 'jobs', 'other',
-      'State and local workforce centers offer training and job-search services.',
-      'https://www.careeronestop.org/');
-
-  if (!r.length)
-    add('general', 'Browse the Government Benefits Directory', 'general', 'other',
-      'Explore the full directory and check each program\u2019s official criteria.',
-      '/government-benefits/');
-
-  return r;
-}
+const BILLS = [['rent','Rent or mortgage'],['electric','Electricity'],['heating','Gas, oil or other heating'],['water','Water and trash'],['phone','Phone'],['internet','Internet'],['care','Child or adult care'],['medical','Medical costs'],['childSupport','Child support you pay']];
+const isExternalUrl = (url) => /^https?:\/\//i.test(url || '');
+const externalRel = (url, targetBlank = false) => isExternalUrl(url)
+  ? [targetBlank ? 'noopener' : '', 'nofollow', targetBlank ? 'noreferrer' : ''].filter(Boolean).join(' ')
+  : undefined;
 
 /* ---------- Component ---------- */
 export default function FindBenefitsYouMayQualify() {
   const [data, setData] = useState(initialData);
   const [step, setStep] = useState(0);
   const [filter, setFilter] = useState('all');
-  const [resultData, setResultData] = useState([]);
+  const [result, setResult] = useState(null);
   const [showResults, setShowResults] = useState(false);
 
   /* Toggle helpers */
@@ -232,45 +102,73 @@ export default function FindBenefitsYouMayQualify() {
       return;
     }
     if (step === 2) {
-      const size = Number(data.size) || 1;
-      const children = Number(data.children) || 0;
-      if (size < 1 || children < 0 || children > size) {
-        alert('Please check household size and number of children.');
+      const size = Number(data.size);
+      if (!Number.isInteger(size) || size < 1 || size > 20 || Number(data.under5) + Number(data.kids) > size) {
+        alert('Enter a household size from 1 to 20 that includes any children.');
         return;
       }
-      setData((prev) => ({ ...prev, size, children }));
     }
-    if (step === 4) {
-      showResultsHandler();
+    if (step === 5) {
+      setResult(evaluate(data));
+      setFilter('all');
+      setShowResults(true);
+      setTimeout(() => document.getElementById('fbmq-resultsSection')?.scrollIntoView({ behavior: 'smooth' }), 50);
       return;
     }
     setStep(step + 1);
   };
 
-  const showResultsHandler = () => {
-    const programs = getPrograms(data);
-    setResultData(programs);
-    setFilter('all');
-    setShowResults(true);
-    setTimeout(() => {
-      document.getElementById('fbmq-resultsSection')?.scrollIntoView({ behavior: 'smooth' });
-    }, 50);
-  };
+  const startOver = () => { setData(initialData); setShowResults(false); goToFinder(); };
 
   const goToFinder = () => {
     document.getElementById('fbmq-finder')?.scrollIntoView({ behavior: 'smooth' });
     setStep(0);
   };
 
-  /* Derived */
-  const strongCount = resultData.filter((x) => x.tag === 'strong').length;
-  const checkCount = resultData.filter((x) => x.tag === 'check').length;
-  const otherCount = resultData.filter((x) => x.tag === 'other').length;
-
-  const filteredResults = useMemo(
-    () => resultData.filter((x) => filter === 'all' || x.tag === filter),
-    [resultData, filter]
+  const programs = result?.programs || [];
+  const count = (s) => programs.filter((x) => x.status === s).length;
+  const num = (k, label, hint) => (
+    <div className="fbmq-field" key={k}>
+      <label htmlFor={`fbmq-${k}`}>{label}</label>
+      <input id={`fbmq-${k}`} type="number" min={0} value={data[k]} onChange={(e) => setVal(k, e.target.value)} />
+      {hint && <small>{hint}</small>}
+    </div>
   );
+  const yn = (k, label) => (
+    <div className="fbmq-field">
+      <label>{label}</label>
+      <div className="fbmq-inline-choices">
+        {['yes', 'no', 'skip'].map((v) => (
+          <button key={v} type="button" aria-pressed={data[k] === v} className={`fbmq-toggle${data[k] === v ? ' fbmq-selected' : ''}`} onClick={() => setVal(k, v)}>
+            {v === 'yes' ? 'Yes' : v === 'no' ? 'No' : 'Skip'}
+          </button>
+        ))}
+      </div>
+    </div>
+  );
+  const card = (x) => (
+    <article className="fbmq-result-card" key={x.id}>
+      <span className={`fbmq-pill fbmq-${x.status}`}>{LABEL[x.status]}</span>
+      <h3>{x.title}</h3>
+      {x.value && <p><strong>{x.value}</strong></p>}
+      <p>{x.reason}</p>
+      {x.notes.map((t) => <p key={t}>{t}</p>)}
+      {x.url && <a className="fbmq-link" href={x.url} target="_blank" rel={externalRel(x.url, true)}>{x.id === 'snap' ? 'Find your state SNAP office' : 'Official website'}</a>}
+      {GUIDES[x.id] && <a className="fbmq-link" href={GUIDES[x.id][1]} rel={externalRel(GUIDES[x.id][1])}>Read: {GUIDES[x.id][0].split('?')[0]}?</a>}
+    </article>
+  );
+  const chosen = (x) => !data.cats.length || data.cats.includes(x.cat);
+  const group = (st) => {
+    if (filter !== 'all' && filter !== st) return null;
+    const list = programs.filter((x) => x.status === st);
+    const other = list.filter((x) => !chosen(x));
+    return (
+      <div key={st}>
+        <div className="fbmq-result-list">{list.filter(chosen).map(card)}</div>
+        {other.length > 0 && <><h3>Also worth checking</h3><div className="fbmq-result-list">{other.map(card)}</div></>}
+      </div>
+    );
+  };
 
   /* Render wizard content */
   const renderStep = () => {
@@ -323,8 +221,7 @@ export default function FindBenefitsYouMayQualify() {
             </div>
           </div>
           <div className="fbmq-mini-note">
-            Your selection helps identify state-specific research needs. This demo does not contain a live database of
-            state application portals.
+            Your selection helps identify state-specific research needs. A link to your state SNAP office appears with your results.
           </div>
         </>
       );
@@ -339,36 +236,10 @@ export default function FindBenefitsYouMayQualify() {
             household definitions differ.
           </p>
           <div className="fbmq-formgrid">
-            <div className="fbmq-field">
-              <label htmlFor="fbmq-size">People in your household</label>
-              <input
-                id="fbmq-size"
-                type="number"
-                min={1}
-                max={30}
-                value={data.size}
-                onChange={(e) => setVal('size', e.target.value)}
-              />
-            </div>
-            <div className="fbmq-field">
-              <label htmlFor="fbmq-children">Children in your household</label>
-              <input
-                id="fbmq-children"
-                type="number"
-                min={0}
-                max={30}
-                value={data.children}
-                onChange={(e) => setVal('children', e.target.value)}
-              />
-            </div>
-            <div className="fbmq-field">
-              <label htmlFor="fbmq-age">Your age group</label>
-              <select id="fbmq-age" value={data.age} onChange={(e) => setVal('age', e.target.value)}>
-                {['Under 18', '18–64', '65 or older', 'Prefer not to say'].map((x) => (
-                  <option key={x}>{x}</option>
-                ))}
-              </select>
-            </div>
+            {num('size', 'People in your household (1–20, required)')}
+            {num('under5', 'Children under 5')}
+            {num('kids', 'Children ages 5 to 18')}
+            {yn('sixty', 'Is anyone 60 or older?')}
             <div className="fbmq-field">
               <label htmlFor="fbmq-student">Education situation</label>
               <select id="fbmq-student" value={data.student} onChange={(e) => setVal('student', e.target.value)}>
@@ -378,34 +249,8 @@ export default function FindBenefitsYouMayQualify() {
                 <option value="planning">Planning college</option>
               </select>
             </div>
-            <div className="fbmq-field">
-              <label>Pregnant or caring for an infant?</label>
-              <div className="fbmq-inline-choices">
-                {['yes', 'no', 'not-sure'].map((v) => (
-                  <button
-                    key={v}
-                    className={`fbmq-toggle${data.pregnant === v ? ' fbmq-selected' : ''}`}
-                    onClick={() => setVal('pregnant', v)}
-                  >
-                    {v === 'not-sure' ? 'Skip / unsure' : v === 'yes' ? 'Yes' : 'No'}
-                  </button>
-                ))}
-              </div>
-            </div>
-            <div className="fbmq-field">
-              <label>Disability-related assistance relevant?</label>
-              <div className="fbmq-inline-choices">
-                {['yes', 'no', 'not-sure'].map((v) => (
-                  <button
-                    key={v}
-                    className={`fbmq-toggle${data.disability === v ? ' fbmq-selected' : ''}`}
-                    onClick={() => setVal('disability', v)}
-                  >
-                    {v === 'not-sure' ? 'Skip / unsure' : v === 'yes' ? 'Yes' : 'No'}
-                  </button>
-                ))}
-              </div>
-            </div>
+            {yn('pregnant', 'Is anyone pregnant?')}
+            {yn('disability', 'Does anyone have a disability?')}
           </div>
         </>
       );
@@ -416,33 +261,24 @@ export default function FindBenefitsYouMayQualify() {
         <>
           <h3>Income and current situation.</h3>
           <p className="fbmq-helper">
-            Income is optional. This version does not make numerical income-eligibility decisions; official income
-            counting and limits differ by program and state.
+            Every field here is optional. Counting rules differ by program and state.
           </p>
           <div className="fbmq-formgrid">
+            {num('earned', 'Pay from jobs or self-employment', 'Before taxes')}
+            {num('unearned', 'Other income', 'Social Security, SSI, unemployment, child support received')}
             <div className="fbmq-field">
-              <label htmlFor="fbmq-income">Approximate household income, before taxes (optional)</label>
-              <input
-                id="fbmq-income"
-                type="number"
-                min={0}
-                placeholder="e.g. 2500"
-                value={data.income}
-                onChange={(e) => setVal('income', e.target.value)}
-              />
-            </div>
-            <div className="fbmq-field">
-              <label htmlFor="fbmq-frequency">Income frequency</label>
+              <label htmlFor="fbmq-frequency">How often</label>
               <select id="fbmq-frequency" value={data.frequency} onChange={(e) => setVal('frequency', e.target.value)}>
                 <option value="weekly">Weekly</option>
                 <option value="biweekly">Every two weeks</option>
-                <option value="semimonthly">Twice monthly</option>
+                <option value="semimonthly">Twice a month</option>
                 <option value="monthly">Monthly</option>
-                <option value="annually">Annually</option>
+                <option value="annually">Yearly</option>
               </select>
             </div>
-            <div className="fbmq-field fbmq-wide">
-              <label htmlFor="fbmq-status">Employment situation (optional)</label>
+            {num('savings', 'Cash and bank savings', 'An estimate is fine')}
+            <div className="fbmq-field">
+              <label htmlFor="fbmq-status">Work situation</label>
               <select id="fbmq-status" value={data.status} onChange={(e) => setVal('status', e.target.value)}>
                 <option value="not-sure">Prefer not to say</option>
                 <option value="employed">Employed</option>
@@ -454,14 +290,26 @@ export default function FindBenefitsYouMayQualify() {
             </div>
           </div>
           <div className="fbmq-mini-note">
-            Do not enter exact account balances, Social Security numbers, medical details, or other sensitive
-            information. Income entered here is used only on this page during your visit.
+            An estimate is fine. Never enter account numbers, Social Security numbers or PINs.
           </div>
         </>
       );
     }
 
     if (step === 4) {
+      return (
+        <>
+          <h3>Monthly bills.</h3>
+          <p className="fbmq-helper">Optional. Enter monthly amounts.</p>
+          <div className="fbmq-formgrid">{BILLS.map(([k, l]) => num(k, l))}</div>
+          <label className="fbmq-mini-note">
+            <input type="checkbox" checked={data.heatInRent} onChange={(e) => setVal('heatInRent', e.target.checked)} /> My heating is included in my rent
+          </label>
+        </>
+      );
+    }
+
+    if (step === 5) {
       return (
         <>
           <h3>Which benefits do you currently receive?</h3>
@@ -502,13 +350,8 @@ export default function FindBenefitsYouMayQualify() {
           <div className="fbmq-wrap fbmq-hero-inner">
             <div>
               <div className="fbmq-micro">Your benefits, made clearer</div>
-              <h1>
-                Find benefits <span className="fbmq-accent">worth checking</span> for your household.
-              </h1>
-              <p>
-                A simple, guided way to explore food, healthcare, housing, income support, education and more—based on
-                your circumstances.
-              </p>
+              <h1>Benefits Eligibility Checker: See What Help You May Qualify For</h1>
+              <p>Answer a few questions about your household, income and bills. In about 3 minutes, see which programs you may qualify for, including SNAP, Medicaid, WIC, LIHEAP and Lifeline, plus an estimated SNAP amount. Nothing you enter is saved or sent anywhere.</p>
               <div className="fbmq-hero-actions">
                 <a className="fbmq-btn fbmq-btn-primary" href="#fbmq-finder">Start My Benefits Finder <span>↗</span></a>
                 <a className="fbmq-btn fbmq-btn-outline" href="#fbmq-how">See how it works ↓</a>
@@ -540,17 +383,17 @@ export default function FindBenefitsYouMayQualify() {
                   <div className="fbmq-mock-right">
                     <b>Programs worth exploring</b>
                     <div className="fbmq-match">
-                      <span className="fbmq-tag">Program pathway</span>
+                      <span className="fbmq-tag">Likely eligible</span>
                       <strong>Lifeline</strong>
                       <small>Phone & internet service</small>
                     </div>
                     <div className="fbmq-match">
-                      <span className="fbmq-tag">Check requirements</span>
+                      <span className="fbmq-tag">Possibly eligible</span>
                       <strong>Food assistance</strong>
                       <small>State-specific eligibility</small>
                     </div>
                     <div className="fbmq-match">
-                      <span className="fbmq-tag">Other resources</span>
+                      <span className="fbmq-tag">Not likely</span>
                       <strong>Technology support</strong>
                       <small>Community & nonprofit programs</small>
                     </div>
@@ -563,6 +406,8 @@ export default function FindBenefitsYouMayQualify() {
             </div>
           </div>
         </section>
+
+        <div className="fbmq-wrap"><p className="fbmq-byline">{AUTHOR && `By ${AUTHOR} · `}{REVIEWER && `Reviewed by ${REVIEWER} · `}Last updated December 28, 2026 · Income rules updated for FY2027 SNAP and 2026 poverty guidelines</p></div>
 
         {/* ===== NOTICE ===== */}
         <div className="fbmq-notice-strip">
@@ -583,8 +428,7 @@ export default function FindBenefitsYouMayQualify() {
               <div className="fbmq-micro">01 / interactive benefits finder</div>
               <h2>Your needs. <span className="fbmq-accent">A clearer starting point.</span></h2>
               <p>
-                Answer a few questions and see the types of programs that may be relevant to you. Choose only the
-                information you&apos;re comfortable sharing.
+                Wondering “what benefits do I qualify for”? This government benefits calculator checks your answers and includes a SNAP calculator.
               </p>
             </div>
 
@@ -594,7 +438,7 @@ export default function FindBenefitsYouMayQualify() {
                 <h3 style={{ color: '#ffff' }}>Let&apos;s find your next step.</h3>
                 <p>Complete the short questionnaire to see suggested resources. We do not submit applications.</p>
                 <div className="fbmq-step-list">
-                  {['Your needs', 'Where you live', 'Your household', 'Income & situation', 'Current benefits'].map(
+                  {['Your needs', 'Where you live', 'Your household', 'Income & savings', 'Monthly bills', 'Current benefits'].map(
                     (name, i) => (
                       <div
                         key={i}
@@ -614,11 +458,11 @@ export default function FindBenefitsYouMayQualify() {
 
               <div className="fbmq-wiz-card">
                 <div className="fbmq-wiz-top">
-                  <span className="fbmq-progress-label">Step {step + 1} of 5</span>
-                  <span className="fbmq-micro">{(step + 1) * 20}% complete</span>
+                  <span className="fbmq-progress-label">Step {step + 1} of 6</span>
+                  <span className="fbmq-micro">{Math.round((step + 1) / 6 * 100)}% complete</span>
                 </div>
                 <div className="fbmq-bar">
-                  <div style={{ width: `${(step + 1) * 20}%` }} />
+                  <div style={{ width: `${(step + 1) / 6 * 100}%` }} />
                 </div>
                 <div className="fbmq-wiz-content">{renderStep()}</div>
                 <div className="fbmq-wizard-foot">
@@ -631,7 +475,7 @@ export default function FindBenefitsYouMayQualify() {
                     ← Back
                   </button>
                   <button className="fbmq-btn fbmq-btn-primary" onClick={nextStep}>
-                    {step === 4 ? 'Show Programs Worth Checking →' : 'Continue →'}
+                    {step === 5 ? 'Show Programs Worth Checking →' : 'Continue →'}
                   </button>
                 </div>
               </div>
@@ -640,107 +484,64 @@ export default function FindBenefitsYouMayQualify() {
         </section>
 
         {/* ===== RESULTS ===== */}
-        {showResults && (
+        {showResults && result && (
           <section className="fbmq-section fbmq-section-alt" id="fbmq-resultsSection">
             <div className="fbmq-wrap">
-              <div className="fbmq-result-top">
-                <div>
-                  <div className="fbmq-micro">02 / your preliminary screening</div>
-                  <h2>Programs <span className="fbmq-accent">worth checking.</span></h2>
-                  <p>
-                    For {data.state || 'your selected state'}, explore these resources based on your chosen needs and
-                    circumstances. No official eligibility determination has been made.
-                  </p>
-                </div>
-                <button className="fbmq-btn fbmq-btn-outline" onClick={goToFinder}>Edit my answers ↗</button>
-              </div>
-
+              <h2>You may qualify for {count('likely') + count('possibly')} programs in {data.state}.</h2>
+              <p>Your income: {money(result.inc)} a month, about {Math.round(result.pct)}% of the poverty line for {result.size} {result.size === 1 ? 'person' : 'people'}.</p>
               <div className="fbmq-statrow">
-                <div className="fbmq-stat"><b>{strongCount}</b><span>Potential qualifying pathways</span></div>
-                <div className="fbmq-stat"><b>{checkCount}</b><span>Check additional requirements</span></div>
-                <div className="fbmq-stat"><b>{otherCount}</b><span>Other useful resources</span></div>
+                {['likely', 'possibly', 'already'].map((k) => <div className="fbmq-stat" key={k}><b>{count(k)}</b><span>{k === 'already' ? 'You already get' : LABEL[k]}</span></div>)}
               </div>
-
-              <div className="fbmq-mini-note">
-                <strong>Reading the labels:</strong> &quot;Potential qualifying pathway&quot; means one of your answers
-                may satisfy a recognized pathway, but does not mean approval. &quot;Check requirements&quot; means more
-                facts are needed. &quot;Other resources&quot; means no eligibility match has been established.
-              </div>
-
               <div className="fbmq-filterrow">
-                {[
-                  ['all', 'All'],
-                  ['strong', 'Potential pathways'],
-                  ['check', 'Check requirements'],
-                  ['other', 'Other resources'],
-                ].map(([v, l]) => (
-                  <button
-                    key={v}
-                    className={`fbmq-filter${filter === v ? ' fbmq-active' : ''}`}
-                    onClick={() => setFilter(v)}
-                  >
-                    {l}
-                  </button>
+                {[['all', 'All'], ['likely', 'Likely'], ['possibly', 'Possibly'], ['already', 'Already get'], ['not', 'Not likely']].map(([v, l]) => (
+                  <button key={v} className={`fbmq-filter${filter === v ? ' fbmq-active' : ''}`} onClick={() => setFilter(v)}>{l}</button>
                 ))}
               </div>
-
-              <div className="fbmq-result-list">
-                {filteredResults.length ? (
-                  filteredResults.map((x) => (
-                    <article className="fbmq-result-card" key={x.id}>
-                      <span className={`fbmq-pill${x.tag !== 'strong' ? ` fbmq-${x.tag}` : ''}`}>
-                        {x.tag === 'strong'
-                          ? 'Potential qualifying pathway'
-                          : x.tag === 'check'
-                          ? 'Check requirements'
-                          : 'Other resource'}
-                      </span>
-                      <h3>{x.title}</h3>
-                      <p>{x.reason}</p>
-                      <a
-                        className="fbmq-link"
-                        href={x.url}
-                        {...(x.url.startsWith('http') ? { target: '_blank', rel: 'noopener noreferrer nofollow' } : {})}
-                      >
-                        {x.url.startsWith('http') ? 'Visit official resource ↗' : 'Explore resources ↗'}
-                      </a>
-                    </article>
-                  ))
-                ) : (
-                  <p>No resources in this filter. Select another tab to see options.</p>
-                )}
-              </div>
-
+              {['likely', 'possibly', 'already'].map(group)}
+              {(filter === 'all' || filter === 'not') && (
+                <details className="fbmq-panel" open={filter === 'not'}>
+                  <summary>Programs that don’t match your answers</summary>
+                  <div className="fbmq-result-list">{programs.filter((x) => x.status === 'not').map(card)}</div>
+                </details>
+              )}
+              {result.how.length > 0 && <details className="fbmq-panel"><summary>How we estimated SNAP</summary><ol>{result.how.map((t) => <li key={t}>{t}</li>)}</ol></details>}
+              <h3 className="fbmq-sub">What to do next</h3>
+              <ol className="fbmq-steps">
+                <li><a href="/documents/">Gather documents</a></li>
+                <li>Apply on the official site. Call 211 for local help, or see <a href="https://www.healthcare.gov/" rel={externalRel('https://www.healthcare.gov/')}>HealthCare.gov</a> for health coverage.</li>
+                <li><a href="/scam/">Watch for scams</a></li>
+              </ol>
               <div className="fbmq-result-actions">
-                <button className="fbmq-btn fbmq-btn-primary" onClick={() => window.print()}>
-                  Print / Save Results as PDF ↗
-                </button>
-                <a className="fbmq-btn fbmq-btn-outline" href="/documents/">Prepare documents ↗</a>
-                <a className="fbmq-btn fbmq-btn-outline" href="/how-to-apply/">How to apply ↗</a>
+                <button className="fbmq-btn fbmq-btn-primary" onClick={() => window.print()}>Print / Save Results as PDF</button>
+                <button className="fbmq-btn fbmq-btn-outline" onClick={goToFinder}>Edit my answers</button>
+                <button className="fbmq-btn fbmq-btn-outline" onClick={startOver}>Start over</button>
               </div>
-              <p className="fbmq-footnote">
-                Results are an educational starting point only, not a benefits determination. No live state eligibility
-                rules or household-income thresholds are checked in this demo. Verify requirements on official
-                websites.
-              </p>
+              <p className="fbmq-footnote">This is an estimate, not an approval. Only the agency that runs each program decides. Rules checked {RULES_MONTH}.</p>
             </div>
           </section>
         )}
+
+        <section className="fbmq-section fbmq-section-alt"><div className="fbmq-wrap">
+          <div className="fbmq-micro">02 / monthly income limits</div>
+          <h2>Quick Income Guide <span className="fbmq-accent">for 2027</span></h2>
+          <p>Most programs compare your income with the federal poverty line. Here are common monthly limits for the 48 states and D.C.</p>
+          <div className="fbmq-table"><table><thead><tr><th>Household</th><th>SNAP gross limit (130%)</th><th>135% (Lifeline)</th><th>185% (WIC, reduced meals)</th></tr></thead><tbody><tr><td>1</td><td>$1,729</td><td>$1,796</td><td>$2,461</td></tr><tr><td>2</td><td>$2,345</td><td>$2,435</td><td>$3,336</td></tr><tr><td>3</td><td>$2,960</td><td>$3,074</td><td>$4,212</td></tr><tr><td>4</td><td>$3,575</td><td>$3,713</td><td>$5,088</td></tr></tbody></table></div>
+          <a className="fbmq-btn fbmq-btn-outline" href={GUIDES.snap[1]} rel={externalRel(GUIDES.snap[1])}>See full SNAP income limits by household size</a>
+        </div></section>
 
         {/* ===== HOW IT WORKS ===== */}
         <section className="fbmq-section" id="fbmq-how">
           <div className="fbmq-wrap fbmq-showcase">
             <div>
               <div className="fbmq-micro">03 / how matching works</div>
-              <h2>One question at a time. <span className="fbmq-accent">No complicated forms.</span></h2>
+              <h2>Real checks, <span className="fbmq-accent">using your numbers.</span></h2>
               <p>
-                We organize assistance options around your needs, where you live, household situation and the benefits
-                you already receive.
+                We check your state, household, income, bills and current benefits against each program’s rules.
               </p>
               <div className="fbmq-ticklist">
                 <div>Choose the support you need</div>
-                <div>Share general household and income details</div>
-                <div>See potential pathways and additional requirements</div>
+                <div>Enter household, income and bills</div>
+                <div>See a status, a reason and, where possible, an amount</div>
                 <div>Continue to an official program or state resource</div>
               </div>
               <a href="#fbmq-finder" className="fbmq-btn fbmq-btn-primary">Explore My Options →</a>
@@ -750,11 +551,11 @@ export default function FindBenefitsYouMayQualify() {
               <div className="fbmq-callout-inner">
                 <span className="fbmq-micro">A clear result, not a promise</span>
                 <h3>Understand why a program appeared.</h3>
-                <div className="fbmq-two-row"><span>SNAP participation</span><span>Provided ✓</span></div>
-                <div className="fbmq-two-row"><span>Lifeline program pathway</span><span>Worth verifying ↗</span></div>
-                <div className="fbmq-two-row"><span>Official decision</span><span>Agency / verifier</span></div>
+                <div className="fbmq-two-row"><span>Income</span><span>Compared with 2026 poverty guidelines</span></div>
+                <div className="fbmq-two-row"><span>SNAP</span><span>FY2027 limits and deductions</span></div>
+                <div className="fbmq-two-row"><span>Current benefits</span><span>Used to unlock other programs</span></div>
                 <p style={{ fontSize: 11, margin: '14px 0 0' }}>
-                  Different programs use different rules. We explain the distinction.
+                  Each result shows a status and a reason. Only the agency decides.
                 </p>
               </div>
             </div>
@@ -775,6 +576,7 @@ export default function FindBenefitsYouMayQualify() {
                   <div className="fbmq-iconbox">{c.icon}</div>
                   <h3>{c.title}</h3>
                   <p>{c.text}</p>
+                  {c.guide && <a href={GUIDES[c.guide][1]} rel={externalRel(GUIDES[c.guide][1])}>Read the guide</a>}
                 </article>
               ))}
             </div>
@@ -807,11 +609,18 @@ export default function FindBenefitsYouMayQualify() {
           </div>
         </section>
 
+        <section className="fbmq-section"><div className="fbmq-wrap">
+          <div className="fbmq-micro">06 / our method</div>
+          <h2>How This <span className="fbmq-accent">Checker Works</span></h2>
+          <div className="fbmq-cards"><article className="fbmq-info-card"><p>We compare your answers with each program’s published federal rules. SNAP uses USDA’s limits and deductions for October 1, 2026, to September 30, 2027. Other income tests use the 2026 HHS poverty guidelines. Medicaid results use your state’s expansion status.</p></article>
+          <article className="fbmq-info-card"><p>States can set their own rules, so a “possibly” result is still worth applying for. We update these numbers every October and every year when new poverty guidelines come out.</p></article></div>
+        </div></section>
+
         {/* ===== FAQ ===== */}
         <section className="fbmq-section fbmq-section-alt">
           <div className="fbmq-wrap fbmq-faq">
             <div>
-              <div className="fbmq-micro">06 / common questions</div>
+              <div className="fbmq-micro">07 / common questions</div>
               <h2>Questions, <span className="fbmq-accent">answered clearly.</span></h2>
               <p>Use these answers to understand how screening differs from official approval.</p>
               <a className="fbmq-btn fbmq-btn-outline" href="/how-to-apply/">Explore Application Guides ↗</a>
@@ -827,18 +636,15 @@ export default function FindBenefitsYouMayQualify() {
           </div>
         </section>
 
-        {/* ===== FINAL CTA ===== */}
-        <section className="fbmq-section">
-          <div className="fbmq-wrap fbmq-final">
-            <div>
-              <div className="fbmq-micro">07 / your next step</div>
-              <h2>Start with your needs. <span className="fbmq-accent">Move forward with clarity.</span></h2>
-              <p>Discover programs to research, compare the requirements, and use official channels to apply.</p>
-            </div>
-            <a href="#fbmq-finder" className="fbmq-btn fbmq-btn-primary">Start the Benefits Finder ↗</a>
-          </div>
-        </section>
-      </main>
+        <section className="fbmq-section fbmq-section-alt"><div className="fbmq-wrap">
+          <div className="fbmq-micro">08 / keep reading</div>
+          <h2>Related <span className="fbmq-accent">guides</span></h2>
+          <ul className="fbmq-cards">{Object.values(GUIDES).map(([t, u]) => <li key={t}><a href={u} rel={externalRel(u)}>{t}</a></li>)}<li><a href="/documents/">Documents checklist</a></li><li><a href="/scam/">Scam alerts</a></li></ul>
+          <h3 className="fbmq-sub">Official sources</h3>
+          <ul className="fbmq-chips">{['USDA Food and Nutrition Service: SNAP Cost-of-Living Adjustment, FY2027','U.S. Department of Health and Human Services: 2026 Poverty Guidelines','KFF: Status of State Medicaid Expansion Decisions','USDA: SUN Bucks (Summer EBT)','USDA: Child Nutrition Income Eligibility Guidelines','Universal Service Administrative Company: Lifeline eligibility','HHS Administration for Children and Families: LIHEAP','HUD: Housing Choice Vouchers'].map((t) => <li key={t}>{t}</li>)}</ul>
+        </div></section>
+
+        </main>
     </div>
   );
 }
