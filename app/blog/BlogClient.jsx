@@ -48,6 +48,7 @@ const articles = [
      category: 'Health Coverage',
      title: 'Medicaid Eligibility: Income Limits & How to Apply',
     desc: 'Learn who qualifies for Medicaid in 2026, including income limits, MAGI and non-MAGI rules, covered benefits, asset limits, and how to apply',
+    updated: 'Dec 28, 2026',
     image: '/assets/medicaid-explained-eligibility-coverage.webp',
     href: '/medicaid-explained-eligibility-coverage/',
   },
@@ -56,6 +57,7 @@ const articles = [
     category: 'Food & Nutrition',
     title: 'SNAP EBT: What It Is, Who Qualifies & How to Use It in 2027',
     desc: 'Learn what SNAP EBT is, who qualifies in 2027, income and asset limits, maximum monthly benefits, what you can buy, and how to apply for food assistance.',
+    updated: 'Dec 25, 2026',
     image: '/assets/snap-ebt-what-it-is.webp',
     href: '/snap-ebt-what-it-is/',
   },
@@ -284,6 +286,7 @@ export default function BlogClient() {
                   </button>
                 </h3>
                 <p>{item.desc}</p>
+                {item.updated && <span className="blg-card-updated">Updated {item.updated}</span>}
                 <button
                   type="button"
                   className="blg-read"

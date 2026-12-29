@@ -90,7 +90,7 @@ const articleSchema = {
     'https://freebenefitsinsider.com/assets/snap-ebt-what-it-is.webp',
   ],
   datePublished: '2026-12-22',
-  dateModified: '2026-12-22',
+  dateModified: '2026-12-29',
   author: {
     '@type': 'Organization',
     name: 'Free Benefits Insider',

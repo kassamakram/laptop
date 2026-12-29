@@ -62,8 +62,8 @@ export default function MedicaidExplained() {
         </section>
         <div className="hero-meta">
           <span>
-            Free Benefits Insider
-          </span>
+Updated Dec 28, 2026</span>
+   
           <div className="tools">
             <button className="tool" type="button" id="share">
               ↗   Share article

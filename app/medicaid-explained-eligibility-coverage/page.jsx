@@ -92,7 +92,7 @@ const articleSchema = {
     'https://freebenefitsinsider.com/assets/medicaid-explained-eligibility-coverage.webp',
   ],
   datePublished: '2026-12-24',
-  dateModified: '2026-12-24',
+  dateModified: '2026-12-29',
   author: {
     '@type': 'Organization',
     name: 'Free Benefits Insider',

@@ -76,6 +76,7 @@
 .blg-card-title { padding: 0; border: 0; background: none; color: inherit; font: inherit; text-align: left; cursor: pointer; }
 .blg-card-title:hover { color: var(--blg-teal); }
 .blg-card p { font-size: 13px; color: var(--blg-muted); line-height: 1.55; margin-bottom: 17px; }
+.blg-card-updated { font-size: 12px; color: var(--blg-muted); margin: -7px 0 14px; }
 .blg-read { display: flex; align-items: center; justify-content: space-between; border: 0; border-top: 1px solid var(--blg-line); background: #fff; text-align: left; color: var(--blg-teal-dark); font-size: 12px; font-weight: 700; padding: 12px 0 0; margin-top: auto; width: 100%; cursor: pointer; }
 .blg-empty { padding: 60px; text-align: center; background: var(--blg-wash); border-radius: 8px; grid-column: 1/-1; }
 .blg-load { display: flex; align-items: center; gap: 8px; margin: 30px auto 0; background: #fff; border: 1px solid var(--blg-teal); color: var(--blg-teal); padding: 12px 25px; border-radius: 6px; font-weight: 700; cursor: pointer; }

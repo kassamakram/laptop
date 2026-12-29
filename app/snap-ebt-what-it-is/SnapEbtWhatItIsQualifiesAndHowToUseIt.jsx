@@ -512,6 +512,7 @@ export default function SnapEbtGuide() {
                 <div>
                   <strong>Free Benefits Insider</strong>
                   <p className="sbi-side-p">Independent benefits guide</p>
+                  <p className="sbi-side-p">Updated Dec 25, 2026</p>
                 </div>
               </div>
               <p className="sbi-side-p sbi-side-note">

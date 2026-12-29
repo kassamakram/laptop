@@ -34,7 +34,7 @@ export default function GuidesSection({ onSearch }) {
               <span className="tag">Health Coverage</span>
               <h3>Medicaid Eligibility: Income Limits & How to Apply</h3>
               <p style={{ fontSize: '13px' }}>Learn who qualifies for Medicaid in 2026, including income limits, MAGI and non-MAGI rules, covered benefits, asset limits, and how to apply</p>
-              <span className="review">Review date: December 2026</span>
+              <span className="review">Updated Dec 28, 2026</span>
             </div>
           </a>
 
@@ -53,45 +53,7 @@ export default function GuidesSection({ onSearch }) {
               <span className="tag">Food assistance</span>
               <h3>SNAP EBT: What It Is, Who Qualifies &amp; How to Use It in 2027</h3>
               <p style={{ fontSize: '13px' }}>Learn what SNAP EBT is, who qualifies in 2027, income and asset limits, maximum monthly benefits, what you can buy, and how to apply for food assistance.</p>
-              <span className="review">Review date: December 2026</span>
-            </div>
-          </a>
-
-          <a
-            className="guide-card card lift"
-            href="/blog/"
-          >
-            <div className="cover">
-              <img
-                src="https://images.unsplash.com/photo-1434030216411-0b793f4b4173?w=900&q=85&fit=crop"
-                alt="Student researching study notes"
-                loading="lazy"
-              />
-            </div>
-            <div className="inside">
-              <span className="tag">Education</span>
-              <h3>College Grants and Student Funding Resources</h3>
-              <p style={{ fontSize: '13px' }}>How to compare financial aid and identify common application steps.</p>
-              <span className="review">Review date: add verified date</span>
-            </div>
-          </a>
-
-          <a
-            className="guide-card card lift"
-            href="/blog/"
-          >
-            <div className="cover">
-              <img
-                src="https://images.unsplash.com/photo-1497366811353-6870744d04b2?w=900&q=85&fit=crop"
-                alt="Bright residential interior"
-                loading="lazy"
-              />
-            </div>
-            <div className="inside">
-              <span className="tag">Household &amp; utilities</span>
-              <h3>Energy Assistance: Where to Start</h3>
-              <p style={{ fontSize: '13px' }}>Learn about energy support programs and local eligibility questions.</p>
-              <span className="review">Review date: add verified date</span>
+              <span className="review">Updated Dec 25, 2026</span>
             </div>
           </a>
 
