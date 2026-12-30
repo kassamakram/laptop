@@ -21,6 +21,25 @@ export default function GuidesSection({ onSearch }) {
         <div className="guides-grid">
           <a
             className="guide-card card lift"
+            href="/what-is-hud-housing-programs-eligibility/"
+          >
+            <div className="cover">
+              <img
+                src="/assets/what-is-hud-housing-programs-eligibility.webp"
+                alt="HUD housing programs and eligibility guide"
+                loading="lazy"
+              />
+            </div>
+            <div className="inside">
+              <span className="tag">Housing &amp; Energy</span>
+              <h3>What Is HUD Housing? Programs, Eligibility &amp; How to Apply</h3>
+              <p style={{ fontSize: '13px' }}>Learn what HUD housing is, who qualifies, how income limits work and what rent you pay. Compare public housing, Section 8 and senior programs and apply.</p>
+              <span className="review">Updated Dec 30, 2026</span>
+            </div>
+          </a>
+
+          <a
+            className="guide-card card lift"
             href="/medicaid-explained-eligibility-coverage/"
           >
             <div className="cover">

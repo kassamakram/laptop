@@ -15,6 +15,7 @@ export default function sitemap() {
     '/scam/',
     '/snap-ebt-what-it-is/',
     '/medicaid-explained-eligibility-coverage/',
+    '/what-is-hud-housing-programs-eligibility/',
     '/term-and-condition/',
   ];
 

@@ -44,6 +44,15 @@ const articles = [
     desc: 'Learn how to explore assistance programs, understand common eligibility factors and prepare for your next steps.',
   },
   {
+    id: 'hud-housing',
+    category: 'Housing & Energy',
+    title: 'What Is HUD Housing? Programs, Eligibility & How to Apply',
+    desc: 'Learn what HUD housing is, who qualifies, how income limits work and what rent you pay. Compare public housing, Section 8 and senior programs and apply.',
+    updated: 'Dec 30, 2026',
+    image: '/assets/what-is-hud-housing-programs-eligibility.webp',
+    href: '/what-is-hud-housing-programs-eligibility/',
+  },
+  {
     id: 'medicaid-explained',
      category: 'Health Coverage',
      title: 'Medicaid Eligibility: Income Limits & How to Apply',
