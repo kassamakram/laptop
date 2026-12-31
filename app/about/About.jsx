@@ -2,6 +2,7 @@
 
 import { useEffect, useRef, useState } from 'react';
 import './about.css';
+import AboutInfo from './AboutInfo';
 
 /* ===== Static Data ===== */
 const MILESTONES = [
@@ -546,6 +547,8 @@ What We Promise              </div>
             </div>
           </div>
         </section>
+
+        <AboutInfo />
 
         {/* ===== Vision ===== */}
         <section className="fbi-band fbi-soft-band" id="fbi-future">
