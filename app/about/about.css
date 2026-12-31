@@ -187,6 +187,15 @@
 @media (max-width: 767px) {
   .fbi-hero {
     background-image: none;
+    padding-bottom: 0;
+  }
+
+  .fbi-hero-art-new {
+    display: none;
+  }
+
+  .fbi-hero-grid {
+    padding-bottom: 18px;
   }
 }
 
@@ -1486,7 +1495,7 @@
   }
 
   .fbi-hero {
-    padding-bottom: 45px;
+    padding-bottom: 0;
   }
 
   .fbi-facts,

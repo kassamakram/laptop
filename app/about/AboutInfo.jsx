@@ -1,5 +1,5 @@
 /* Extra About section. Change these two links if your routes are different. */
-const SCAMS_URL = '/benefits-scams/';
+const SCAMS_URL = '/scam/';
 const CONTACT_URL = '/contact/';
 
 const TEAM = [
