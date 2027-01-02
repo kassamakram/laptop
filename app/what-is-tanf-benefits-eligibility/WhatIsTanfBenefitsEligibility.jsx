@@ -139,6 +139,20 @@ const FAQS = [
   ['Does TANF qualify you for Medicaid?', 'Many families who receive TANF also qualify for Medicaid, but you must apply and meet your state\u2019s Medicaid rules.'],
 ];
 
+function renderFaqAnswer(question, answer) {
+  if (question === 'Does TANF qualify you for Medicaid?') {
+    return (
+      <>
+        Many families who receive TANF also qualify for{' '}
+        <a href="/medicaid-explained-eligibility-coverage/">Medicaid</a>, but you
+        must apply and meet your state&rsquo;s Medicaid rules.
+      </>
+    );
+  }
+
+  return answer;
+}
+
 export default function WhatIsTanfBenefitsEligibility() {
   const [activeId, setActiveId] = useState('what-is-tanf');
   const [query, setQuery] = useState('');
@@ -916,7 +930,7 @@ export default function WhatIsTanfBenefitsEligibility() {
               {FAQS.map(([q, a]) => (
                 <details className="tanfFaqItem" key={q}>
                   <summary className="tanfFaqSummary">{q}</summary>
-                  <p className="tanfFaqAnswer">{a}</p>
+                  <p className="tanfFaqAnswer">{renderFaqAnswer(q, a)}</p>
                 </details>
               ))}
             </section>
