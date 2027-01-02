@@ -16,6 +16,7 @@ export default function sitemap() {
     '/snap-ebt-what-it-is/',
     '/medicaid-explained-eligibility-coverage/',
     '/what-is-hud-housing-programs-eligibility/',
+    '/what-is-tanf-benefits-eligibility/',
     '/term-and-condition/',
   ];
 

@@ -21,6 +21,25 @@ export default function GuidesSection({ onSearch }) {
         <div className="guides-grid">
           <a
             className="guide-card card lift"
+            href="/what-is-tanf-benefits-eligibility/"
+          >
+            <div className="cover">
+              <img
+                src="/assets/what-is-tanf-benefits-eligibility.webp"
+                alt="TANF benefits, eligibility and application guide"
+                loading="lazy"
+              />
+            </div>
+            <div className="inside">
+              <span className="tag">Cash &amp; Disability</span>
+              <h3>What Is TANF? Benefits, Eligibility, Income Limits &amp; How to Apply</h3>
+              <p style={{ fontSize: '13px' }}>Learn what TANF is, who qualifies, income limits, work requirements, monthly benefits, and how to apply for Temporary Assistance for Needy Families.</p>
+              <span className="review">Updated Jan 2, 2027</span>
+            </div>
+          </a>
+
+          <a
+            className="guide-card card lift"
             href="/what-is-hud-housing-programs-eligibility/"
           >
             <div className="cover">

@@ -1,0 +1,752 @@
+/* app/what-is-tanf/what-is-tanf-benefits-eligibility.css */
+
+:root {
+  --tanf-bg: #f4f7fa;
+  --tanf-green: #102f45;
+  --tanf-dark: #0b283d;
+  --tanf-ink: #193549;
+  --tanf-muted: #5f727e;
+  --tanf-pale: #edf7f6;
+  --tanf-light: #ffffff;
+  --tanf-line: #e0e9ec;
+  --tanf-gold: #057b80;
+  --tanf-serif: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+  --tanf-sans: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+}
+
+* {
+  box-sizing: border-box;
+}
+
+html {
+  scroll-behavior: smooth;
+  scroll-padding-top: 28px;
+}
+
+body {
+  margin: 0;
+  color: var(--tanf-ink);
+  background: var(--tanf-bg);
+  font: 16px/1.7 var(--tanf-sans);
+}
+
+.tanfPage {
+  position: relative;
+}
+
+.tanfWrap {
+  width: min(1088px, calc(100% - 64px));
+  margin: auto;
+}
+
+.tanfPage a {
+  color: var(--tanf-green);
+  text-decoration: underline;
+  text-underline-offset: 3px;
+}
+
+a:focus-visible,
+button:focus-visible,
+input:focus-visible,
+summary:focus-visible,
+.tanfTableScroll:focus-visible {
+  outline: 2px solid #057b80;
+  outline-offset: 3px;
+}
+
+/* Breadcrumb */
+.tanfBreadcrumb {
+  font-size: 12px;
+  padding: 23px 0 17px;
+  color: var(--tanf-muted);
+}
+
+.tanfBreadcrumb a {
+  color: inherit;
+  text-decoration: none;
+}
+
+.tanfBreadcrumb strong {
+  color: var(--tanf-green);
+}
+
+/* Hero */
+.tanfHero {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  overflow: hidden;
+  border-radius: 11px;
+  background: var(--tanf-dark);
+  min-height: 445px;
+  box-shadow: 0 10px 36px rgba(21, 50, 79, 0.12);
+}
+
+.tanfHeroCopy {
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  padding: 45px 48px;
+  color: white;
+}
+
+.tanfHeroLabel {
+  font-size: 11px;
+  letter-spacing: 0.14em;
+  font-weight: 600;
+  text-transform: uppercase;
+  color: #b7eeeb;
+  margin-bottom: 18px;
+}
+
+.tanfHeroTitle {
+  font: 700 clamp(43px, 4.6vw, 65px)/1.02 var(--tanf-serif);
+  letter-spacing: -0.042em;
+  color: #fffef3;
+  margin: 0;
+}
+
+.tanfHeroPhoto {
+  width: 100%;
+  height: 100%;
+  min-height: 445px;
+  object-fit: cover;
+  display: block;
+  object-position: center;
+}
+
+/* Byline */
+.tanfByline {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  font-size: 12px;
+  color: #5f727e;
+  margin: 16px 0 44px;
+}
+
+.tanfByline a {
+  text-decoration: none;
+}
+
+.tanfBylineAuthor {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+
+.tanfBylineAuthor::before {
+  content: '';
+  height: 7px;
+  width: 7px;
+  background: #62c6c0;
+  border-radius: 50%;
+}
+
+/* Layout */
+.tanfLayout {
+  display: grid;
+  grid-template-columns: 218px minmax(0, 1fr);
+  gap: 48px;
+  align-items: start;
+  padding-bottom: 90px;
+}
+
+/* TOC */
+.tanfToc {
+  position: sticky;
+  top: 24px;
+  border: 1px solid var(--tanf-line);
+  border-radius: 6px;
+  padding: 17px 12px;
+  background: #ffffff;
+  font-size: 13px;
+  max-height: calc(100vh - 50px);
+  overflow: auto;
+  scrollbar-width: thin;
+}
+
+.tanfTocTitle {
+  font-size: 11px;
+  font-weight: 800;
+  letter-spacing: 0.1em;
+  margin: 0 8px 12px;
+  color: var(--tanf-green);
+  text-transform: uppercase;
+}
+
+.tanfTocNav {
+  display: grid;
+  gap: 4px;
+}
+
+.tanfPage .tanfTocLink {
+  display: block;
+  border-radius: 3px;
+  padding: 8px 9px;
+  line-height: 1.35;
+  text-decoration: none;
+  color: #536d78;
+  transition: background 0.15s;
+  font-size: 12px;
+}
+
+.tanfTocLink:hover,
+.tanfTocLink.active {
+  background: var(--tanf-pale);
+  color: var(--tanf-green);
+  font-weight: 700;
+  border-left: 2px solid #057b80;
+  padding-left: 8px;
+}
+
+.tanfPage .tanfTocBack {
+  border-top: 1px solid #e0e9ec;
+  margin-top: 13px;
+  padding-top: 13px;
+  font-size: 12px;
+  display: block;
+  text-decoration: none;
+}
+
+/* Article */
+.tanfArticle {
+  min-width: 0;
+}
+
+.tanfArticle p {
+  margin: 0 0 15px;
+}
+
+.tanfArticle p:last-child {
+  margin-bottom: 0;
+}
+
+/* Intro */
+.tanfIntro {
+  margin-bottom: 35px;
+}
+
+.tanfIntro p:first-child {
+  font: 700 21px/1.55 var(--tanf-serif);
+  color: var(--tanf-green);
+  padding-left: 17px;
+  border-left: 3px solid #057b80;
+  margin-bottom: 20px;
+}
+
+/* Sections */
+.tanfSection {
+  margin: 0 0 43px;
+  scroll-margin-top: 20px;
+}
+
+.tanfH2,
+.tanfH3 {
+  font-family: var(--tanf-serif);
+  color: var(--tanf-green);
+  letter-spacing: -0.025em;
+  line-height: 1.13;
+  margin: 0 0 15px;
+}
+
+.tanfH2 {
+  font-size: clamp(29px, 3.1vw, 39px);
+}
+
+.tanfH3 {
+  font-size: 22px;
+  margin-top: 27px;
+  margin-bottom: 13px;
+}
+
+.tanfH4 {
+  font: 700 20px/1.25 var(--tanf-serif);
+  color: var(--tanf-green);
+  margin: 24px 0 12px;
+}
+
+/* Pale box */
+.tanfPale {
+  background: var(--tanf-pale);
+  border-radius: 7px;
+  padding: 26px 28px;
+  border: 1px solid #d5e3e7;
+}
+
+.tanfPale .tanfH2 {
+  font-size: 31px;
+}
+
+/* Checklist */
+.tanfChecklist {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 7px;
+  padding: 0;
+  list-style: none;
+  margin: 18px 0 22px;
+}
+
+.tanfChecklist li {
+  background: var(--tanf-light);
+  border-radius: 4px;
+  border: 1px solid #d5e3e7;
+  position: relative;
+  padding: 11px 12px 11px 35px;
+  font-size: 14px;
+  line-height: 1.55;
+}
+
+.tanfChecklist li::before {
+  content: '✓';
+  position: absolute;
+  color: #057b80;
+  left: 12px;
+  top: 11px;
+  font-weight: 700;
+}
+
+/* Tables */
+.tanfTableShell {
+  background: white;
+  border: 1px solid var(--tanf-line);
+  border-radius: 6px;
+  overflow: hidden;
+  margin: 20px 0 18px;
+  box-shadow: 0 4px 10px rgba(21, 50, 79, 0.08);
+}
+
+.tanfTableControls {
+  padding: 12px 14px;
+  background: #edf7f6;
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  font-size: 12px;
+  color: var(--tanf-muted);
+}
+
+.tanfTableControls label {
+  font-weight: 700;
+  color: var(--tanf-green);
+}
+
+.tanfTableControls input {
+  width: 180px;
+  max-width: 45%;
+  border: 1px solid #d5e3e7;
+  background: white;
+  border-radius: 4px;
+  padding: 8px 9px;
+  font: inherit;
+  color: var(--tanf-ink);
+}
+
+.tanfTableControls span {
+  margin-left: auto;
+  white-space: nowrap;
+}
+
+.tanfTableScroll {
+  overflow-x: auto;
+  overscroll-behavior-x: contain;
+}
+
+.tanfTable {
+  width: 100%;
+  border-collapse: collapse;
+  min-width: 650px;
+  font-size: 13px;
+  line-height: 1.5;
+  overflow-wrap: anywhere;
+}
+
+.tanfTable.tanfCols3 {
+  min-width: 430px;
+}
+
+.tanfTable.tanfCols4 {
+  min-width: 590px;
+}
+
+.tanfTable.tanfCols5 {
+  min-width: 670px;
+}
+
+.tanfTable.tanfCols7 {
+  min-width: 790px;
+  font-size: 12px;
+  table-layout: fixed;
+}
+
+.tanfTable th {
+  text-align: left;
+  vertical-align: top;
+  background: var(--tanf-green);
+  color: white;
+  padding: 12px 10px;
+  font-size: 12px;
+}
+
+.tanfTable.tanfCols7 th,
+.tanfTable.tanfCols7 td {
+  padding: 10px 7px;
+}
+
+.tanfTable.tanfCols7 th {
+  font-size: 11px;
+  overflow-wrap: anywhere;
+}
+
+.tanfTable td {
+  vertical-align: top;
+  padding: 12px 10px;
+  border-bottom: 1px solid #e0e9ec;
+  overflow-wrap: anywhere;
+}
+
+.tanfTable td:first-child {
+  font-weight: 700;
+  color: var(--tanf-green);
+}
+
+.tanfTable tr:nth-child(even) {
+  background: #f4f8f9;
+}
+
+.tanfTable tr:last-child td {
+  border: 0;
+}
+
+.tanfEmpty {
+  padding: 15px;
+  text-align: center;
+}
+
+/* Application */
+.tanfApplication {
+  background: #edf7f6;
+  border-radius: 7px;
+  padding: 28px;
+  border: 1px solid #d5e3e7;
+}
+
+.tanfApplication .tanfH2 {
+  font-size: 34px;
+}
+
+.tanfStepList {
+  display: grid;
+  gap: 10px;
+  margin-top: 22px;
+}
+
+.tanfStep {
+  padding: 18px 20px;
+  background: var(--tanf-light);
+  border: 1px solid #d5e3e7;
+  border-radius: 5px;
+  position: relative;
+  border-left: 3px solid #057b80;
+  margin-bottom: 9px;
+}
+
+.tanfStepTitle {
+  margin: 0 0 7px;
+  font: 700 19px/1.3 var(--tanf-serif);
+  color: var(--tanf-green);
+}
+
+.tanfStepDesc {
+  font-size: 14px;
+  line-height: 1.65;
+}
+
+/* Steps */
+.tanfSteps {
+  list-style: none;
+  counter-reset: item;
+  padding: 0;
+  margin: 18px 0 20px;
+  display: grid;
+  gap: 9px;
+}
+
+.tanfSteps li {
+  padding: 14px 16px;
+  border-left: 3px solid #057b80;
+  background: white;
+  border-radius: 4px;
+  font-size: 14px;
+  line-height: 1.65;
+}
+
+.tanfSteps li strong {
+  font-family: var(--tanf-serif);
+  font-size: 18px;
+  color: var(--tanf-green);
+}
+
+.tanfSteps li::before {
+  content: attr(data-number) '. ';
+  font-weight: 700;
+  color: var(--tanf-green);
+}
+
+/* Dark */
+.tanfDark {
+  background: var(--tanf-dark);
+  border-radius: 7px;
+  color: #d2e3ec;
+  padding: 28px 30px;
+}
+
+.tanfDark .tanfH2 {
+  color: #fff;
+}
+
+.tanfDark p {
+  color: #d2e3ec;
+}
+
+/* FAQ */
+.tanfFaq .tanfH2 {
+  margin-bottom: 18px;
+}
+
+.tanfFaqItem {
+  background: var(--tanf-light);
+  border: 1px solid #d5e3e7;
+  border-radius: 4px;
+  margin-bottom: 8px;
+}
+
+.tanfFaqSummary {
+  cursor: pointer;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 16px;
+  font-weight: 700;
+  font-size: 15px;
+  color: var(--tanf-green);
+  padding: 15px 17px;
+  list-style: none;
+}
+
+.tanfFaqSummary::-webkit-details-marker {
+  display: none;
+}
+
+.tanfFaqSummary::after {
+  content: '+';
+  font-size: 20px;
+}
+
+.tanfFaqItem[open] .tanfFaqSummary::after {
+  content: '−';
+}
+
+.tanfFaqAnswer {
+  padding: 0 17px 17px;
+  font-size: 14px;
+  color: #536d78;
+}
+
+/* Responsive */
+@media (max-width: 900px) {
+  .tanfWrap {
+    width: calc(100% - 40px);
+  }
+
+  .tanfHeroCopy {
+    padding: 33px;
+  }
+
+  .tanfHeroTitle {
+    font-size: clamp(36px, 5.4vw, 51px);
+  }
+
+  .tanfHero,
+  .tanfHeroPhoto {
+    min-height: 390px;
+  }
+
+  .tanfLayout {
+    grid-template-columns: 175px minmax(0, 1fr);
+    gap: 25px;
+  }
+
+  .tanfChecklist {
+    grid-template-columns: 1fr;
+  }
+
+  .tanfToc {
+    font-size: 12px;
+  }
+}
+
+@media (max-width: 660px) {
+  .tanfWrap {
+    width: calc(100% - 28px);
+  }
+
+  .tanfHero {
+    grid-template-columns: 1fr;
+    min-height: 0;
+  }
+
+  .tanfHeroCopy {
+    padding: 28px 25px 31px;
+  }
+
+  .tanfHeroTitle {
+    font-size: clamp(38px, 9vw, 51px);
+  }
+
+  .tanfHeroPhoto {
+    min-height: 0;
+    height: auto;
+    aspect-ratio: 1.35;
+    object-fit: cover;
+  }
+
+  .tanfByline {
+    margin-bottom: 24px;
+  }
+
+  .tanfLayout {
+    display: block;
+    padding-bottom: 32px;
+  }
+
+  .tanfToc {
+    position: static;
+    margin-bottom: 26px;
+    max-height: none;
+  }
+
+  .tanfTocNav {
+    display: flex;
+    overflow-x: auto;
+    gap: 7px;
+    padding-bottom: 4px;
+  }
+
+  .tanfTocLink {
+    flex: none;
+    background: #edf7f6;
+    max-width: 190px;
+  }
+
+  .tanfTocBack {
+    display: none;
+  }
+
+  .tanfIntro p:first-child {
+    font-size: 19px;
+  }
+
+  .tanfPale,
+  .tanfApplication,
+  .tanfDark {
+    padding: 21px 19px;
+  }
+
+  .tanfApplication .tanfH2,
+  .tanfPale .tanfH2 {
+    font-size: 29px;
+  }
+
+  .tanfSection {
+    margin-bottom: 30px;
+  }
+
+  .tanfSection .tanfH3 {
+    font-size: 23px;
+  }
+
+  .tanfTableControls {
+    flex-wrap: wrap;
+  }
+
+  .tanfTableControls input {
+    flex: 1;
+    min-width: 90px;
+  }
+
+  .tanfTableControls span {
+    font-size: 11px;
+  }
+
+  .tanfTable th,
+  .tanfTable td {
+    font-size: 12px;
+  }
+
+  .tanfStep {
+    padding: 14px;
+  }
+
+  .tanfSteps li {
+    padding: 12px;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+
+  * {
+    transition: none !important;
+  }
+}
+
+@media print {
+  .tanfToc,
+  .tanfTableControls,
+  .tanfByline {
+    display: none;
+  }
+
+  .tanfWrap {
+    width: 100%;
+  }
+
+  .tanfLayout {
+    display: block;
+  }
+
+  .tanfHero {
+    break-inside: avoid;
+  }
+
+  .tanfTableScroll {
+    overflow: visible;
+  }
+
+  .tanfTable {
+    min-width: 0;
+  }
+
+  .tanfSection {
+    break-inside: auto;
+  }
+
+  tr {
+    break-inside: avoid;
+  }
+
+  h2,
+  h3 {
+    break-after: avoid;
+  }
+
+  .tanfDark,
+  .tanfHero,
+  th {
+    print-color-adjust: exact;
+    -webkit-print-color-adjust: exact;
+  }
+}

@@ -44,6 +44,15 @@ const articles = [
     desc: 'Learn how to explore assistance programs, understand common eligibility factors and prepare for your next steps.',
   },
   {
+    id: 'tanf-benefits',
+    category: 'Cash & Disability',
+    title: 'What Is TANF? Benefits, Eligibility, Income Limits & How to Apply',
+    desc: 'Learn what TANF is, who qualifies, income limits, work requirements, monthly benefits, and how to apply for Temporary Assistance for Needy Families.',
+    updated: 'Jan 2, 2027',
+    image: '/assets/what-is-tanf-benefits-eligibility.webp',
+    href: '/what-is-tanf-benefits-eligibility/',
+  },
+  {
     id: 'hud-housing',
     category: 'Housing & Energy',
     title: 'What Is HUD Housing? Programs, Eligibility & How to Apply',
